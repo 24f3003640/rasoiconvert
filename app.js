@@ -1079,9 +1079,11 @@
 
   // --- QR Code ---
   function getDefaultQrUrl() {
-    return window.location.protocol === "file:"
-      ? "https://24f3003640.github.io/rasoiconvert/"
-      : window.location.href.split("#")[0];
+    const host = window.location.hostname;
+    if (window.location.protocol === "file:" || host === "localhost" || host === "127.0.0.1") {
+      return "https://24f3003640.github.io/rasoiconvert/";
+    }
+    return window.location.href.split("#")[0];
   }
 
   function renderQrCode(url) {
