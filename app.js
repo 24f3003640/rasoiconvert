@@ -660,6 +660,59 @@
     runConversion(false);
   }
 
+  const chaiCups = document.getElementById("chai-cups");
+  const chaiStyle = document.getElementById("chai-style");
+  const chaiResult = document.getElementById("chai-result");
+  const partyGuests = document.getElementById("party-guests");
+  const partyBuffer = document.getElementById("party-buffer");
+  const partyResult = document.getElementById("party-result");
+  const partyWaBtn = document.getElementById("party-wa-btn");
+
+  function updateChaiCalc() {
+    const cups = Math.max(1, parseInt(chaiCups.value, 10) || 4);
+    const style = chaiStyle.value;
+    const totalLiquid = cups * 170; // accounts for ~12% boil-off to yield 150ml/cup
+    const waterRatio = style === "milky" ? 0.5 : style === "light" ? 0.7 : 0.6;
+    const waterMl = Math.round(totalLiquid * waterRatio);
+    const milkMl = Math.round(totalLiquid * (1 - waterRatio));
+    const teaTsp = +(cups * (style === "light" ? 0.85 : 1)).toFixed(1);
+    const teaGrams = Math.round(teaTsp * 2.5);
+    const cardamom = Math.max(1, Math.round(cups * 0.6));
+    const gingerIn = +(cups * 0.2).toFixed(1);
+
+    chaiResult.innerHTML = `
+      <div class="stat-box"><div class="stat-label">Water + Full-Cream Milk</div><div class="stat-value">${waterMl} ml + ${milkMl} ml</div><div class="stat-sub">Yields ${cups} × 150 ml cups</div></div>
+      <div class="stat-box"><div class="stat-label">CTC Tea Leaves</div><div class="stat-value">${teaTsp} tsp (~${teaGrams} g)</div><div class="stat-sub">Sugar: ~${cups} tsp (to taste)</div></div>
+      <div class="stat-box"><div class="stat-label">Masala (Ginger &amp; Elaichi)</div><div class="stat-value">${cardamom} cardamom</div><div class="stat-sub">+ ${gingerIn}" crushed ginger</div></div>
+    `;
+  }
+
+  function updatePartyCalc() {
+    const guests = Math.max(2, parseInt(partyGuests.value, 10) || 15);
+    const mult = parseFloat(partyBuffer.value) || 1;
+    const eff = guests * mult;
+    const riceG = Math.round(eff * 75);
+    const dalG = Math.round(eff * 45);
+    const paneerG = Math.round(eff * 100);
+    const rotis = Math.round(eff * 3);
+    const attaG = rotis * 32;
+    const sweets = Math.round(eff * 2);
+
+    const fmtKg = (g) => (g >= 1000 ? `${(g / 1000).toFixed(2)} kg` : `${g} g`);
+
+    partyResult.innerHTML = `
+      <div class="stat-box"><div class="stat-label">Raw Rice (Jeera/Pulao)</div><div class="stat-value">${fmtKg(riceG)}</div><div class="stat-sub">For Biryani: ${fmtKg(Math.round(eff * 105))}</div></div>
+      <div class="stat-box"><div class="stat-label">Raw Dal (Tadka/Makhani)</div><div class="stat-value">${fmtKg(dalG)}</div><div class="stat-sub">Dry lentils before soaking</div></div>
+      <div class="stat-box"><div class="stat-label">Paneer / Main Sabzi</div><div class="stat-value">${fmtKg(paneerG)}</div><div class="stat-sub">Use 65% each if serving 2 mains</div></div>
+      <div class="stat-box"><div class="stat-label">Rotis / Naan (${rotis} pcs)</div><div class="stat-value">${fmtKg(attaG)} Atta</div><div class="stat-sub">+ ${sweets} Gulab Jamun / sweet pcs</div></div>
+    `;
+
+    if (partyWaBtn) {
+      const text = `Party Prep List (${guests} guests):\n• Rice (raw): ${fmtKg(riceG)}\n• Dal (raw): ${fmtKg(dalG)}\n• Paneer/Main: ${fmtKg(paneerG)}\n• Rotis: ${rotis} pcs (${fmtKg(attaG)} atta)\n• Sweets: ${sweets} pcs`;
+      partyWaBtn.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+    }
+  }
+
   // --- Indian Kitchen Calculators ---
   function updateRotiCalc() {
     const count = Math.max(1, parseInt(rotiCount.value, 10) || 12);
@@ -1042,7 +1095,7 @@
         t.classList.toggle("active", t === tab);
         t.setAttribute("aria-selected", t === tab ? "true" : "false");
       });
-      ["roti", "rice", "dosa"].forEach((k) => {
+      ["roti", "rice", "dosa", "chai", "party"].forEach((k) => {
         document.getElementById(`calc-${k}`).classList.toggle("hidden", k !== target);
       });
     });
@@ -1051,6 +1104,8 @@
   [rotiCount, rotiSize].forEach((el) => el.addEventListener("input", updateRotiCalc));
   [riceType, riceMethod, riceCups].forEach((el) => el.addEventListener("input", updateRiceCalc));
   [dosaType, dosaServings].forEach((el) => el.addEventListener("input", updateDosaCalc));
+  [chaiCups, chaiStyle].forEach((el) => el.addEventListener("input", updateChaiCalc));
+  [partyGuests, partyBuffer].forEach((el) => el.addEventListener("input", updatePartyCalc));
 
   // Scaler
   multBtns.forEach((btn) => {
@@ -1702,6 +1757,8 @@
   updateRotiCalc();
   updateRiceCalc();
   updateDosaCalc();
+  updateChaiCalc();
+  updatePartyCalc();
   renderRecipes();
   runScaler();
   renderChart();

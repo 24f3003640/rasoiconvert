@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Devanagari:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
   <header class="site-header">
@@ -152,6 +152,8 @@
         <button type="button" class="calc-tab active" data-calc="roti" role="tab" aria-selected="true">🫓 Roti / Atta</button>
         <button type="button" class="calc-tab" data-calc="rice" role="tab" aria-selected="false">🍚 Rice &amp; Dal</button>
         <button type="button" class="calc-tab" data-calc="dosa" role="tab" aria-selected="false">🥞 Dosa / Idli</button>
+        <button type="button" class="calc-tab" data-calc="chai" role="tab" aria-selected="false">☕ Chai Batch</button>
+        <button type="button" class="calc-tab" data-calc="party" role="tab" aria-selected="false">🎉 Party Guests</button>
       </div>
 
       <div id="calc-roti" class="calc-panel">
@@ -208,6 +210,46 @@
           </div>
         </div>
         <div id="dosa-result" class="calc-result-grid"></div>
+      </div>
+
+      <!-- Chai Batch Calculator -->
+      <div id="calc-chai" class="calc-panel hidden">
+        <div class="calc-inputs">
+          <div class="input-group">
+            <label for="chai-cups">Number of Cups (150 ml each)</label>
+            <input type="number" id="chai-cups" class="plain-input" value="4" min="1" max="100" inputmode="numeric" />
+          </div>
+          <div class="input-group">
+            <label for="chai-style">Chai Style</label>
+            <select id="chai-style" class="full-select">
+              <option value="kadak">Kadak Masala Chai (60% Water / 40% Milk)</option>
+              <option value="milky">Rich Milky Chai (50% Water / 50% Milk)</option>
+              <option value="light">Light Everyday Chai (70% Water / 30% Milk)</option>
+            </select>
+          </div>
+        </div>
+        <div id="chai-result" class="calc-result-grid"></div>
+      </div>
+
+      <!-- Indian Party / Guest Quantity Calculator -->
+      <div id="calc-party" class="calc-panel hidden">
+        <div class="calc-inputs">
+          <div class="input-group">
+            <label for="party-guests">Number of Guests</label>
+            <input type="number" id="party-guests" class="plain-input" value="15" min="2" max="500" inputmode="numeric" />
+          </div>
+          <div class="input-group">
+            <label for="party-buffer">Serving Style</label>
+            <select id="party-buffer" class="full-select">
+              <option value="1">Standard Plated Meal</option>
+              <option value="1.15" selected>Open Buffet (+15% safety buffer)</option>
+            </select>
+          </div>
+        </div>
+        <div id="party-result" class="calc-result-grid"></div>
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+          <a id="party-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary wa-btn">💬 Share Party List on WhatsApp</a>
+        </div>
       </div>
     </section>
 
@@ -457,6 +499,6 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
-  <script src="app.js?v=11" defer></script>
+  <script src="app.js?v=12" defer></script>
 </body>
 </html>
