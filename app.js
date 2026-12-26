@@ -342,13 +342,14 @@
   }
 
   function switchView(viewId) {
+    const targetId = viewId || "converter";
     appViews.forEach((v) => {
-      const match = v.id === viewId;
+      const match = v.id === targetId;
       v.classList.toggle("hidden", !match);
       v.classList.toggle("active", match);
     });
-    topNavLinks.forEach((l) => l.classList.toggle("active", l.dataset.view === viewId));
-    mobileNavLinks.forEach((l) => l.classList.toggle("active", l.dataset.view === viewId));
+    topNavLinks.forEach((l) => l.classList.toggle("active", l.dataset.view === targetId));
+    mobileNavLinks.forEach((l) => l.classList.toggle("active", l.dataset.view === targetId));
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
