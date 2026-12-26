@@ -191,7 +191,10 @@
           ["Cornflour / Cornstarch (1 tbsp)", "Arrowroot or Maida (2 tbsp)", "Mix in cold water before adding as gravy thickener"],
           ["Baking Powder (1 tsp)", "Baking Soda + Lemon/Dahi", "¼ tsp baking soda + ½ tsp lemon juice (or ½ cup dahi in batter)"],
           ["Khoya / Mawa (1 cup)", "Milk Powder + Milk + Ghee", "1 cup milk powder + ¼ cup milk + 2 tbsp melted ghee"],
-          ["Saffron (Kesar)", "Turmeric (pinch) + Cardamom", "Gives golden color & warmth (not identical aroma)"]
+          ["Saffron (Kesar)", "Turmeric (pinch) + Cardamom", "Gives golden color & warmth (not identical aroma)"],
+          ["1 Egg (Cakes / Muffins)", "¼ cup Dahi (Curd) or Mashed Banana", "Adds moisture; pair with ½ tsp baking powder"],
+          ["1 Egg (Binding / Cutlets)", "2 tbsp Besan + 2 tbsp Water", "Whisk into smooth slurry for tikkis & pakoras"],
+          ["1 Egg (Cookies / Breads)", "1 tbsp Ground Flax/Chia + 3 tbsp Water", "Rest 5 min until gel forms (vegan egg)"]
         ]
       },
       cooker: {
@@ -234,6 +237,36 @@
           ["Large Square Pan", '9" × 9" × 2"', "23 × 23 × 5 cm", "9–10 Cups"],
           ["Rectangular Tray", '9" × 13" × 2"', "23 × 33 × 5 cm", "12–14 Cups"],
           ["Standard Loaf Tin", '9" × 5" × 3"', "23 × 13 × 7.5 cm", "6–8 Cups"]
+        ]
+      },
+      soaking: {
+        headers: ["Dal / Legume / Seed", "Soaking Time", "Sprouting / Whistles", "Kitchen Tip"],
+        rows: [
+          ["Yellow Moong Dal", "15–30 min", "2–3 whistles", "Can also be cooked directly without soaking"],
+          ["Toor / Arhar Dal", "30–45 min", "3–4 whistles", "Soaking cuts gas & improves digestion"],
+          ["Chana Dal", "2–4 hours", "5–6 whistles", "Needs longer soak so it softens evenly"],
+          ["Whole Urad Dal (Dal Makhani)", "6–8 hours (overnight)", "5–6 whistles", "Overnight soak gives the creamiest texture"],
+          ["Rajma (Kidney Beans)", "8–10 hours (overnight)", "6–8 whistles", "Discard soaking water; cook in fresh water"],
+          ["Kabuli Chana (Chickpeas)", "8–10 hours (overnight)", "5–6 whistles", "Add 1 tea bag or amla for dark Amritsari colour"],
+          ["Kala Chana (Black Chickpeas)", "8–10 hours (overnight)", "5–7 whistles", "Sprouts in 36–48 hrs after draining"],
+          ["Green Moong (Sprouts)", "8 hours soak", "24–36 hrs sprout time", "Rinse lightly once a day; fridge life 3–4 days"],
+          ["Moth Beans (Matki)", "8 hours soak", "24–30 hrs sprout time", "Ideal for Misal Pav & Usal"],
+          ["Methi Seeds (Sprouts)", "6–8 hours soak", "24 hrs (eat small)", "Tastes bitter if over-sprouted"]
+        ]
+      },
+      shelf: {
+        headers: ["Indian Kitchen Item", "Room Temp", "Fridge (2–4 °C)", "Freezer / Storage Tip"],
+        rows: [
+          ["Cooked Dal", "4–5 hours max", "3–4 days", "2–3 months frozen (freeze without tadka)"],
+          ["Cooked Rice / Pulao", "4 hours max", "3–4 days", "1–2 months frozen; reheat steaming hot"],
+          ["Chapati / Roti Dough", "Do not leave out", "2–3 days", "Coat lightly with oil/ghee & seal airtight"],
+          ["Fresh Paneer", "2 hours max", "5–7 days", "Submerge in fresh water in box; change every 2 days"],
+          ["Dahi / Curd", "2 hours max", "5–7 days", "Keep sealed to avoid absorbing fridge smells"],
+          ["Ginger-Garlic Paste", "2 hours", "1–2 weeks", "3–6 months frozen; add pinch of salt + oil"],
+          ["Fresh Grated Coconut", "4 hours", "3–5 days", "2–3 months in freezer zip-lock bag"],
+          ["Dosa / Idli Batter", "8–12 hrs (ferment)", "4–5 days", "Add salt only before making if storing longer"],
+          ["Atta (Wheat Flour)", "2–3 months", "4–6 months", "Keep airtight; add 2 bay leaves (tej patta)"],
+          ["Pure Ghee", "3–6 months", "6–12 months", "Always use a completely dry spoon"]
         ]
       }
     };
