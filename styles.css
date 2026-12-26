@@ -45,6 +45,7 @@ body {
   line-height: 1.55;
   min-height: 100vh;
   font-variant-numeric: tabular-nums;
+  overflow-x: hidden;
   transition: background 0.2s ease, color 0.2s ease;
 }
 
@@ -1222,50 +1223,35 @@ tbody tr:last-child td {
   .converter-grid,
   .calc-inputs,
   .calc-inputs.three-col,
-  .quick-add-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  padding: 10px 12px;
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  margin-bottom: 14px;
-}
-
-.quick-add-bar select {
-  padding: 7px 10px;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: var(--surface);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 16px;
-  font-weight: 600;
-  min-height: 36px;
-}
-
-.scaler-head-btns {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
-
-.btn-sm.active {
-  background: var(--primary);
-  color: #fff;
-  border-color: var(--primary);
-}
-
-.wa-btn {
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-}
-
-.scaler-grid {
+  .scaler-grid {
     grid-template-columns: 1fr;
+  }
+
+  .brand h1 {
+    font-size: 1.06rem;
+  }
+
+  .header-pill {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+
+  .chart-actions {
+    width: 100%;
+  }
+
+  .search-voice-wrap {
+    flex-basis: 100%;
+  }
+
+  .scaler-output-head {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .quick-add-bar select {
+    flex: 1 1 80px;
+    min-width: 0;
   }
 
   .swap-btn {

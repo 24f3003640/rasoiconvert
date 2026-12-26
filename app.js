@@ -1796,20 +1796,6 @@
     });
   }
 
-  // --- 1-Tap Quick Answer Chips ---
-  document.querySelectorAll(".qa-jump").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      currentChart = chip.dataset.tab;
-      chartTabs.forEach((t) => {
-        const active = t.dataset.chart === currentChart;
-        t.classList.toggle("active", active);
-        t.setAttribute("aria-selected", active ? "true" : "false");
-      });
-      chartSearch.value = chip.dataset.q || "";
-      renderChart();
-    });
-  });
-
   if (uiLangBtn) {
     uiLangBtn.addEventListener("click", () => {
       const next = localStorage.getItem("rasoi_lang") === "hi" ? "en" : "hi";
