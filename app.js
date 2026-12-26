@@ -666,7 +666,7 @@
 
     ingredientRow.classList.toggle("hidden", cat !== "ingredient");
     standardConverter.classList.toggle("hidden", cat === "pan");
-    panConverter.classList.toggle("hidden", cat !== "pan");
+    if (panConverter) panConverter.classList.toggle("hidden", cat !== "pan");
 
     if (cat === "weight") {
       populateSelect(fromUnitSelect, WEIGHT_UNITS);
@@ -1153,8 +1153,8 @@
   fromUnitSelect.addEventListener("change", () => { lastEdited = "from"; runConversion(true); });
   toUnitSelect.addEventListener("change", () => { lastEdited = "from"; runConversion(true); });
   ingredientSelect.addEventListener("change", () => { lastEdited = "from"; runConversion(true); });
-  panFromSelect.addEventListener("change", () => runConversion(false));
-  panToSelect.addEventListener("change", () => runConversion(false));
+  if (panFromSelect) panFromSelect.addEventListener("change", () => runConversion(false));
+  if (panToSelect) panToSelect.addEventListener("change", () => runConversion(false));
 
   swapBtn.addEventListener("click", () => {
     const tmp = fromUnitSelect.value;
