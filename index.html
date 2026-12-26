@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Devanagari:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <header class="site-header">
@@ -26,11 +26,11 @@
       </div>
 
       <nav class="top-nav" aria-label="Primary">
-        <button type="button" class="nav-link active" data-view="converter">Convert</button>
+        <button type="button" class="nav-link active" data-view="charts">Charts</button>
+        <button type="button" class="nav-link" data-view="converter">Convert</button>
         <button type="button" class="nav-link" data-view="calculators">Staples</button>
         <button type="button" class="nav-link" data-view="recipes">Recipes</button>
         <button type="button" class="nav-link" data-view="scaler">Scaler</button>
-        <button type="button" class="nav-link" data-view="charts">Charts</button>
       </nav>
 
       <div class="header-controls">
@@ -52,7 +52,7 @@
 
   <main class="container">
     <!-- 1. CONVERTER VIEW -->
-    <section id="converter" class="card app-view active" aria-labelledby="converter-heading">
+    <section id="converter" class="card app-view hidden" aria-labelledby="converter-heading">
       <div class="card-header-row">
         <div>
           <h2 id="converter-heading">Food &amp; Kitchen Converter</h2>
@@ -342,7 +342,7 @@
     </section>
 
     <!-- 5. REFERENCE CHARTS & SUBSTITUTIONS VIEW -->
-    <section id="charts" class="card app-view hidden" aria-labelledby="charts-heading">
+    <section id="charts" class="card app-view active" aria-labelledby="charts-heading">
       <div class="card-header-row">
         <div>
           <h2 id="charts-heading">Kitchen Charts &amp; Swaps</h2>
@@ -438,11 +438,11 @@
 
   <!-- Mobile Bottom Navigation -->
   <nav class="mobile-bottom-nav" aria-label="Mobile quick navigation">
-    <button type="button" class="mb-link active" data-view="converter">⚖️<span>Convert</span></button>
+    <button type="button" class="mb-link active" data-view="charts">📋<span>Charts</span></button>
+    <button type="button" class="mb-link" data-view="converter">⚖️<span>Convert</span></button>
     <button type="button" class="mb-link" data-view="calculators">🫓<span>Staples</span></button>
     <button type="button" class="mb-link" data-view="recipes">🍳<span>Recipes</span></button>
     <button type="button" class="mb-link" data-view="scaler">📐<span>Scaler</span></button>
-    <button type="button" class="mb-link" data-view="charts">📋<span>Charts</span></button>
   </nav>
 
   <footer class="site-footer">
@@ -452,6 +452,6 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
-  <script src="app.js?v=8" defer></script>
+  <script src="app.js?v=9" defer></script>
 </body>
 </html>
