@@ -1,6 +1,6 @@
 {
-  "name": "RasoiConvert — Indian Kitchen Converter",
-  "short_name": "RasoiConvert",
+  "name": "KitchenConvert — Indian Kitchen Converter",
+  "short_name": "KitchenConvert",
   "description": "Mobile-first food converter, Indian kitchen calculators, recipe scaler, and charts.",
   "start_url": "./",
   "display": "standalone",

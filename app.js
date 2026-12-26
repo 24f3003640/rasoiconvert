@@ -981,7 +981,7 @@
     scalerOutput.innerHTML = rendered || '<span style="color:var(--text-muted)">Tap "+ Add" above or paste ingredients...</span>';
 
     if (waShareBtn) {
-      const msg = `RasoiConvert (${formatNumber(currentMult)}×):\n` + plainLines.join("\n");
+      const msg = `KitchenConvert (${formatNumber(currentMult)}×):\n` + plainLines.join("\n");
       waShareBtn.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
     }
 
@@ -1119,16 +1119,16 @@
       tempImg.onload = () => {
         ctx.drawImage(tempImg, 24, 24, size - 48, size - 48);
         const link = document.createElement("a");
-        link.download = "rasoiconvert-qrcode.png";
+        link.download = "kitchenconvert-qrcode.png";
         link.href = canvas.toDataURL("image/png");
         link.click();
         URL.revokeObjectURL(blobUrl);
-        qrStatus.textContent = "Downloaded rasoiconvert-qrcode.png!";
+        qrStatus.textContent = "Downloaded kitchenconvert-qrcode.png!";
       };
       tempImg.src = blobUrl;
     } else {
       const link = document.createElement("a");
-      link.download = "rasoiconvert-qrcode.png";
+      link.download = "kitchenconvert-qrcode.png";
       link.href = "qrcode.png";
       link.click();
     }
