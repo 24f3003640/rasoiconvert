@@ -1,0 +1,16 @@
+{
+  "name": "RasoiConvert — Indian Kitchen Converter",
+  "short_name": "RasoiConvert",
+  "description": "Mobile-first food converter, Indian kitchen calculators, recipe scaler, and charts.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fffbf2",
+  "theme_color": "#d97706",
+  "icons": [
+    {
+      "src": "qrcode.png",
+      "sizes": "290x290",
+      "type": "image/png"
+    }
+  ]
+}
