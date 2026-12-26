@@ -193,6 +193,48 @@
           ["Khoya / Mawa (1 cup)", "Milk Powder + Milk + Ghee", "1 cup milk powder + ¼ cup milk + 2 tbsp melted ghee"],
           ["Saffron (Kesar)", "Turmeric (pinch) + Cardamom", "Gives golden color & warmth (not identical aroma)"]
         ]
+      },
+      cooker: {
+        headers: ["Item / Stage", "Stovetop Cooker / Ratio", "Instant Pot / Temp", "Indian Kitchen Note"],
+        rows: [
+          ["Basmati Rice (Soaked)", "1–2 Whistles (medium)", "4 min High Pressure (NPR 10m)", "1.5 cups water per 1 cup rice"],
+          ["Toor / Arhar Dal", "3–4 Whistles (medium)", "8–10 min High Pressure (NPR)", "3 cups water per 1 cup dal"],
+          ["Yellow Moong Dal", "2 Whistles (medium)", "5 min High Pressure (NPR)", "2.5 cups water per 1 cup dal"],
+          ["Rajma / Kabuli Chole", "5–6 Whistles (soaked 8h)", "18–22 min High Pressure (NPR)", "3.5 cups water per 1 cup"],
+          ["Whole Potatoes (Boiled)", "3 Whistles (medium)", "10 min High Pressure (QR)", "Submerge halfway in water"],
+          ["Chashni — Thin (Gulab Jamun)", "1 : 1 Sugar : Water", "Boil 5–6 min (102 °C)", "Sticky, no full string needed"],
+          ["Chashni — 1-Taar (Jalebi / Ladoo)", "2 : 1 Sugar : Water", "105–107 °C (1-String)", "Forms 1 unbroken thread between fingers"],
+          ["Chashni — 2-Taar (Barfi)", "2 : 1 Sugar : Water", "112–115 °C (2-String)", "Thick sticky syrup, sets on cooling"],
+          ["Paneer Yield (1 L Full-Cream Milk)", "180–220 g Paneer", "Coagulate at 80–85 °C", "Use 2 tbsp lemon juice / vinegar"],
+          ["Khoya / Mawa Yield (1 L Milk)", "200–250 g Khoya", "Simmer 35–45 min", "4–5 L milk makes ~1 kg khoya"]
+        ]
+      },
+      spices: {
+        headers: ["Spice / Leavener", "1 Pinch (Chutki)", "1 Teaspoon (5 ml)", "1 Tablespoon (15 ml)"],
+        rows: [
+          ["Table Salt (Namak)", "~0.4 g", "6 g", "18 g"],
+          ["Turmeric (Haldi)", "~0.3 g", "2.5 g", "7.5 g"],
+          ["Kashmiri Red Chilli", "~0.3 g", "2.2 g", "6.5 g"],
+          ["Cumin Seeds (Jeera)", "~0.3 g", "2.5 g", "7.5 g"],
+          ["Coriander Powder (Dhania)", "~0.25 g", "2.0 g", "6.0 g"],
+          ["Garam Masala", "~0.3 g", "2.3 g", "7.0 g"],
+          ["Baking Powder", "~0.4 g", "4.0 g", "12.0 g"],
+          ["Baking Soda (Meetha Soda)", "~0.5 g", "4.6 g", "13.8 g"],
+          ["Active Dry Yeast", "—", "3.1 g (= ¾ tsp Instant)", "9.3 g (= 10g Fresh)"],
+          ["Instant / Rapid Yeast", "—", "3.1 g (= 1¼ tsp Active Dry)", "9.3 g (= 12g Fresh)"]
+        ]
+      },
+      pans: {
+        headers: ["Baking Pan", "Inches", "Centimeters (cm)", "Approx. Batter Capacity"],
+        rows: [
+          ["Small Round Cake Tin", '6" × 2"', "15 cm × 5 cm", "3–4 Cups"],
+          ["Medium Round Cake Tin", '8" × 2"', "20 cm × 5 cm", "5–6 Cups"],
+          ["Large Round Cake Tin", '9" × 2"', "23 cm × 5 cm", "6–8 Cups"],
+          ["Square Baking Pan", '8" × 8" × 2"', "20 × 20 × 5 cm", "7–8 Cups"],
+          ["Large Square Pan", '9" × 9" × 2"', "23 × 23 × 5 cm", "9–10 Cups"],
+          ["Rectangular Tray", '9" × 13" × 2"', "23 × 33 × 5 cm", "12–14 Cups"],
+          ["Standard Loaf Tin", '9" × 5" × 3"', "23 × 13 × 7.5 cm", "6–8 Cups"]
+        ]
       }
     };
   }
