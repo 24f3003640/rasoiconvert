@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Devanagari:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=17" />
+  <link rel="stylesheet" href="styles.css?v=18" />
 </head>
 <body>
   <header class="site-header">
@@ -24,8 +24,8 @@
       <div class="brand">
         <div class="brand-badge" aria-hidden="true">🍲</div>
         <div>
-          <h1>RasoiConvert</h1>
-          <p class="tagline">Indian Kitchen Companion</p>
+          <h1 data-en="RasoiConvert" data-hi="रसोईकन्वर्ट">RasoiConvert</h1>
+          <p class="tagline" data-en="Indian Kitchen Companion" data-hi="भारतीय रसोई साथी">Indian Kitchen Companion</p>
         </div>
       </div>
 
@@ -42,7 +42,7 @@
           🌐 <span id="ui-lang-label">हिं</span>
         </button>
         <button type="button" id="open-timer-btn" class="header-pill" title="Kitchen Timer">
-          ⏱️ <span>Timer</span>
+          ⏱️ <span data-en="Timer" data-hi="टाइमर">Timer</span>
         </button>
         <button type="button" id="theme-toggle-btn" class="header-pill" aria-pressed="false" title="Toggle dark mode">
           🌙
@@ -57,20 +57,19 @@
       <div class="card-header-row">
         <div>
           <h2 id="converter-heading">Food &amp; Kitchen Converter</h2>
-          <p class="subtext">Weight, liquids, Indian pantry cups to grams, oven temps &amp; baking pans</p>
+          <p class="subtext" data-en="Weight, liquids, Indian pantry cups to grams &amp; oven temps" data-hi="वज़न, तरल, राशन (कप से ग्राम) और ओवन तापमान बदलें">Weight, liquids, Indian pantry cups to grams &amp; oven temps</p>
         </div>
         <button type="button" id="katori-toggle-btn" class="katori-trigger" aria-expanded="false">
-          🥣 Katori: <strong id="katori-badge-ml">150 ml</strong> ▾
+          🥣 <span data-en="Katori:" data-hi="कटोरी:">Katori:</span> <strong id="katori-badge-ml">150 ml</strong> ▾
         </button>
       </div>
 
-      <!-- Collapsible Custom Katori Calibrator -->
       <div id="katori-bar" class="katori-bar hidden">
-        <span class="katori-label">Your Kitchen Katori Size:</span>
+        <span class="katori-label" data-en="Your Kitchen Katori Size:" data-hi="आपकी रसोई की कटोरी का साइज़:">Your Kitchen Katori Size:</span>
         <div class="katori-chips" role="group" aria-label="Katori size">
-          <button type="button" class="katori-chip" data-ml="120">Small (120 ml)</button>
-          <button type="button" class="katori-chip active" data-ml="150">Medium (150 ml)</button>
-          <button type="button" class="katori-chip" data-ml="180">Large (180 ml)</button>
+          <button type="button" class="katori-chip" data-ml="120" data-en="Small (120 ml)" data-hi="छोटी (120 ml)">Small (120 ml)</button>
+          <button type="button" class="katori-chip active" data-ml="150" data-en="Medium (150 ml)" data-hi="मध्यम (150 ml)">Medium (150 ml)</button>
+          <button type="button" class="katori-chip" data-ml="180" data-en="Large (180 ml)" data-hi="बड़ी (180 ml)">Large (180 ml)</button>
           <label class="katori-custom">
             <input type="number" id="katori-custom-input" min="50" max="500" step="5" value="150" aria-label="Custom katori size in ml" />
             <span>ml</span>
@@ -86,14 +85,14 @@
       </div>
 
       <div id="ingredient-row" class="ingredient-row hidden">
-        <label for="ingredient-select">Indian Pantry Ingredient</label>
+        <label for="ingredient-select" data-en="Indian Pantry Ingredient" data-hi="राशन सामग्री चुनें">Indian Pantry Ingredient</label>
         <select id="ingredient-select" aria-label="Select pantry ingredient"></select>
       </div>
 
       <div id="standard-converter">
         <div class="converter-grid">
           <div class="input-group">
-            <label for="from-value">From</label>
+            <label for="from-value" data-en="From" data-hi="यहाँ से">From</label>
             <div class="control-row">
               <input type="number" id="from-value" value="1" min="0" step="any" inputmode="decimal" aria-label="Value to convert" />
               <select id="from-unit" aria-label="From unit"></select>
@@ -103,7 +102,7 @@
           <button type="button" id="swap-btn" class="swap-btn" title="Swap units" aria-label="Swap units">⇄</button>
 
           <div class="input-group">
-            <label for="to-value">To</label>
+            <label for="to-value" data-en="To" data-hi="यहाँ बदलें">To</label>
             <div class="control-row">
               <input type="number" id="to-value" step="any" inputmode="decimal" aria-label="Converted value" />
               <select id="to-unit" aria-label="To unit"></select>
@@ -112,29 +111,15 @@
         </div>
       </div>
 
-      <div id="pan-converter" class="pan-converter hidden">
-        <div class="converter-grid">
-          <div class="input-group">
-            <label for="pan-from">Original Recipe Pan</label>
-            <select id="pan-from" class="full-select" aria-label="Original baking pan"></select>
-          </div>
-          <div class="swap-btn" aria-hidden="true">→</div>
-          <div class="input-group">
-            <label for="pan-to">Your Pan</label>
-            <select id="pan-to" class="full-select" aria-label="Target baking pan"></select>
-          </div>
-        </div>
-      </div>
-
       <div id="kitchen-note" class="kitchen-note" aria-live="polite"></div>
 
       <div class="presets-bar">
-        <span class="presets-label">Quick:</span>
+        <span class="presets-label" data-en="Quick:" data-hi="प्रसिद्ध:">Quick:</span>
         <div id="preset-chips" class="preset-chips"></div>
       </div>
 
       <div id="history-bar" class="presets-bar hidden">
-        <span class="presets-label">Recent:</span>
+        <span class="presets-label" data-en="Recent:" data-hi="हाल ही में:">Recent:</span>
         <div id="history-chips" class="preset-chips"></div>
       </div>
     </section>
@@ -144,7 +129,7 @@
       <div class="card-header-row">
         <div>
           <h2 id="calc-heading">Indian Staples Calculators</h2>
-          <p class="subtext">Exact water, flour &amp; fermentation ratios for everyday cooking</p>
+          <p class="subtext" data-en="Exact water, flour &amp; fermentation ratios for everyday cooking" data-hi="रोज़मर्रा के खाने के लिए आटा, पानी और दाल का सही माप">Exact water, flour &amp; fermentation ratios for everyday cooking</p>
         </div>
       </div>
 
@@ -158,15 +143,15 @@
       <div id="calc-roti" class="calc-panel">
         <div class="calc-inputs">
           <div class="input-group">
-            <label for="roti-count">Number of Rotis / Phulkas</label>
+            <label for="roti-count" data-en="Number of Rotis / Phulkas" data-hi="रोटियों / फुल्कों की संख्या">Number of Rotis / Phulkas</label>
             <input type="number" id="roti-count" class="plain-input" value="12" min="1" max="200" inputmode="numeric" />
           </div>
           <div class="input-group">
-            <label for="roti-size">Roti Size</label>
+            <label for="roti-size" data-en="Roti Size" data-hi="रोटी का आकार">Roti Size</label>
             <select id="roti-size" class="full-select">
-              <option value="25">Small Phulka (~25g atta each)</option>
-              <option value="32" selected>Medium Roti (~32g atta each)</option>
-              <option value="45">Large Paratha / Thick Roti (~45g each)</option>
+              <option value="25" data-en="Small Phulka (~25g atta each)" data-hi="छोटा फुल्का (~25 ग्राम आटा)">Small Phulka (~25g atta each)</option>
+              <option value="32" selected data-en="Medium Roti (~32g atta each)" data-hi="मध्यम रोटी (~32 ग्राम आटा)">Medium Roti (~32g atta each)</option>
+              <option value="45" data-en="Large Paratha / Thick Roti (~45g each)" data-hi="बड़ा पराठा / मोटी रोटी (~45 ग्राम)">Large Paratha / Thick Roti (~45g each)</option>
             </select>
           </div>
         </div>
@@ -176,18 +161,18 @@
       <div id="calc-rice" class="calc-panel hidden">
         <div class="calc-inputs three-col">
           <div class="input-group">
-            <label for="rice-type">Grain / Dal</label>
+            <label for="rice-type" data-en="Grain / Dal" data-hi="अनाज / दाल">Grain / Dal</label>
             <select id="rice-type" class="full-select"></select>
           </div>
           <div class="input-group">
-            <label for="rice-method">Cooking Method</label>
+            <label for="rice-method" data-en="Cooking Method" data-hi="पकाने का तरीका">Cooking Method</label>
             <select id="rice-method" class="full-select">
-              <option value="cooker">Pressure Cooker</option>
-              <option value="pot">Open Pot / Saucepan</option>
+              <option value="cooker" data-en="Pressure Cooker" data-hi="प्रेशर कुकर">Pressure Cooker</option>
+              <option value="pot" data-en="Open Pot / Saucepan" data-hi="खुला पतीला / भगोना">Open Pot / Saucepan</option>
             </select>
           </div>
           <div class="input-group">
-            <label for="rice-cups">Uncooked Cups (240 ml)</label>
+            <label for="rice-cups" data-en="Uncooked Cups (240 ml)" data-hi="कच्चा माप (कप 240 ml)">Uncooked Cups (240 ml)</label>
             <input type="number" id="rice-cups" class="plain-input" value="1" min="0.25" max="50" step="0.25" inputmode="decimal" />
           </div>
         </div>
@@ -197,58 +182,36 @@
       <div id="calc-dosa" class="calc-panel hidden">
         <div class="calc-inputs">
           <div class="input-group">
-            <label for="dosa-type">Batter Type</label>
+            <label for="dosa-type" data-en="Batter Type" data-hi="बैटर का प्रकार">Batter Type</label>
             <select id="dosa-type" class="full-select">
-              <option value="dosa">Crispy Dosa (3:1 Rice to Urad Dal)</option>
-              <option value="idli">Soft Idli (4:1 Idli Rice to Urad Dal)</option>
+              <option value="dosa" data-en="Crispy Dosa (3:1 Rice to Urad Dal)" data-hi="क्रिस्पी डोसा (3:1 चावल और उड़द दाल)">Crispy Dosa (3:1 Rice to Urad Dal)</option>
+              <option value="idli" data-en="Soft Idli (4:1 Idli Rice to Urad Dal)" data-hi="नरम इडली (4:1 इडली चावल और उड़द दाल)">Soft Idli (4:1 Idli Rice to Urad Dal)</option>
             </select>
           </div>
           <div class="input-group">
-            <label for="dosa-servings">Number of People (4–5 dosas/idlis each)</label>
+            <label for="dosa-servings" data-en="Number of People (4–5 dosas/idlis each)" data-hi="लोगों की संख्या (4–5 डोसा/इडली प्रति व्यक्ति)">Number of People (4–5 dosas/idlis each)</label>
             <input type="number" id="dosa-servings" class="plain-input" value="4" min="1" max="50" inputmode="numeric" />
           </div>
         </div>
         <div id="dosa-result" class="calc-result-grid"></div>
       </div>
 
-      <!-- Chai Batch Calculator -->
       <div id="calc-chai" class="calc-panel hidden">
         <div class="calc-inputs">
           <div class="input-group">
-            <label for="chai-cups">Number of Cups (150 ml each)</label>
+            <label for="chai-cups" data-en="Number of Cups (150 ml each)" data-hi="चाय के कप (150 ml प्रति कप)">Number of Cups (150 ml each)</label>
             <input type="number" id="chai-cups" class="plain-input" value="4" min="1" max="100" inputmode="numeric" />
           </div>
           <div class="input-group">
-            <label for="chai-style">Chai Style</label>
+            <label for="chai-style" data-en="Chai Style" data-hi="चाय का स्वाद">Chai Style</label>
             <select id="chai-style" class="full-select">
-              <option value="kadak">Kadak Masala Chai (60% Water / 40% Milk)</option>
-              <option value="milky">Rich Milky Chai (50% Water / 50% Milk)</option>
-              <option value="light">Light Everyday Chai (70% Water / 30% Milk)</option>
+              <option value="kadak" data-en="Kadak Masala Chai (60% Water / 40% Milk)" data-hi="कड़क मसाला चाय (60% पानी / 40% दूध)">Kadak Masala Chai (60% Water / 40% Milk)</option>
+              <option value="milky" data-en="Rich Milky Chai (50% Water / 50% Milk)" data-hi="गाढ़ी दूध वाली चाय (50% पानी / 50% दूध)">Rich Milky Chai (50% Water / 50% Milk)</option>
+              <option value="light" data-en="Light Everyday Chai (70% Water / 30% Milk)" data-hi="हल्की रोज़ाना चाय (70% पानी / 30% दूध)">Light Everyday Chai (70% Water / 30% Milk)</option>
             </select>
           </div>
         </div>
         <div id="chai-result" class="calc-result-grid"></div>
-      </div>
-
-      <!-- Indian Party / Guest Quantity Calculator -->
-      <div id="calc-party" class="calc-panel hidden">
-        <div class="calc-inputs">
-          <div class="input-group">
-            <label for="party-guests">Number of Guests</label>
-            <input type="number" id="party-guests" class="plain-input" value="15" min="2" max="500" inputmode="numeric" />
-          </div>
-          <div class="input-group">
-            <label for="party-buffer">Serving Style</label>
-            <select id="party-buffer" class="full-select">
-              <option value="1">Standard Plated Meal</option>
-              <option value="1.15" selected>Open Buffet (+15% safety buffer)</option>
-            </select>
-          </div>
-        </div>
-        <div id="party-result" class="calc-result-grid"></div>
-        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
-          <a id="party-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary wa-btn">💬 Share Party List on WhatsApp</a>
-        </div>
       </div>
     </section>
 
@@ -257,27 +220,27 @@
       <div class="card-header-row">
         <div>
           <h2 id="recipes-heading">YouTube Recipe Hub</h2>
-          <p class="subtext">Curated Hindi &amp; English recipes by cuisine — tap to watch on YouTube, then paste any video's ingredients into the Scaler</p>
+          <p class="subtext" data-en="Curated Hindi &amp; English recipes by cuisine — tap to watch on YouTube" data-hi="हिंदी और अंग्रेज़ी की चुनिंदा रेसिपी — यूट्यूब पर देखने के लिए टैप करें">Curated Hindi &amp; English recipes by cuisine — tap to watch on YouTube</p>
         </div>
         <div class="lang-filter" role="group" aria-label="Filter recipes by language">
-          <button type="button" class="lang-btn active" data-lang="all">All</button>
+          <button type="button" class="lang-btn active" data-lang="all" data-en="All" data-hi="सभी">All</button>
           <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
           <button type="button" class="lang-btn" data-lang="en">English</button>
         </div>
       </div>
 
       <div class="recipe-toolbar">
-        <input type="search" id="recipe-search" class="chart-search" placeholder="Search recipes or playlists (samosa, pasta, playlist)..." aria-label="Search recipes" />
+        <input type="search" id="recipe-search" class="chart-search" placeholder="Search recipes or playlists (samosa, pasta, playlist)..." data-en-ph="Search recipes or playlists (samosa, pasta, playlist)..." data-hi-ph="रेसिपी या प्लेलिस्ट खोजें (समोसा, पास्ता, दाल)..." aria-label="Search recipes" />
       </div>
 
       <div class="scroll-pills cuisine-tabs" role="tablist" aria-label="Cuisine subsections">
-        <button type="button" class="cuisine-tab active" data-cuisine="indian" role="tab" aria-selected="true">🇮🇳 Indian</button>
-        <button type="button" class="cuisine-tab" data-cuisine="playlists" role="tab" aria-selected="false">📺 Playlists</button>
-        <button type="button" class="cuisine-tab" data-cuisine="chinese" role="tab" aria-selected="false">🥡 Chinese</button>
-        <button type="button" class="cuisine-tab" data-cuisine="european" role="tab" aria-selected="false">🍝 European</button>
-        <button type="button" class="cuisine-tab" data-cuisine="western" role="tab" aria-selected="false">🍔 Western</button>
-        <button type="button" class="cuisine-tab" data-cuisine="japanese" role="tab" aria-selected="false">🍣 Japanese</button>
-        <button type="button" class="cuisine-tab" data-cuisine="all" role="tab" aria-selected="false">All</button>
+        <button type="button" class="cuisine-tab active" data-cuisine="indian" role="tab" aria-selected="true" data-en="🇮🇳 Indian" data-hi="🇮🇳 भारतीय">🇮🇳 Indian</button>
+        <button type="button" class="cuisine-tab" data-cuisine="playlists" role="tab" aria-selected="false" data-en="📺 Playlists" data-hi="📺 प्लेलिस्ट">📺 Playlists</button>
+        <button type="button" class="cuisine-tab" data-cuisine="chinese" role="tab" aria-selected="false" data-en="🥡 Chinese" data-hi="🥡 चाइनीज़">🥡 Chinese</button>
+        <button type="button" class="cuisine-tab" data-cuisine="european" role="tab" aria-selected="false" data-en="🍝 European" data-hi="🍝 यूरोपियन">🍝 European</button>
+        <button type="button" class="cuisine-tab" data-cuisine="western" role="tab" aria-selected="false" data-en="🍔 Western" data-hi="🍔 वेस्टर्न">🍔 Western</button>
+        <button type="button" class="cuisine-tab" data-cuisine="japanese" role="tab" aria-selected="false" data-en="🍣 Japanese" data-hi="🍣 जापानी">🍣 Japanese</button>
+        <button type="button" class="cuisine-tab" data-cuisine="all" role="tab" aria-selected="false" data-en="All" data-hi="सभी">All</button>
       </div>
 
       <div id="recipes-container" class="recipes-container"></div>
@@ -288,7 +251,7 @@
       <div class="card-header-row">
         <div>
           <h2 id="scaler-heading">Smart Recipe Scaler</h2>
-          <p class="subtext">Paste any ingredient list to halve, double, or scale for guests with clean fractions</p>
+          <p class="subtext" data-en="Add or paste ingredients to halve, double, or convert to grams" data-hi="सामग्री जोड़ें या पेस्ट करें और मात्रा आधी, दोगुनी या ग्राम में बदलें">Add or paste ingredients to halve, double, or convert to grams</p>
         </div>
         <div class="scaler-multipliers">
           <button type="button" class="mult-btn" data-mult="0.5">0.5×</button>
@@ -299,7 +262,7 @@
       </div>
 
       <div class="scaler-servings-row">
-        <label>Scale by servings:</label>
+        <label data-en="Scale by servings:" data-hi="लोगों के हिसाब से बदलें:">Scale by servings:</label>
         <div class="servings-inputs">
           <input type="number" id="scale-from" value="2" min="1" step="1" inputmode="numeric" aria-label="Original servings" />
           <span>→</span>
@@ -308,9 +271,8 @@
         </div>
       </div>
 
-      <!-- Minimum-effort Quick-Add Builder -->
       <div class="quick-add-bar">
-        <span class="presets-label">Quick Add:</span>
+        <span class="presets-label" data-en="Quick Add:" data-hi="जल्दी जोड़ें:">Quick Add:</span>
         <select id="qa-qty" aria-label="Quick add quantity">
           <option value="1/4">¼</option>
           <option value="1/2">½</option>
@@ -323,44 +285,44 @@
           <option value="250">250</option>
         </select>
         <select id="qa-unit" aria-label="Quick add unit">
-          <option value="cup">cup</option>
-          <option value="katori">katori</option>
-          <option value="tbsp">tbsp</option>
-          <option value="tsp">tsp</option>
-          <option value="g">g</option>
-          <option value="ml">ml</option>
+          <option value="cup" data-en="cup" data-hi="कप">cup</option>
+          <option value="katori" data-en="katori" data-hi="कटोरी">katori</option>
+          <option value="tbsp" data-en="tbsp" data-hi="बड़ा चम्मच">tbsp</option>
+          <option value="tsp" data-en="tsp" data-hi="छोटा चम्मच">tsp</option>
+          <option value="g" data-en="g" data-hi="ग्राम">g</option>
+          <option value="ml" data-en="ml" data-hi="ml">ml</option>
         </select>
         <select id="qa-item" aria-label="Quick add ingredient">
-          <option value="atta">Atta</option>
-          <option value="maida">Maida</option>
-          <option value="besan">Besan</option>
-          <option value="suji">Suji / Rava</option>
-          <option value="rice">Rice</option>
-          <option value="toor dal">Toor / Moong Dal</option>
-          <option value="sugar">Sugar</option>
-          <option value="ghee">Ghee</option>
-          <option value="oil">Oil</option>
-          <option value="butter">Butter</option>
-          <option value="milk">Milk</option>
-          <option value="water">Water</option>
-          <option value="dahi">Dahi / Curd</option>
-          <option value="paneer">Paneer</option>
-          <option value="salt">Salt</option>
-          <option value="chilli powder">Chilli Powder</option>
+          <option value="atta" data-en="Atta" data-hi="आटा">Atta</option>
+          <option value="maida" data-en="Maida" data-hi="मैदा">Maida</option>
+          <option value="besan" data-en="Besan" data-hi="बेसन">Besan</option>
+          <option value="suji" data-en="Suji / Rava" data-hi="सूजी / रवा">Suji / Rava</option>
+          <option value="rice" data-en="Rice" data-hi="चावल">Rice</option>
+          <option value="toor dal" data-en="Toor / Moong Dal" data-hi="अरहर / मूंग दाल">Toor / Moong Dal</option>
+          <option value="sugar" data-en="Sugar" data-hi="चीनी">Sugar</option>
+          <option value="ghee" data-en="Ghee" data-hi="घी">Ghee</option>
+          <option value="oil" data-en="Oil" data-hi="तेल">Oil</option>
+          <option value="butter" data-en="Butter" data-hi="मक्खन">Butter</option>
+          <option value="milk" data-en="Milk" data-hi="दूध">Milk</option>
+          <option value="water" data-en="Water" data-hi="पानी">Water</option>
+          <option value="dahi" data-en="Dahi / Curd" data-hi="दही">Dahi / Curd</option>
+          <option value="paneer" data-en="Paneer" data-hi="पनीर">Paneer</option>
+          <option value="salt" data-en="Salt" data-hi="नमक">Salt</option>
+          <option value="chilli powder" data-en="Chilli Powder" data-hi="लाल मिर्च">Chilli Powder</option>
         </select>
-        <button type="button" id="qa-add-btn" class="btn-primary btn-sm">+ Add</button>
+        <button type="button" id="qa-add-btn" class="btn-primary btn-sm" data-en="+ Add" data-hi="+ जोड़ें">+ Add</button>
       </div>
 
       <div class="scaler-grid">
         <div class="input-group">
           <div class="scaler-output-head">
-            <label for="scaler-input">Ingredients (tap to edit or paste)</label>
+            <label for="scaler-input" data-en="Ingredients (tap to edit or paste)" data-hi="सामग्री (बदलें या पेस्ट करें)">Ingredients (tap to edit or paste)</label>
             <div class="scaler-head-btns">
-              <button type="button" id="paste-recipe-btn" class="btn-secondary btn-sm">📋 Paste</button>
-              <button type="button" id="clear-recipe-btn" class="btn-secondary btn-sm">Clear</button>
+              <button type="button" id="paste-recipe-btn" class="btn-secondary btn-sm" data-en="📋 Paste" data-hi="📋 पेस्ट">📋 Paste</button>
+              <button type="button" id="clear-recipe-btn" class="btn-secondary btn-sm" data-en="Clear" data-hi="साफ़">Clear</button>
             </div>
           </div>
-          <textarea id="scaler-input" rows="7" placeholder="Tap '+ Add' above or paste any recipe here...">1 1/2 cups atta
+          <textarea id="scaler-input" rows="7" placeholder="Tap '+ Add' above or paste any recipe here..." data-en-ph="Tap '+ Add' above or paste any recipe here..." data-hi-ph="ऊपर '+ जोड़ें' दबाएं या कोई भी रेसिपी पेस्ट करें...">1 1/2 cups atta
 2 tbsp ghee
 1/2 tsp salt
 2 green chillies, chopped
@@ -369,11 +331,11 @@
         </div>
         <div class="input-group">
           <div class="scaler-output-head">
-            <label for="scaler-output">Scaled (<span id="scaler-mult-label">2×</span>)</label>
+            <label for="scaler-output"><span data-en="Scaled" data-hi="नया माप">Scaled</span> (<span id="scaler-mult-label">2×</span>)</label>
             <div class="scaler-head-btns">
-              <button type="button" id="metric-toggle-btn" class="btn-secondary btn-sm" aria-pressed="false">⚖️ g/ml</button>
-              <button type="button" id="copy-scaled-btn" class="btn-secondary btn-sm">📋 Copy</button>
-              <a id="wa-share-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm wa-btn">💬 Share</a>
+              <button type="button" id="metric-toggle-btn" class="btn-secondary btn-sm" aria-pressed="false" data-en="⚖️ g/ml" data-hi="⚖️ ग्राम/ml">⚖️ g/ml</button>
+              <button type="button" id="copy-scaled-btn" class="btn-secondary btn-sm" data-en="📋 Copy" data-hi="📋 कॉपी">📋 Copy</button>
+              <a id="wa-share-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm wa-btn" data-en="💬 Share" data-hi="💬 शेयर">💬 Share</a>
             </div>
           </div>
           <div id="scaler-output" class="scaler-output" aria-live="polite"></div>
@@ -387,24 +349,24 @@
       <div class="card-header-row">
         <div>
           <h2 id="charts-heading">Kitchen Charts &amp; Swaps</h2>
-          <p class="subtext">Searchable Indian household cheat sheets &amp; emergency substitutions</p>
+          <p class="subtext" data-en="Searchable Indian household cheat sheets &amp; emergency substitutions" data-hi="भारतीय रसोई के आसान माप चार्ट और ज़रूरी विकल्प">Searchable Indian household cheat sheets &amp; emergency substitutions</p>
         </div>
         <div class="chart-actions">
           <div class="search-voice-wrap">
             <input type="search" id="chart-search" class="chart-search" placeholder="Search (atta, oz, dahi, ghee)..." aria-label="Search conversion charts" />
             <button type="button" id="voice-search-btn" class="btn-secondary hidden" title="Voice search (hands-free)">🎙️</button>
           </div>
-          <button type="button" id="print-chart-btn" class="btn-secondary">🖨️ Print</button>
-          <button type="button" id="notes-toggle-btn" class="btn-secondary" aria-expanded="false">📝 My Notes</button>
+          <button type="button" id="print-chart-btn" class="btn-secondary" data-en="🖨️ Print" data-hi="🖨️ प्रिंट">🖨️ Print</button>
+          <button type="button" id="notes-toggle-btn" class="btn-secondary" aria-expanded="false" data-en="📝 My Notes" data-hi="📝 मेरे नोट्स">📝 My Notes</button>
         </div>
       </div>
 
       <div id="kitchen-notes-box" class="katori-bar hidden" style="flex-direction:column;align-items:stretch;">
         <div class="scaler-output-head">
-          <span class="katori-label">📝 My Kitchen Notes (saved on this device)</span>
+          <span class="katori-label" data-en="📝 My Kitchen Notes (saved on this device)" data-hi="📝 मेरे रसोई नोट्स (इसी फ़ोन में सुरक्षित)">📝 My Kitchen Notes (saved on this device)</span>
           <span id="notes-saved-status" class="subtext" style="margin:0;"></span>
         </div>
-        <textarea id="kitchen-notes-input" class="plain-input" rows="3" placeholder="e.g. My 5L cooker: 4 whistles for Rajma • Dadi's Kheer: 1L milk + 2 tbsp rice"></textarea>
+        <textarea id="kitchen-notes-input" class="plain-input" rows="3" placeholder="e.g. My 5L cooker: 4 whistles for Rajma • Dadi's Kheer: 1L milk + 2 tbsp rice" data-en-ph="e.g. My 5L cooker: 4 whistles for Rajma • Dadi's Kheer: 1L milk + 2 tbsp rice" data-hi-ph="जैसे: मेरा 5L कुकर: राजमा के लिए 4 सीटी • खीर: 1 लीटर दूध + 2 चम्मच चावल"></textarea>
       </div>
 
       <div class="scroll-pills chart-tabs" role="tablist" aria-label="Chart categories">
@@ -424,8 +386,8 @@
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <h2 id="qr-heading">Scan to Open on Any Phone</h2>
-          <p class="subtext">Stick this QR code on your fridge or share with family</p>
+          <h2 id="qr-heading" data-en="Scan to Open on Any Phone" data-hi="फ़ोन से खोलने के लिए स्कैन करें">Scan to Open on Any Phone</h2>
+          <p class="subtext" data-en="Stick this QR code on your fridge or share with family" data-hi="इसे फ्रिज पर चिपकाएँ या परिवार के साथ शेयर करें">Stick this QR code on your fridge or share with family</p>
         </div>
         <button type="button" id="close-qr-btn" class="modal-close" aria-label="Close QR popup">✕</button>
       </div>
@@ -434,20 +396,20 @@
         <div id="qr-render" class="qr-render" aria-label="QR Code">
           <img src="qrcode.svg" alt="QR Code to open RasoiConvert" id="qr-fallback-img" />
         </div>
-        <span id="qr-caption" class="qr-caption">Scan with Phone Camera</span>
+        <span id="qr-caption" class="qr-caption" data-en="Scan with Phone Camera" data-hi="फ़ोन कैमरे से स्कैन करें">Scan with Phone Camera</span>
       </div>
 
       <div class="qr-url-box">
-        <label for="qr-url-input">Website URL</label>
+        <label for="qr-url-input" data-en="Website URL" data-hi="वेबसाइट लिंक">Website URL</label>
         <div class="qr-url-controls">
           <input type="url" id="qr-url-input" placeholder="https://your-site.com" aria-label="URL for QR code" />
-          <button type="button" id="qr-update-btn" class="btn-primary">Update</button>
+          <button type="button" id="qr-update-btn" class="btn-primary" data-en="Update" data-hi="अपडेट">Update</button>
         </div>
       </div>
 
       <div class="qr-buttons">
-        <button type="button" id="download-qr-btn" class="btn-secondary">⬇ Download PNG</button>
-        <button type="button" id="copy-url-btn" class="btn-secondary">📋 Copy Link</button>
+        <button type="button" id="download-qr-btn" class="btn-secondary" data-en="⬇ Download PNG" data-hi="⬇ PNG डाउनलोड">⬇ Download PNG</button>
+        <button type="button" id="copy-url-btn" class="btn-secondary" data-en="📋 Copy Link" data-hi="📋 लिंक कॉपी">📋 Copy Link</button>
       </div>
       <p id="qr-status" class="qr-status" aria-live="polite"></p>
     </div>
@@ -458,24 +420,24 @@
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <h2 id="timer-heading">Kitchen Timer</h2>
-          <p class="subtext">Runs quietly while you convert or check recipes</p>
+          <h2 id="timer-heading" data-en="Kitchen Timer" data-hi="रसोई टाइमर">Kitchen Timer</h2>
+          <p class="subtext" data-en="Runs quietly while you convert or check recipes" data-hi="खाना बनाते समय बैकग्राउंड में चलता रहता है">Runs quietly while you convert or check recipes</p>
         </div>
         <button type="button" id="close-timer-btn" class="modal-close" aria-label="Close timer popup">✕</button>
       </div>
 
       <div class="timer-presets">
-        <button type="button" class="timer-preset-btn" data-mins="2">2 min<small>Chai / Tadka</small></button>
-        <button type="button" class="timer-preset-btn" data-mins="5">5 min<small>Simmer</small></button>
-        <button type="button" class="timer-preset-btn" data-mins="10">10 min<small>Rest Dough</small></button>
-        <button type="button" class="timer-preset-btn" data-mins="15">15 min<small>Soak / Steam</small></button>
+        <button type="button" class="timer-preset-btn" data-mins="2"><span data-en="2 min" data-hi="2 मिनट">2 min</span><small data-en="Chai / Tadka" data-hi="चाय / तड़का">Chai / Tadka</small></button>
+        <button type="button" class="timer-preset-btn" data-mins="5"><span data-en="5 min" data-hi="5 मिनट">5 min</span><small data-en="Simmer" data-hi="धीमी आंच">Simmer</small></button>
+        <button type="button" class="timer-preset-btn" data-mins="10"><span data-en="10 min" data-hi="10 मिनट">10 min</span><small data-en="Rest Dough" data-hi="आटा सेट करें">Rest Dough</small></button>
+        <button type="button" class="timer-preset-btn" data-mins="15"><span data-en="15 min" data-hi="15 मिनट">15 min</span><small data-en="Soak / Steam" data-hi="भिगोना / भाप">Soak / Steam</small></button>
       </div>
 
       <div class="qr-url-box" style="margin-top:14px;">
-        <label for="timer-custom-mins">Custom Minutes</label>
+        <label for="timer-custom-mins" data-en="Custom Minutes" data-hi="मनचाहे मिनट">Custom Minutes</label>
         <div class="qr-url-controls">
           <input type="number" id="timer-custom-mins" value="7" min="1" max="180" inputmode="numeric" />
-          <button type="button" id="start-custom-timer-btn" class="btn-primary">Start Timer</button>
+          <button type="button" id="start-custom-timer-btn" class="btn-primary" data-en="Start Timer" data-hi="टाइमर शुरू करें">Start Timer</button>
         </div>
       </div>
     </div>
@@ -501,13 +463,13 @@
   <footer class="site-footer">
     <div class="container">
       <p>
-        RasoiConvert • 1 Cup = 240 ml • 1 Pao = 250 g •
-        <button type="button" id="open-qr-btn" class="footer-link-btn">📱 Share / Print QR</button>
+        <span data-en="RasoiConvert • 1 Cup = 240 ml • 1 Pao = 250 g •" data-hi="रसोईकन्वर्ट • 1 कप = 240 ml • 1 पाव = 250 ग्राम •">RasoiConvert • 1 Cup = 240 ml • 1 Pao = 250 g •</span>
+        <button type="button" id="open-qr-btn" class="footer-link-btn" data-en="📱 Share / Print QR" data-hi="📱 QR शेयर / प्रिंट करें">📱 Share / Print QR</button>
       </p>
     </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
-  <script src="app.js?v=17" defer></script>
+  <script src="app.js?v=18" defer></script>
 </body>
 </html>

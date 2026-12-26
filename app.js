@@ -1,76 +1,80 @@
 (() => {
   "use strict";
 
+  // --- Language Helper ---
+  const isHi = () => (localStorage.getItem("rasoi_lang") || "en") === "hi";
+  const lbl = (en, hi) => (isHi() ? hi : en);
+
   // --- Conversion Data ---
   const WEIGHT_UNITS = [
-    { id: "oz", label: "Ounce (oz)", factor: 28.349523125 },
-    { id: "lb", label: "Pound (lb)", factor: 453.59237 },
-    { id: "g", label: "Gram (g)", factor: 1 },
-    { id: "kg", label: "Kilogram (kg)", factor: 1000 },
-    { id: "pao", label: "Pao (250 g)", factor: 250 },
-    { id: "stick", label: "Butter Stick (113.4 g)", factor: 113.398 },
-    { id: "tola", label: "Tola (11.66 g)", factor: 11.6638038 },
-    { id: "mg", label: "Milligram (mg)", factor: 0.001 }
+    { id: "oz", label: "Ounce (oz)", hi: "औंस (oz)", factor: 28.349523125 },
+    { id: "lb", label: "Pound (lb)", hi: "पाउंड (lb)", factor: 453.59237 },
+    { id: "g", label: "Gram (g)", hi: "ग्राम (g)", factor: 1 },
+    { id: "kg", label: "Kilogram (kg)", hi: "किलोग्राम (kg)", factor: 1000 },
+    { id: "pao", label: "Pao (250 g)", hi: "पाव (250 ग्राम)", factor: 250 },
+    { id: "stick", label: "Butter Stick (113.4 g)", hi: "बटर स्टिक (113.4 g)", factor: 113.398 },
+    { id: "tola", label: "Tola (11.66 g)", hi: "तोला (11.66 ग्राम)", factor: 11.6638038 },
+    { id: "mg", label: "Milligram (mg)", hi: "मिलीग्राम (mg)", factor: 0.001 }
   ];
 
   let katoriMl = Number(localStorage.getItem("rasoi_katori_ml")) || 150;
 
   function getVolumeUnits() {
     return [
-      { id: "fl_oz_us", label: "Fluid Ounce (US fl oz)", factor: 29.5735295625 },
-      { id: "fl_oz_uk", label: "Fluid Ounce (UK fl oz)", factor: 28.4130625 },
-      { id: "l", label: "Liter (L)", factor: 1000 },
-      { id: "ml", label: "Milliliter (ml)", factor: 1 },
-      { id: "cup_us", label: "Recipe Cup (240 ml)", factor: 240 },
-      { id: "cup_metric", label: "Metric Cup (250 ml)", factor: 250 },
-      { id: "katori", label: `Your Katori (${katoriMl} ml)`, factor: katoriMl },
-      { id: "tbsp", label: "Tablespoon (15 ml)", factor: 15 },
-      { id: "tsp", label: "Teaspoon (5 ml)", factor: 5 },
-      { id: "pint_us", label: "US Pint (473 ml)", factor: 473.176473 },
-      { id: "pint_uk", label: "UK Pint (568 ml)", factor: 568.26125 }
+      { id: "fl_oz_us", label: lbl("Fluid Ounce (US fl oz)", "फ़्लूइड औंस (US fl oz)"), factor: 29.5735295625 },
+      { id: "fl_oz_uk", label: lbl("Fluid Ounce (UK fl oz)", "फ़्लूइड औंस (UK fl oz)"), factor: 28.4130625 },
+      { id: "l", label: lbl("Liter (L)", "लीटर (L)"), factor: 1000 },
+      { id: "ml", label: lbl("Milliliter (ml)", "मिलीलीटर (ml)"), factor: 1 },
+      { id: "cup_us", label: lbl("Recipe Cup (240 ml)", "रेसिपी कप (240 ml)"), factor: 240 },
+      { id: "cup_metric", label: lbl("Metric Cup (250 ml)", "मेट्रिक कप (250 ml)"), factor: 250 },
+      { id: "katori", label: lbl(`Your Katori (${katoriMl} ml)`, `आपकी कटोरी (${katoriMl} ml)`), factor: katoriMl },
+      { id: "tbsp", label: lbl("Tablespoon (15 ml)", "बड़ा चम्मच (15 ml)"), factor: 15 },
+      { id: "tsp", label: lbl("Teaspoon (5 ml)", "छोटा चम्मच (5 ml)"), factor: 5 },
+      { id: "pint_us", label: lbl("US Pint (473 ml)", "US पिंट (473 ml)"), factor: 473.176473 },
+      { id: "pint_uk", label: lbl("UK Pint (568 ml)", "UK पिंट (568 ml)"), factor: 568.26125 }
     ];
   }
 
   const INGREDIENTS = [
-    { id: "atta", name: "Atta (Whole Wheat Flour)", gramsPerCup: 120 },
-    { id: "maida", name: "Maida (All-Purpose Flour)", gramsPerCup: 125 },
-    { id: "besan", name: "Besan (Gram Flour)", gramsPerCup: 95 },
-    { id: "suji", name: "Suji / Rava (Semolina)", gramsPerCup: 170 },
-    { id: "rice", name: "Basmati Rice (Uncooked)", gramsPerCup: 185 },
-    { id: "poha", name: "Poha (Flattened Rice)", gramsPerCup: 85 },
-    { id: "sugar", name: "Sugar (Granulated / Cheeni)", gramsPerCup: 200 },
-    { id: "powder_sugar", name: "Powdered Sugar / Bura", gramsPerCup: 120 },
-    { id: "jaggery", name: "Jaggery (Grated Gud)", gramsPerCup: 160 },
-    { id: "ghee", name: "Ghee (Melted)", gramsPerCup: 215 },
-    { id: "oil", name: "Cooking Oil", gramsPerCup: 215 },
-    { id: "butter", name: "Butter (Softened)", gramsPerCup: 225 },
-    { id: "milk", name: "Milk / Water", gramsPerCup: 240 },
-    { id: "dahi", name: "Dahi / Curd", gramsPerCup: 240 },
-    { id: "toor_dal", name: "Toor / Moong Dal (Uncooked)", gramsPerCup: 195 },
-    { id: "chana_dal", name: "Chana Dal (Uncooked)", gramsPerCup: 190 },
-    { id: "oats", name: "Rolled Oats", gramsPerCup: 90 },
-    { id: "cocoa", name: "Cocoa Powder", gramsPerCup: 85 },
-    { id: "coconut", name: "Fresh Grated Coconut", gramsPerCup: 100 },
-    { id: "peanuts", name: "Raw Peanuts (Mungfali)", gramsPerCup: 145 }
+    { id: "atta", name: "Atta (Whole Wheat Flour)", hi: "गेहूं का आटा", gramsPerCup: 120 },
+    { id: "maida", name: "Maida (All-Purpose Flour)", hi: "मैदा", gramsPerCup: 125 },
+    { id: "besan", name: "Besan (Gram Flour)", hi: "बेसन", gramsPerCup: 95 },
+    { id: "suji", name: "Suji / Rava (Semolina)", hi: "सूजी / रवा", gramsPerCup: 170 },
+    { id: "rice", name: "Basmati Rice (Uncooked)", hi: "बासमती चावल (कच्चा)", gramsPerCup: 185 },
+    { id: "poha", name: "Poha (Flattened Rice)", hi: "पोहा", gramsPerCup: 85 },
+    { id: "sugar", name: "Sugar (Granulated / Cheeni)", hi: "चीनी (दानेदार)", gramsPerCup: 200 },
+    { id: "powder_sugar", name: "Powdered Sugar / Bura", hi: "पिसी चीनी / बूरा", gramsPerCup: 120 },
+    { id: "jaggery", name: "Jaggery (Grated Gud)", hi: "कद्दूकस किया गुड़", gramsPerCup: 160 },
+    { id: "ghee", name: "Ghee (Melted)", hi: "पिघला हुआ घी", gramsPerCup: 215 },
+    { id: "oil", name: "Cooking Oil", hi: "खाना पकाने का तेल", gramsPerCup: 215 },
+    { id: "butter", name: "Butter (Softened)", hi: "मक्खन (मुलायम)", gramsPerCup: 225 },
+    { id: "milk", name: "Milk / Water", hi: "दूध / पानी", gramsPerCup: 240 },
+    { id: "dahi", name: "Dahi / Curd", hi: "दही", gramsPerCup: 240 },
+    { id: "toor_dal", name: "Toor / Moong Dal (Uncooked)", hi: "अरहर / मूंग दाल (कच्ची)", gramsPerCup: 195 },
+    { id: "chana_dal", name: "Chana Dal (Uncooked)", hi: "चना दाल (कच्ची)", gramsPerCup: 190 },
+    { id: "oats", name: "Rolled Oats", hi: "ओट्स", gramsPerCup: 90 },
+    { id: "cocoa", name: "Cocoa Powder", hi: "कोको पाउडर", gramsPerCup: 85 },
+    { id: "coconut", name: "Fresh Grated Coconut", hi: "ताज़ा कसा नारियल", gramsPerCup: 100 },
+    { id: "peanuts", name: "Raw Peanuts (Mungfali)", hi: "कच्ची मूंगफली", gramsPerCup: 145 }
   ];
 
   function getIngredientUnits() {
     return [
-      { id: "cup", label: "Standard Cup (240 ml)", type: "vol", cups: 1 },
-      { id: "katori", label: `Your Katori (${katoriMl} ml)`, type: "vol", cups: katoriMl / 240 },
-      { id: "tbsp", label: "Tablespoon (15 ml)", type: "vol", cups: 1 / 16 },
-      { id: "tsp", label: "Teaspoon (5 ml)", type: "vol", cups: 1 / 48 },
-      { id: "g", label: "Grams (g)", type: "wt", grams: 1 },
-      { id: "kg", label: "Kilograms (kg)", type: "wt", grams: 1000 },
-      { id: "oz", label: "Ounces (oz)", type: "wt", grams: 28.349523125 },
-      { id: "lb", label: "Pounds (lb)", type: "wt", grams: 453.59237 }
+      { id: "cup", label: lbl("Standard Cup (240 ml)", "स्टैंडर्ड कप (240 ml)"), type: "vol", cups: 1 },
+      { id: "katori", label: lbl(`Your Katori (${katoriMl} ml)`, `आपकी कटोरी (${katoriMl} ml)`), type: "vol", cups: katoriMl / 240 },
+      { id: "tbsp", label: lbl("Tablespoon (15 ml)", "बड़ा चम्मच (15 ml)"), type: "vol", cups: 1 / 16 },
+      { id: "tsp", label: lbl("Teaspoon (5 ml)", "छोटा चम्मच (5 ml)"), type: "vol", cups: 1 / 48 },
+      { id: "g", label: lbl("Grams (g)", "ग्राम (g)"), type: "wt", grams: 1 },
+      { id: "kg", label: lbl("Kilograms (kg)", "किलोग्राम (kg)"), type: "wt", grams: 1000 },
+      { id: "oz", label: lbl("Ounces (oz)", "औंस (oz)"), type: "wt", grams: 28.349523125 },
+      { id: "lb", label: lbl("Pounds (lb)", "पाउंड (lb)"), type: "wt", grams: 453.59237 }
     ];
   }
 
   const TEMP_UNITS = [
-    { id: "c", label: "Celsius (°C)" },
-    { id: "f", label: "Fahrenheit (°F)" },
-    { id: "gas", label: "Gas Mark (1–9)" }
+    { id: "c", label: "Celsius (°C)", hi: "सेल्सियस (°C)" },
+    { id: "f", label: "Fahrenheit (°F)", hi: "फ़ारेनहाइट (°F)" },
+    { id: "gas", label: "Gas Mark (1–9)", hi: "गैस मार्क (1–9)" }
   ];
 
   const BAKING_PANS = [
@@ -113,17 +117,103 @@
 
   // --- Rice & Dal Data ---
   const RICE_DAL_DATA = [
-    { id: "basmati", name: "Basmati Rice (Aged)", cookerRatio: 1.5, potRatio: 2.0, soak: "20–30 min", cookerNote: "1–2 whistles on medium", potNote: "12–15 min covered simmer" },
-    { id: "sona", name: "Sona Masoori / Daily Rice", cookerRatio: 2.0, potRatio: 2.5, soak: "15 min", cookerNote: "2–3 whistles on medium", potNote: "15–18 min covered simmer" },
-    { id: "brown", name: "Brown Rice", cookerRatio: 2.25, potRatio: 2.75, soak: "30–45 min", cookerNote: "3–4 whistles on medium", potNote: "35–40 min covered simmer" },
-    { id: "toor", name: "Toor / Arhar Dal", cookerRatio: 3.0, potRatio: 4.0, soak: "15–20 min", cookerNote: "3–4 whistles on medium", potNote: "30–35 min simmer" },
-    { id: "moong", name: "Yellow Moong Dal", cookerRatio: 2.5, potRatio: 3.5, soak: "10 min (optional)", cookerNote: "2 whistles on medium", potNote: "18–22 min simmer" },
-    { id: "chana", name: "Chana Dal", cookerRatio: 3.0, potRatio: 4.0, soak: "45–60 min", cookerNote: "4–5 whistles on medium", potNote: "40–45 min simmer" },
-    { id: "rajma", name: "Rajma / Kabuli Chole", cookerRatio: 3.5, potRatio: 5.0, soak: "8 hours (overnight)", cookerNote: "5–6 whistles (1 high, rest low)", potNote: "60–75 min simmer" }
+    { id: "basmati", name: "Basmati Rice (Aged)", hi: "बासमती चावल (पुराना)", cookerRatio: 1.5, potRatio: 2.0, soak: "20–30 min", soakHi: "20–30 मिनट", cookerNote: "1–2 whistles on medium", cookerNoteHi: "मीडियम आंच पर 1–2 सीटी", potNote: "12–15 min covered simmer", potNoteHi: "12–15 मिनट ढककर धीमी आंच पर" },
+    { id: "sona", name: "Sona Masoori / Daily Rice", hi: "सोना मसूरी / रोज़ाना चावल", cookerRatio: 2.0, potRatio: 2.5, soak: "15 min", soakHi: "15 मिनट", cookerNote: "2–3 whistles on medium", cookerNoteHi: "मीडियम आंच पर 2–3 सीटी", potNote: "15–18 min covered simmer", potNoteHi: "15–18 मिनट ढककर पकाएं" },
+    { id: "brown", name: "Brown Rice", hi: "ब्राउन राइस", cookerRatio: 2.25, potRatio: 2.75, soak: "30–45 min", soakHi: "30–45 मिनट", cookerNote: "3–4 whistles on medium", cookerNoteHi: "मीडियम आंच पर 3–4 सीटी", potNote: "35–40 min covered simmer", potNoteHi: "35–40 मिनट ढककर पकाएं" },
+    { id: "toor", name: "Toor / Arhar Dal", hi: "अरहर / तुअर दाल", cookerRatio: 3.0, potRatio: 4.0, soak: "15–20 min", soakHi: "15–20 मिनट", cookerNote: "3–4 whistles on medium", cookerNoteHi: "मीडियम आंच पर 3–4 सीटी", potNote: "30–35 min simmer", potNoteHi: "30–35 मिनट धीमी आंच पर" },
+    { id: "moong", name: "Yellow Moong Dal", hi: "पीली मूंग दाल", cookerRatio: 2.5, potRatio: 3.5, soak: "10 min (optional)", soakHi: "10 मिनट (वैकल्पिक)", cookerNote: "2 whistles on medium", cookerNoteHi: "मीडियम आंच पर 2 सीटी", potNote: "18–22 min simmer", potNoteHi: "18–22 मिनट धीमी आंच पर" },
+    { id: "chana", name: "Chana Dal", hi: "चना दाल", cookerRatio: 3.0, potRatio: 4.0, soak: "45–60 min", soakHi: "45–60 मिनट", cookerNote: "4–5 whistles on medium", cookerNoteHi: "मीडियम आंच पर 4–5 सीटी", potNote: "40–45 min simmer", potNoteHi: "40–45 मिनट धीमी आंच पर" },
+    { id: "rajma", name: "Rajma / Kabuli Chole", hi: "राजमा / काबुली छोले", cookerRatio: 3.5, potRatio: 5.0, soak: "8 hours (overnight)", soakHi: "8 घंटे (रात भर)", cookerNote: "5–6 whistles (1 high, rest low)", cookerNoteHi: "5–6 सीटी (1 तेज़, बाकी धीमी)", potNote: "60–75 min simmer", potNoteHi: "60–75 मिनट पकाएं" }
   ];
 
   // --- Reference Chart Builder ---
   function getCharts() {
+    if (isHi()) {
+      return {
+        weights: {
+          headers: ["माप", "ग्राम (g)", "किलोग्राम (kg)", "औंस (oz)", "पाउंड (lb)", "रसोई नोट"],
+          rows: [
+            ["1 तोला", "11.66 g", "0.012 kg", "0.41 oz", "0.026 lb", "मसाले या सोने का पारंपरिक माप"],
+            ["1 औंस (oz)", "28.35 g", "0.028 kg", "1 oz", "0.063 lb", "~2 बड़े चम्मच मक्खन या सूखे मसाले"],
+            ["100 ग्राम", "100 g", "0.10 kg", "3.53 oz", "0.22 lb", "मसाला पैकेट / पोषण लेबल का माप"],
+            ["1 बटर स्टिक (US)", "113.4 g", "0.113 kg", "4 oz", "0.25 lb", "½ कप मक्खन / 8 बड़े चम्मच"],
+            ["1 पाव (¼ किलो)", "250 g", "0.25 kg", "8.82 oz", "0.55 lb", "सब्ज़ी / पनीर / दही का सामान्य पैक"],
+            ["1 पाउंड (lb)", "453.59 g", "0.454 kg", "16 oz", "1 lb", "आधा किलो से थोड़ा कम"],
+            ["आधा किलो (½ kg)", "500 g", "0.50 kg", "17.64 oz", "1.10 lb", "दाल / आटे का आधा किलो पैक"],
+            ["1 किलोग्राम (kg)", "1000 g", "1 kg", "35.27 oz", "2.205 lb", "1 किलो आटा / चावल / चीनी"],
+            ["सवा किलो", "1250 g", "1.25 kg", "44.09 oz", "2.76 lb", "1 किलो + 1 पाव"]
+          ]
+        },
+        liquids: {
+          headers: ["माप", "मिलीलीटर (ml)", "लीटर (L)", "US fl oz", "भारतीय रसोई बराबर"],
+          rows: [
+            ["1 छोटा चम्मच (tsp)", "5 ml", "0.005 L", "0.17 fl oz", "1 छोटा चम्मच"],
+            ["1 बड़ा चम्मच (tbsp)", "15 ml", "0.015 L", "0.51 fl oz", "3 छोटे चम्मच"],
+            ["1 US fl oz", "29.57 ml", "0.030 L", "1 fl oz", "~2 बड़े चम्मच"],
+            ["¼ कप", "60 ml", "0.060 L", "2.03 fl oz", "4 बड़े चम्मच"],
+            ["½ कप", "120 ml", "0.120 L", "4.06 fl oz", "8 बड़े चम्मच"],
+            [`आपकी कटोरी (${katoriMl} ml)`, `${katoriMl} ml`, `${(katoriMl / 1000).toFixed(3)} L`, `${(katoriMl / 29.5735).toFixed(2)} fl oz`, "ऊपर सेटिंग से बदल सकते हैं"],
+            ["1 रेसिपी कप (US)", "240 ml", "0.240 L", "8.12 fl oz", `${(240 / katoriMl).toFixed(2)} कटोरी / 16 बड़े चम्मच`],
+            ["1 मेट्रिक कप", "250 ml", "0.250 L", "8.45 fl oz", "¼ लीटर (1 पाव दूध/पानी)"],
+            ["आधा लीटर (½ L)", "500 ml", "0.50 L", "16.91 fl oz", "2 मेट्रिक कप / 1 दूध की थैली"],
+            ["1 लीटर (L)", "1000 ml", "1 L", "33.81 fl oz", "4 मेट्रिक कप / 2 दूध की थैली"]
+          ]
+        },
+        ingredients: {
+          headers: ["राशन / मसाला", "1 कप (240 ml)", `1 कटोरी (${katoriMl} ml)`, "1 बड़ा चम्मच", "1 छोटा चम्मच"],
+          rows: [
+            ...INGREDIENTS.map((ing) => [
+              ing.hi,
+              `${ing.gramsPerCup} g`,
+              `${Math.round((ing.gramsPerCup * katoriMl) / 240)} g`,
+              `${(ing.gramsPerCup / 16).toFixed(1)} g`,
+              `${(ing.gramsPerCup / 48).toFixed(1)} g`
+            ]),
+            ["नमक (Table Salt)", "288 g", `${Math.round((288 * katoriMl) / 240)} g`, "18 g", "6 g"],
+            ["हल्दी / जीरा", "120 g", `${Math.round((120 * katoriMl) / 240)} g`, "7.5 g", "2.5 g"],
+            ["कश्मीरी मिर्च / गरम मसाला", "105 g", `${Math.round((105 * katoriMl) / 240)} g`, "6.5 g", "2.2 g"],
+            ["बेकिंग पाउडर", "192 g", `${Math.round((192 * katoriMl) / 240)} g`, "12 g", "4 g"],
+            ["मीठा सोडा (Baking Soda)", "220 g", `${Math.round((220 * katoriMl) / 240)} g`, "13.8 g", "4.6 g"]
+          ]
+        },
+        cooker: {
+          headers: ["खाना / ओवन", "भिगोना / तैयारी", "कुकर सीटी / तापमान", "पानी व रसोई टिप"],
+          rows: [
+            ["बासमती चावल", "20–30 मिनट", "1–2 सीटी (मीडियम)", "1 कप चावल में 1.5 कप पानी"],
+            ["अरहर / तुअर दाल", "30–45 मिनट", "3–4 सीटी (मीडियम)", "1 कप दाल में 3 कप पानी"],
+            ["पीली मूंग दाल", "15–30 मिनट", "2 सीटी (मीडियम)", "1 कप दाल में 2.5 कप पानी"],
+            ["चना दाल", "2–4 घंटे", "5–6 सीटी (मीडियम)", "1 कप दाल में 3 कप पानी"],
+            ["राजमा / काबुली छोले", "8–10 घंटे (रात भर)", "5–6 सीटी", "1 कप में 3.5 कप पानी"],
+            ["उबले आलू", "धोकर काट लें", "3 सीटी (मीडियम)", "आधे डूबने तक पानी डालें"],
+            ["चाशनी (1-तार: जलेबी/लड्डू)", "2 : 1 चीनी : पानी", "105–107 °C (1-तार)", "उंगली के बीच 1 पूरा तार बने"],
+            ["1 लीटर दूध से पनीर", "उबालकर आंच बंद करें", "80–85 °C + 2 चम्मच नींबू", "~180–220 ग्राम ताज़ा पनीर"],
+            ["मीडियम ओवन (केक / कुकीज़)", "10 मिनट प्री-हीट", "180 °C (350 °F / गैस 4)", "एयर फ्रायर: 160 °C, 20% कम समय"],
+            ["तेज़ ओवन (टिक्का / रोस्टिंग)", "10 मिनट प्री-हीट", "200 °C (400 °F / गैस 6)", "एयर फ्रायर: 180 °C, 20% कम समय"],
+            ["बहुत तेज़ (तंदूरी / पिज़्ज़ा)", "10 मिनट प्री-हीट", "220–240 °C (425–475 °F)", "कम समय के लिए तेज़ सेंक"]
+          ]
+        },
+        swaps: {
+          headers: ["सामग्री", "विकल्प / फ्रिज लाइफ", "फ्रीज़र / रसोई टिप"],
+          rows: [
+            ["छाछ (Buttermilk)", "1 कप दूध + 1 बड़ा चम्मच नींबू", "5–10 मिनट रखकर इस्तेमाल करें"],
+            ["दही (1 कप)", "¾ कप छाछ या सादा योगर्ट", "फ्रिज में 5–7 दिन ताज़ा रहता है"],
+            ["ताज़ी क्रीम (Cream)", "½ कप घर की मलाई + 2 चम्मच दूध", "या भीगे काजू का पेस्ट (वीगन)"],
+            ["गुड़ (1 कप)", "1 कप डार्क ब्राउन शुगर", "मिठाई और सब्ज़ी में बराबर बदलाव"],
+            ["घी (1 बड़ा चम्मच)", "1 बड़ा चम्मच मक्खन या तेल", "बाहर 3–6 महीने (हमेशा सूखा चम्मच लें)"],
+            ["पनीर (200 g)", "200 g टोफू", "ताज़ा पनीर पानी में 5–7 दिन फ्रिज में"],
+            ["इमली (1 बड़ा चम्मच)", "1 छोटा चम्मच अमचूर या नींबू", "दाल-सब्ज़ी में तुरंत खटास के लिए"],
+            ["बेकिंग पाउडर (1 छोटा चम्मच)", "¼ छोटा चम्मच मीठा सोडा + नींबू", "या बैटर में ½ कप दही मिलाएं"],
+            ["1 अंडा (केक / मफिन)", "¼ कप दही या मसला केला", "साथ में ½ छोटा चम्मच बेकिंग पाउडर"],
+            ["1 अंडा (टिक्की / कटलेट)", "2 चम्मच बेसन + 2 चम्मच पानी", "गाढ़ा घोल बनाकर मिलाएं"],
+            ["पकी हुई दाल (स्टोरेज)", "फ्रिज: 3–4 दिन", "फ्रीज़र: 2–3 महीने (बिना तड़के के)"],
+            ["पके हुए चावल (स्टोरेज)", "फ्रिज: 3–4 दिन", "परोसने से पहले भाप में तेज़ गर्म करें"],
+            ["गुंथा हुआ आटा", "फ्रिज: 2–3 दिन", "हल्का तेल/घी लगाकर एयरटाइट रखें"],
+            ["अदरक-लहसुन पेस्ट", "फ्रिज: 1–2 हफ्ते", "नमक + तेल मिलाकर ज़्यादा दिन चलेगा"]
+          ]
+        }
+      };
+    }
+
     return {
       weights: {
         headers: ["Common Measure", "Grams (g)", "Kilograms (kg)", "Ounces (oz)", "Pounds (lb)", "Indian Kitchen Note"],
@@ -309,13 +399,17 @@
   }
 
   function populateSelect(selectEl, items, valueKey = "id", labelKey = "label") {
+    const prev = selectEl.value;
     selectEl.innerHTML = "";
     items.forEach((item) => {
       const opt = document.createElement("option");
       opt.value = item[valueKey];
-      opt.textContent = item[labelKey];
+      opt.textContent = (isHi() && item.hi) ? item.hi : item[labelKey];
       selectEl.appendChild(opt);
     });
+    if (prev && Array.from(selectEl.options).some((o) => o.value === prev)) {
+      selectEl.value = prev;
+    }
   }
 
   // --- Cook Mode (Wake Lock) & Dark Mode ---
@@ -445,30 +539,48 @@
     }
 
     if (!Number.isFinite(fromVal) || !Number.isFinite(toVal)) {
-      kitchenNote.textContent = "Enter a number above to see instant Indian kitchen conversions.";
+      kitchenNote.textContent = lbl(
+        "Enter a number above to see instant Indian kitchen conversions.",
+        "ऊपर कोई संख्या लिखें और तुरंत रसोई का माप देखें।"
+      );
       return;
     }
 
     if (currentCategory === "weight") {
       const grams = convertValue(fromVal, fromUnit, "g", "weight");
-      kitchenNote.innerHTML = `<strong>Kitchen Context:</strong> ${formatNumber(grams)} g ≈ <strong>${formatNumber(grams / 250)} Pao</strong> (${formatNumber(grams / 1000)} kg).`;
+      kitchenNote.innerHTML = isHi()
+        ? `<strong>रसोई संदर्भ:</strong> ${formatNumber(grams)} g ≈ <strong>${formatNumber(grams / 250)} पाव</strong> (${formatNumber(grams / 1000)} kg).`
+        : `<strong>Kitchen Context:</strong> ${formatNumber(grams)} g ≈ <strong>${formatNumber(grams / 250)} Pao</strong> (${formatNumber(grams / 1000)} kg).`;
     } else if (currentCategory === "volume") {
       const ml = convertValue(fromVal, fromUnit, "ml", "volume");
-      kitchenNote.innerHTML = `<strong>Kitchen Context:</strong> ${formatNumber(ml)} ml ≈ <strong>${formatNumber(ml / 240)} Recipe Cups</strong> or <strong>${formatNumber(ml / katoriMl)} Katori</strong> (${katoriMl} ml).`;
+      kitchenNote.innerHTML = isHi()
+        ? `<strong>रसोई संदर्भ:</strong> ${formatNumber(ml)} ml ≈ <strong>${formatNumber(ml / 240)} कप</strong> या <strong>${formatNumber(ml / katoriMl)} कटोरी</strong> (${katoriMl} ml).`
+        : `<strong>Kitchen Context:</strong> ${formatNumber(ml)} ml ≈ <strong>${formatNumber(ml / 240)} Recipe Cups</strong> or <strong>${formatNumber(ml / katoriMl)} Katori</strong> (${katoriMl} ml).`;
     } else if (currentCategory === "ingredient") {
       const ing = getSelectedIngredient();
+      const ingName = isHi() ? ing.hi : ing.name;
       const grams = convertValue(fromVal, fromUnit, "g", "ingredient");
-      kitchenNote.innerHTML = `<strong>${ing.name}:</strong> 1 Cup = ${ing.gramsPerCup} g • Result equals <strong>${formatNumber(grams)} g</strong>.`;
+      kitchenNote.innerHTML = isHi()
+        ? `<strong>${ingName}:</strong> 1 कप = ${ing.gramsPerCup} g • कुल वज़न <strong>${formatNumber(grams)} g</strong>.`
+        : `<strong>${ing.name}:</strong> 1 Cup = ${ing.gramsPerCup} g • Result equals <strong>${formatNumber(grams)} g</strong>.`;
     } else if (currentCategory === "temp") {
       const c = toCelsius(fromVal, fromUnit);
       const f = fromCelsius(c, "f");
       const afC = Math.max(80, Math.round(c - 20));
       const afF = Math.max(175, Math.round(f - 25));
-      let tip = "Moderate oven — ideal for cakes & cookies.";
-      if (c < 155) tip = "Low / slow heat — great for drying spices or slow baking.";
-      else if (c >= 195 && c < 220) tip = "Hot OTG — great for paneer tikka & roasting.";
-      else if (c >= 220) tip = "Very hot — ideal for tandoori, naan & pizza.";
-      kitchenNote.innerHTML = `<strong>OTG Tip:</strong> ${formatNumber(c)} °C — ${tip}<br><strong>Air Fryer Equivalent:</strong> ~<strong>${afC} °C (${afF} °F)</strong> &amp; reduce baking time by ~20%.`;
+      if (isHi()) {
+        let tip = "मध्यम आंच — केक और कुकीज़ के लिए बढ़िया।";
+        if (c < 155) tip = "धीमी आंच — मसाले सुखाने या धीमे बेक करने के लिए।";
+        else if (c >= 195 && c < 220) tip = "तेज़ OTG — पनीर टिक्का और रोस्टिंग के लिए।";
+        else if (c >= 220) tip = "बहुत तेज़ — तंदूरी, नान और पिज़्ज़ा के लिए।";
+        kitchenNote.innerHTML = `<strong>OTG टिप:</strong> ${formatNumber(c)} °C — ${tip}<br><strong>एयर फ्रायर:</strong> ~<strong>${afC} °C (${afF} °F)</strong> और समय ~20% कम रखें।`;
+      } else {
+        let tip = "Moderate oven — ideal for cakes & cookies.";
+        if (c < 155) tip = "Low / slow heat — great for drying spices or slow baking.";
+        else if (c >= 195 && c < 220) tip = "Hot OTG — great for paneer tikka & roasting.";
+        else if (c >= 220) tip = "Very hot — ideal for tandoori, naan & pizza.";
+        kitchenNote.innerHTML = `<strong>OTG Tip:</strong> ${formatNumber(c)} °C — ${tip}<br><strong>Air Fryer Equivalent:</strong> ~<strong>${afC} °C (${afF} °F)</strong> &amp; reduce baking time by ~20%.`;
+      }
     }
   }
 
@@ -617,7 +729,13 @@
     const cardamom = Math.max(1, Math.round(cups * 0.6));
     const gingerIn = +(cups * 0.2).toFixed(1);
 
-    chaiResult.innerHTML = `
+    chaiResult.innerHTML = isHi()
+      ? `
+      <div class="stat-box"><div class="stat-label">पानी + फुल-क्रीम दूध</div><div class="stat-value">${waterMl} ml + ${milkMl} ml</div><div class="stat-sub">${cups} × 150 ml कप चाय बनेगी</div></div>
+      <div class="stat-box"><div class="stat-label">चाय पत्ती (CTC)</div><div class="stat-value">${teaTsp} चम्मच (~${teaGrams} g)</div><div class="stat-sub">चीनी: ~${cups} चम्मच (स्वादानुसार)</div></div>
+      <div class="stat-box"><div class="stat-label">अदरक व इलायची</div><div class="stat-value">${cardamom} इलायची</div><div class="stat-sub">+ ${gingerIn}" कुटा हुआ अदरक</div></div>
+    `
+      : `
       <div class="stat-box"><div class="stat-label">Water + Full-Cream Milk</div><div class="stat-value">${waterMl} ml + ${milkMl} ml</div><div class="stat-sub">Yields ${cups} × 150 ml cups</div></div>
       <div class="stat-box"><div class="stat-label">CTC Tea Leaves</div><div class="stat-value">${teaTsp} tsp (~${teaGrams} g)</div><div class="stat-sub">Sugar: ~${cups} tsp (to taste)</div></div>
       <div class="stat-box"><div class="stat-label">Masala (Ginger &amp; Elaichi)</div><div class="stat-value">${cardamom} cardamom</div><div class="stat-sub">+ ${gingerIn}" crushed ginger</div></div>
@@ -657,7 +775,13 @@
     const totalAtta = count * gramsPerRoti;
     const cupsAtta = totalAtta / 120;
     const waterMl = Math.round(totalAtta * 0.68);
-    rotiResult.innerHTML = `
+    rotiResult.innerHTML = isHi()
+      ? `
+      <div class="stat-box"><div class="stat-label">गेहूं का आटा</div><div class="stat-value">${totalAtta} ग्राम</div><div class="stat-sub">≈ ${cupsAtta.toFixed(1)} कप (240 ml)</div></div>
+      <div class="stat-box"><div class="stat-label">गुनगुना पानी</div><div class="stat-value">${waterMl} ml</div><div class="stat-sub">≈ ${(waterMl / 240).toFixed(1)} कप (धीरे-धीरे डालें)</div></div>
+      <div class="stat-box"><div class="stat-label">नमक व घी/तेल</div><div class="stat-value">${Math.max(0.25, (count / 12) * 0.5).toFixed(2)} चम्मच</div><div class="stat-sub">+ नरम आटे के लिए 1 चम्मच घी</div></div>
+    `
+      : `
       <div class="stat-box"><div class="stat-label">Whole Wheat Atta</div><div class="stat-value">${totalAtta} g</div><div class="stat-sub">≈ ${cupsAtta.toFixed(1)} Cups (240 ml)</div></div>
       <div class="stat-box"><div class="stat-label">Warm Water</div><div class="stat-value">${waterMl} ml</div><div class="stat-sub">≈ ${(waterMl / 240).toFixed(1)} Cups (add slowly)</div></div>
       <div class="stat-box"><div class="stat-label">Salt &amp; Ghee/Oil</div><div class="stat-value">${Math.max(0.25, (count / 12) * 0.5).toFixed(2)} tsp</div><div class="stat-sub">+ 1 tsp oil/ghee for soft dough</div></div>
@@ -671,8 +795,16 @@
     const ratio = method === "cooker" ? item.cookerRatio : item.potRatio;
     const waterCups = cups * ratio;
     const waterMl = Math.round(waterCups * 240);
-    const timing = method === "cooker" ? item.cookerNote : item.potNote;
-    riceResult.innerHTML = `
+    const timing = isHi()
+      ? (method === "cooker" ? item.cookerNoteHi : item.potNoteHi)
+      : (method === "cooker" ? item.cookerNote : item.potNote);
+    riceResult.innerHTML = isHi()
+      ? `
+      <div class="stat-box"><div class="stat-label">जरूरी पानी</div><div class="stat-value">${formatNumber(waterCups)} कप</div><div class="stat-sub">${waterMl} ml (${ratio}:1 अनुपात)</div></div>
+      <div class="stat-box"><div class="stat-label">भिगोने का समय</div><div class="stat-value">${item.soakHi}</div><div class="stat-sub">भिगोने से पहले 2–3 बार धोएं</div></div>
+      <div class="stat-box"><div class="stat-label">पकाने का समय / सीटी</div><div class="stat-value">${timing}</div><div class="stat-sub">भाप अपने आप निकलने दें</div></div>
+    `
+      : `
       <div class="stat-box"><div class="stat-label">Water Needed</div><div class="stat-value">${formatNumber(waterCups)} Cups</div><div class="stat-sub">${waterMl} ml (${ratio}:1 ratio)</div></div>
       <div class="stat-box"><div class="stat-label">Soak Time</div><div class="stat-value">${item.soak}</div><div class="stat-sub">Rinse 2–3× before soaking</div></div>
       <div class="stat-box"><div class="stat-label">Cook Time / Whistles</div><div class="stat-value">${timing}</div><div class="stat-sub">Let pressure release naturally</div></div>
@@ -686,7 +818,13 @@
     const dalGrams = Math.round(type === "dosa" ? riceGrams / 3 : riceGrams / 4);
     const pohaGrams = Math.round(dalGrams * 0.35);
     const methiTsp = Math.max(0.5, Math.round((people / 4) * 2) / 2);
-    dosaResult.innerHTML = `
+    dosaResult.innerHTML = isHi()
+      ? `
+      <div class="stat-box"><div class="stat-label">इडली / उबला चावल</div><div class="stat-value">${riceGrams} ग्राम</div><div class="stat-sub">≈ ${(riceGrams / 185).toFixed(1)} कप</div></div>
+      <div class="stat-box"><div class="stat-label">सफेद उड़द दाल</div><div class="stat-value">${dalGrams} ग्राम</div><div class="stat-sub">≈ ${(dalGrams / 195).toFixed(1)} कप</div></div>
+      <div class="stat-box"><div class="stat-label">पोहा + मेथी दाना</div><div class="stat-value">${pohaGrams} ग्राम पोहा</div><div class="stat-sub">+ ${methiTsp} चम्मच मेथी (4–5 घंटे भिगोएं)</div></div>
+    `
+      : `
       <div class="stat-box"><div class="stat-label">Idli / Parboiled Rice</div><div class="stat-value">${riceGrams} g</div><div class="stat-sub">≈ ${(riceGrams / 185).toFixed(1)} Cups</div></div>
       <div class="stat-box"><div class="stat-label">Whole Urad Dal</div><div class="stat-value">${dalGrams} g</div><div class="stat-sub">≈ ${(dalGrams / 195).toFixed(1)} Cups</div></div>
       <div class="stat-box"><div class="stat-label">Poha + Methi Seeds</div><div class="stat-value">${pohaGrams} g poha</div><div class="stat-sub">+ ${methiTsp} tsp methi (soak 4–5 hrs)</div></div>
@@ -856,7 +994,9 @@
 
     if (hasSpiceWarning) {
       spiceWarning.classList.remove("hidden");
-      spiceWarning.innerHTML = "<strong>Chef Tip:</strong> Salt, chillies, and strong masalas don't scale linearly at 2× or higher — start with <strong>75%</strong> of the scaled spice and taste-test!";
+      spiceWarning.innerHTML = isHi()
+        ? "<strong>शेफ़ टिप:</strong> 2× या ज़्यादा मात्रा में नमक, मिर्च और गरम मसाला सीधे दोगुना न करें — <strong>75%</strong> से शुरू करें और चखकर बढ़ाएं!"
+        : "<strong>Chef Tip:</strong> Salt, chillies, and strong masalas don't scale linearly at 2× or higher — start with <strong>75%</strong> of the scaled spice and taste-test!";
     } else {
       spiceWarning.classList.add("hidden");
     }
@@ -1628,7 +1768,9 @@
               ? `https://www.youtube.com/results?search_query=${encodeURIComponent(r.query)}&sp=EgIQAw%253D%253D`
               : `https://www.youtube.com/results?search_query=${encodeURIComponent(r.query)}`;
             const langLabel = r.lang === "hi" ? "हिंदी" : "English";
-            const btnLabel = r.isPlaylist ? "Open Playlist on YouTube" : "Watch on YouTube";
+            const btnLabel = r.isPlaylist
+              ? lbl("Open Playlist on YouTube", "यूट्यूब पर प्लेलिस्ट खोलें")
+              : lbl("Watch on YouTube", "यूट्यूब पर देखें");
             return `
               <article class="recipe-card">
                 <div class="recipe-card-top">
@@ -1728,11 +1870,18 @@
   function applyUiLang(lang) {
     const t = UI_STRINGS[lang] || UI_STRINGS.en;
     localStorage.setItem("rasoi_lang", lang);
+    document.documentElement.lang = lang === "hi" ? "hi" : "en";
     if (uiLangLabel) uiLangLabel.textContent = lang === "hi" ? "EN" : "हिं";
     if (uiLangBtn) {
       uiLangBtn.classList.toggle("active", lang === "hi");
       uiLangBtn.setAttribute("aria-pressed", lang === "hi" ? "true" : "false");
     }
+    document.querySelectorAll("[data-en][data-hi]").forEach((el) => {
+      el.textContent = lang === "hi" ? el.dataset.hi : el.dataset.en;
+    });
+    document.querySelectorAll("[data-en-ph][data-hi-ph]").forEach((el) => {
+      el.placeholder = lang === "hi" ? el.dataset.hiPh : el.dataset.enPh;
+    });
     topNavLinks.forEach((el) => {
       if (t.nav[el.dataset.view]) el.textContent = t.nav[el.dataset.view];
     });
@@ -1754,6 +1903,24 @@
       if (t.calcTabs[tab.dataset.calc]) tab.textContent = t.calcTabs[tab.dataset.calc];
     });
     if (chartSearch) chartSearch.placeholder = t.chartSearch;
+
+    // Re-populate dynamic dropdowns & re-render views in the selected language
+    if (ingredientSelect && ingredientSelect.options.length) {
+      populateSelect(ingredientSelect, INGREDIENTS, "id", "name");
+    }
+    if (riceType && riceType.options.length) {
+      populateSelect(riceType, RICE_DAL_DATA, "id", "name");
+    }
+    if (fromUnitSelect && fromUnitSelect.options.length) {
+      setCategory(currentCategory, false);
+    }
+    updateRotiCalc();
+    updateRiceCalc();
+    updateDosaCalc();
+    updateChaiCalc();
+    renderRecipes();
+    runScaler();
+    renderChart();
   }
 
   // --- Voice Search (Wet-Hands Helper) ---
@@ -1804,25 +1971,20 @@
   }
 
   // --- Init ---
-  applyUiLang(localStorage.getItem("rasoi_lang") || "en");
   applyTheme(localStorage.getItem("rasoi_dark") === "1");
   populateSelect(ingredientSelect, INGREDIENTS, "id", "name");
-  populateSelect(panFromSelect, BAKING_PANS);
-  populateSelect(panToSelect, BAKING_PANS);
-  panFromSelect.value = "round8";
-  panToSelect.value = "square9";
+  if (panFromSelect && panToSelect) {
+    populateSelect(panFromSelect, BAKING_PANS);
+    populateSelect(panToSelect, BAKING_PANS);
+    panFromSelect.value = "round8";
+    panToSelect.value = "square9";
+  }
 
   populateSelect(riceType, RICE_DAL_DATA, "id", "name");
   setKatoriMl(katoriMl);
   setCategory("weight");
   renderHistory();
-  updateRotiCalc();
-  updateRiceCalc();
-  updateDosaCalc();
-  updateChaiCalc();
-  renderRecipes();
-  runScaler();
-  renderChart();
+  applyUiLang(localStorage.getItem("rasoi_lang") || "en");
 
   qrUrlInput.value = getDefaultQrUrl();
   window.addEventListener("load", () => renderQrCode(qrUrlInput.value));

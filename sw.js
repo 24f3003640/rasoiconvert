@@ -1,9 +1,9 @@
-const CACHE_NAME = "rasoiconvert-v17";
+const CACHE_NAME = "rasoiconvert-v18";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=17",
-  "./app.js?v=17",
+  "./styles.css?v=18",
+  "./app.js?v=18",
   "./qrcode.svg",
   "./qrcode.png",
   "./manifest.webmanifest"
