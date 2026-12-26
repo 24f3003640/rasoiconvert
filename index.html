@@ -8,11 +8,15 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>RasoiConvert — Indian Kitchen &amp; Food Converter</title>
   <meta name="description" content="Mobile-first food weight, liquid, cup-to-gram, recipe scaler, Indian kitchen calculators, and reference charts." />
+  <meta property="og:title" content="RasoiConvert — Indian Kitchen &amp; Food Companion" />
+  <meta property="og:description" content="Instant Indian kitchen charts, oz/lb/kg/katori converter, cooker whistles, recipe scaler &amp; timers. Works offline." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍲</text></svg>" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Devanagari:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
   <header class="site-header">
@@ -394,9 +398,21 @@
           <p class="subtext">Searchable Indian household cheat sheets &amp; emergency substitutions</p>
         </div>
         <div class="chart-actions">
-          <input type="search" id="chart-search" class="chart-search" placeholder="Search (atta, oz, dahi, ghee)..." aria-label="Search conversion charts" />
+          <div class="search-voice-wrap">
+            <input type="search" id="chart-search" class="chart-search" placeholder="Search (atta, oz, dahi, ghee)..." aria-label="Search conversion charts" />
+            <button type="button" id="voice-search-btn" class="btn-secondary hidden" title="Voice search (hands-free)">🎙️</button>
+          </div>
           <button type="button" id="print-chart-btn" class="btn-secondary">🖨️ Print</button>
+          <button type="button" id="notes-toggle-btn" class="btn-secondary" aria-expanded="false">📝 My Notes</button>
         </div>
+      </div>
+
+      <div id="kitchen-notes-box" class="katori-bar hidden" style="flex-direction:column;align-items:stretch;">
+        <div class="scaler-output-head">
+          <span class="katori-label">📝 My Kitchen Notes (saved on this device)</span>
+          <span id="notes-saved-status" class="subtext" style="margin:0;"></span>
+        </div>
+        <textarea id="kitchen-notes-input" class="plain-input" rows="3" placeholder="e.g. My 5L cooker: 4 whistles for Rajma • Dadi's Kheer: 1L milk + 2 tbsp rice"></textarea>
       </div>
 
       <div class="scroll-pills chart-tabs" role="tablist" aria-label="Chart categories">
@@ -502,6 +518,6 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
-  <script src="app.js?v=13" defer></script>
+  <script src="app.js?v=14" defer></script>
 </body>
 </html>

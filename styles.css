@@ -881,6 +881,13 @@ button:active {
   align-items: center;
 }
 
+.search-voice-wrap {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex: 1;
+}
+
 .chart-search {
   padding: 10px 14px;
   border: 1.5px solid var(--border);

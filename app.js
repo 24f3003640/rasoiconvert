@@ -1766,7 +1766,10 @@
         soaking: "Soaking & Sprouts",
         shelf: "Fridge & Shelf Life",
         substitutions: "Substitutions"
-      }
+      },
+      catPills: { weight: "⚖️ Weight", volume: "🥛 Liquids", ingredient: "🌾 Pantry (Cup ↔ g)", temp: "🔥 Oven °C/°F", pan: "🍰 Baking Pan" },
+      calcTabs: { roti: "🫓 Roti / Atta", rice: "🍚 Rice & Dal", dosa: "🥞 Dosa / Idli", chai: "☕ Chai Batch", party: "🎉 Party Guests" },
+      chartSearch: "Search (atta, oz, dahi, ghee)..."
     },
     hi: {
       nav: { charts: "चार्ट", converter: "बदलें", calculators: "रोटी-दाल", recipes: "रेसिपी", scaler: "स्केलर" },
@@ -1788,7 +1791,10 @@
         soaking: "भिगोना व अंकुरित",
         shelf: "फ्रिज व शेल्फ लाइफ",
         substitutions: "विकल्प (Swaps)"
-      }
+      },
+      catPills: { weight: "⚖️ वज़न", volume: "🥛 तरल", ingredient: "🌾 राशन (कप ↔ ग्राम)", temp: "🔥 ओवन °C/°F", pan: "🍰 केक टिन" },
+      calcTabs: { roti: "🫓 रोटी / आटा", rice: "🍚 चावल व दाल", dosa: "🥞 डोसा / इडली", chai: "☕ चाय", party: "🎉 पार्टी मेहमान" },
+      chartSearch: "खोजें (आटा, दाल, घी, पनीर, oz)..."
     }
   };
 
@@ -1813,6 +1819,53 @@
     });
     chartTabs.forEach((tab) => {
       if (t.chartTabs[tab.dataset.chart]) tab.textContent = t.chartTabs[tab.dataset.chart];
+    });
+    categoryPills.forEach((pill) => {
+      if (t.catPills[pill.dataset.category]) pill.textContent = t.catPills[pill.dataset.category];
+    });
+    calcTabs.forEach((tab) => {
+      if (t.calcTabs[tab.dataset.calc]) tab.textContent = t.calcTabs[tab.dataset.calc];
+    });
+    if (chartSearch) chartSearch.placeholder = t.chartSearch;
+  }
+
+  // --- Voice Search (Wet-Hands Helper) ---
+  const voiceSearchBtn = document.getElementById("voice-search-btn");
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SpeechRec && voiceSearchBtn) {
+    voiceSearchBtn.classList.remove("hidden");
+    voiceSearchBtn.addEventListener("click", () => {
+      const rec = new SpeechRec();
+      rec.lang = localStorage.getItem("rasoi_lang") === "hi" ? "hi-IN" : "en-IN";
+      rec.interimResults = false;
+      voiceSearchBtn.textContent = "🔴";
+      rec.onresult = (e) => {
+        const spoken = e.results[0][0].transcript;
+        chartSearch.value = spoken;
+        renderChart();
+      };
+      rec.onend = () => { voiceSearchBtn.textContent = "🎙️"; };
+      rec.onerror = () => { voiceSearchBtn.textContent = "🎙️"; };
+      rec.start();
+    });
+  }
+
+  // --- Saved Kitchen Notes (localStorage) ---
+  const notesToggleBtn = document.getElementById("notes-toggle-btn");
+  const kitchenNotesBox = document.getElementById("kitchen-notes-box");
+  const kitchenNotesInput = document.getElementById("kitchen-notes-input");
+  const notesSavedStatus = document.getElementById("notes-saved-status");
+  if (kitchenNotesInput) {
+    kitchenNotesInput.value = localStorage.getItem("rasoi_notes") || "";
+    kitchenNotesInput.addEventListener("input", () => {
+      localStorage.setItem("rasoi_notes", kitchenNotesInput.value);
+      if (notesSavedStatus) notesSavedStatus.textContent = "Saved ✓";
+    });
+  }
+  if (notesToggleBtn && kitchenNotesBox) {
+    notesToggleBtn.addEventListener("click", () => {
+      const isHidden = kitchenNotesBox.classList.toggle("hidden");
+      notesToggleBtn.setAttribute("aria-expanded", isHidden ? "false" : "true");
     });
   }
 
