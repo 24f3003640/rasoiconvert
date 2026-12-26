@@ -155,118 +155,55 @@
         ]
       },
       ingredients: {
-        headers: ["Indian Pantry Item", "1 Cup (240 ml)", "½ Cup", `1 Katori (${katoriMl} ml)`, "1 Tbsp (15 ml)"],
-        rows: INGREDIENTS.map((ing) => [
-          ing.name,
-          `${ing.gramsPerCup} g`,
-          `${Math.round(ing.gramsPerCup / 2)} g`,
-          `${Math.round((ing.gramsPerCup * katoriMl) / 240)} g`,
-          `${(ing.gramsPerCup / 16).toFixed(1)} g`
-        ])
-      },
-      temps: {
-        headers: ["Heat Level", "Celsius (°C)", "Fahrenheit (°F)", "Gas Mark", "Common Indian OTG / Air Fryer Use"],
+        headers: ["Indian Pantry / Spice Item", "1 Cup (240 ml)", `1 Katori (${katoriMl} ml)`, "1 Tbsp (15 ml)", "1 Tsp (5 ml)"],
         rows: [
-          ["Very Low / Slow", "120 °C", "250 °F", "Gas ½", "Meringues, slow-drying spices"],
-          ["Low", "150 °C", "300 °F", "Gas 2", "Rich fruit cakes, slow-roasted nuts"],
-          ["Moderate-Low", "165 °C", "325 °F", "Gas 3", "Tea cakes, khari, baked samosas"],
-          ["Moderate", "180 °C", "350 °F", "Gas 4", "Sponge cakes, cookies, muffins, brownies"],
-          ["Moderate-Hot", "190 °C", "375 °F", "Gas 5", "Baked pasta, garlic bread, puff pastry"],
-          ["Hot", "200 °C", "400 °F", "Gas 6", "Air fryer paneer tikka, roasted veggies"],
-          ["Very Hot", "220 °C", "425 °F", "Gas 7", "Tandoori chicken, naan, crispy potatoes"],
-          ["Extremely Hot", "240 °C", "475 °F", "Gas 9", "Homemade pizza, broiling / charring"]
-        ]
-      },
-      substitutions: {
-        headers: ["Out of This Item", "Use This Substitute", "Ratio / Indian Kitchen Tip"],
-        rows: [
-          ["Buttermilk (Chaas)", "Milk + Lemon Juice or Vinegar", "1 cup milk + 1 tbsp lemon juice; rest 5–10 min"],
-          ["Curd / Dahi (1 cup)", "Buttermilk or Plain Yogurt", "¾ cup buttermilk, or 1 cup Greek yogurt thinned slightly"],
-          ["Fresh Cream (Malai)", "Thick Home Malai + Milk", "Whisk ½ cup chilled malai + 2 tbsp milk; or cashew paste (vegan)"],
-          ["Condensed Milk (1 can)", "Milk + Sugar + Butter", "Simmer 2 cups milk + ¾ cup sugar + 2 tbsp butter until halved"],
-          ["Jaggery (Gud, 1 cup)", "Dark Brown Sugar or Coconut Sugar", "1:1 swap; add 1 tsp molasses if using white sugar"],
-          ["Ghee (1 tbsp)", "Unsalted Butter or Neutral Oil", "1:1 swap (butter adds aroma; oil keeps it light)"],
-          ["Paneer (200 g)", "Extra-Firm Tofu or Halloumi", "Press tofu 15 min, marinate in curd/masala before cooking"],
-          ["Tamarind (Imli, 1 tbsp)", "Amchur (Dry Mango) or Lemon", "1 tsp amchur powder or 1 tbsp lemon juice"],
-          ["Cornflour / Cornstarch (1 tbsp)", "Arrowroot or Maida (2 tbsp)", "Mix in cold water before adding as gravy thickener"],
-          ["Baking Powder (1 tsp)", "Baking Soda + Lemon/Dahi", "¼ tsp baking soda + ½ tsp lemon juice (or ½ cup dahi in batter)"],
-          ["Khoya / Mawa (1 cup)", "Milk Powder + Milk + Ghee", "1 cup milk powder + ¼ cup milk + 2 tbsp melted ghee"],
-          ["Saffron (Kesar)", "Turmeric (pinch) + Cardamom", "Gives golden color & warmth (not identical aroma)"],
-          ["1 Egg (Cakes / Muffins)", "¼ cup Dahi (Curd) or Mashed Banana", "Adds moisture; pair with ½ tsp baking powder"],
-          ["1 Egg (Binding / Cutlets)", "2 tbsp Besan + 2 tbsp Water", "Whisk into smooth slurry for tikkis & pakoras"],
-          ["1 Egg (Cookies / Breads)", "1 tbsp Ground Flax/Chia + 3 tbsp Water", "Rest 5 min until gel forms (vegan egg)"]
+          ...INGREDIENTS.map((ing) => [
+            ing.name,
+            `${ing.gramsPerCup} g`,
+            `${Math.round((ing.gramsPerCup * katoriMl) / 240)} g`,
+            `${(ing.gramsPerCup / 16).toFixed(1)} g`,
+            `${(ing.gramsPerCup / 48).toFixed(1)} g`
+          ]),
+          ["Table Salt (Namak)", "288 g", `${Math.round((288 * katoriMl) / 240)} g`, "18 g", "6 g"],
+          ["Turmeric / Jeera (Haldi / Cumin)", "120 g", `${Math.round((120 * katoriMl) / 240)} g`, "7.5 g", "2.5 g"],
+          ["Kashmiri Red Chilli / Garam Masala", "105 g", `${Math.round((105 * katoriMl) / 240)} g`, "6.5 g", "2.2 g"],
+          ["Baking Powder", "192 g", `${Math.round((192 * katoriMl) / 240)} g`, "12 g", "4 g"],
+          ["Baking Soda (Meetha Soda)", "220 g", `${Math.round((220 * katoriMl) / 240)} g`, "13.8 g", "4.6 g"]
         ]
       },
       cooker: {
-        headers: ["Item / Stage", "Stovetop Cooker / Ratio", "Instant Pot / Temp", "Indian Kitchen Note"],
+        headers: ["Item / Oven Level", "Soak / Prep", "Cooker Whistles / Temp", "Water Ratio / Kitchen Note"],
         rows: [
-          ["Basmati Rice (Soaked)", "1–2 Whistles (medium)", "4 min High (Natural release 10m)", "1.5 cups water per 1 cup rice"],
-          ["Toor / Arhar Dal", "3–4 Whistles (medium)", "8–10 min High (Natural release)", "3 cups water per 1 cup dal"],
-          ["Yellow Moong Dal", "2 Whistles (medium)", "5 min High (Natural release)", "2.5 cups water per 1 cup dal"],
-          ["Rajma / Kabuli Chole", "5–6 Whistles (soaked 8h)", "18–22 min High (Natural release)", "3.5 cups water per 1 cup"],
-          ["Whole Potatoes (Boiled)", "3 Whistles (medium)", "10 min High (Quick release)", "Submerge halfway in water"],
-          ["Chashni — Thin (Gulab Jamun)", "1 : 1 Sugar : Water", "Boil 5–6 min (102 °C)", "Sticky, no full string needed"],
-          ["Chashni — 1-Taar (Jalebi / Ladoo)", "2 : 1 Sugar : Water", "105–107 °C (1-String)", "Forms 1 unbroken thread between fingers"],
-          ["Chashni — 2-Taar (Barfi)", "2 : 1 Sugar : Water", "112–115 °C (2-String)", "Thick sticky syrup, sets on cooling"],
-          ["Paneer Yield (1 L Full-Cream Milk)", "180–220 g Paneer", "Coagulate at 80–85 °C", "Use 2 tbsp lemon juice / vinegar"],
-          ["Khoya / Mawa Yield (1 L Milk)", "200–250 g Khoya", "Simmer 35–45 min", "4–5 L milk makes ~1 kg khoya"]
+          ["Basmati Rice", "20–30 min", "1–2 Whistles (medium)", "1.5 cups water per 1 cup rice"],
+          ["Toor / Arhar Dal", "30–45 min", "3–4 Whistles (medium)", "3 cups water per 1 cup dal"],
+          ["Yellow Moong Dal", "15–30 min", "2 Whistles (medium)", "2.5 cups water per 1 cup dal"],
+          ["Chana Dal", "2–4 hours", "5–6 Whistles (medium)", "3 cups water per 1 cup dal"],
+          ["Rajma / Kabuli Chole", "8–10 hrs (overnight)", "5–6 Whistles", "3.5 cups water per 1 cup"],
+          ["Whole Potatoes (Boiled)", "Wash & halve", "3 Whistles (medium)", "10 min High (Quick release)"],
+          ["Chashni (1-Taar: Jalebi/Ladoo)", "2 : 1 Sugar : Water", "105–107 °C (1-String)", "Forms 1 unbroken thread between fingers"],
+          ["Paneer from 1 L Milk", "Boil & turn off heat", "80–85 °C + 2 tbsp lemon", "Yields ~180–220 g fresh paneer"],
+          ["Moderate Oven (Cakes / Cookies)", "Preheat 10 min", "180 °C (350 °F / Gas 4)", "Air Fryer: 160 °C, 20% less time"],
+          ["Hot Oven (Tikka / Roasting)", "Preheat 10 min", "200 °C (400 °F / Gas 6)", "Air Fryer: 180 °C, 20% less time"],
+          ["Very Hot (Tandoori / Pizza)", "Preheat 10 min", "220–240 °C (425–475 °F)", "Short high-heat roast"]
         ]
       },
-      spices: {
-        headers: ["Spice / Leavener", "1 Pinch (Chutki)", "1 Teaspoon (5 ml)", "1 Tablespoon (15 ml)"],
+      swaps: {
+        headers: ["Item", "Substitute / Fridge Life", "Freezer / Kitchen Tip"],
         rows: [
-          ["Table Salt (Namak)", "~0.4 g", "6 g", "18 g"],
-          ["Turmeric (Haldi)", "~0.3 g", "2.5 g", "7.5 g"],
-          ["Kashmiri Red Chilli", "~0.3 g", "2.2 g", "6.5 g"],
-          ["Cumin Seeds (Jeera)", "~0.3 g", "2.5 g", "7.5 g"],
-          ["Coriander Powder (Dhania)", "~0.25 g", "2.0 g", "6.0 g"],
-          ["Garam Masala", "~0.3 g", "2.3 g", "7.0 g"],
-          ["Baking Powder", "~0.4 g", "4.0 g", "12.0 g"],
-          ["Baking Soda (Meetha Soda)", "~0.5 g", "4.6 g", "13.8 g"],
-          ["Active Dry Yeast", "—", "3.1 g (= ¾ tsp Instant)", "9.3 g (= 10g Fresh)"],
-          ["Instant / Rapid Yeast", "—", "3.1 g (= 1¼ tsp Active Dry)", "9.3 g (= 12g Fresh)"]
-        ]
-      },
-      pans: {
-        headers: ["Baking Pan", "Inches", "Centimeters (cm)", "Approx. Batter Capacity"],
-        rows: [
-          ["Small Round Cake Tin", '6" × 2"', "15 cm × 5 cm", "3–4 Cups"],
-          ["Medium Round Cake Tin", '8" × 2"', "20 cm × 5 cm", "5–6 Cups"],
-          ["Large Round Cake Tin", '9" × 2"', "23 cm × 5 cm", "6–8 Cups"],
-          ["Square Baking Pan", '8" × 8" × 2"', "20 × 20 × 5 cm", "7–8 Cups"],
-          ["Large Square Pan", '9" × 9" × 2"', "23 × 23 × 5 cm", "9–10 Cups"],
-          ["Rectangular Tray", '9" × 13" × 2"', "23 × 33 × 5 cm", "12–14 Cups"],
-          ["Standard Loaf Tin", '9" × 5" × 3"', "23 × 13 × 7.5 cm", "6–8 Cups"]
-        ]
-      },
-      soaking: {
-        headers: ["Dal / Legume / Seed", "Soaking Time", "Sprouting / Whistles", "Kitchen Tip"],
-        rows: [
-          ["Yellow Moong Dal", "15–30 min", "2–3 whistles", "Can also be cooked directly without soaking"],
-          ["Toor / Arhar Dal", "30–45 min", "3–4 whistles", "Soaking cuts gas & improves digestion"],
-          ["Chana Dal", "2–4 hours", "5–6 whistles", "Needs longer soak so it softens evenly"],
-          ["Whole Urad Dal (Dal Makhani)", "6–8 hours (overnight)", "5–6 whistles", "Overnight soak gives the creamiest texture"],
-          ["Rajma (Kidney Beans)", "8–10 hours (overnight)", "6–8 whistles", "Discard soaking water; cook in fresh water"],
-          ["Kabuli Chana (Chickpeas)", "8–10 hours (overnight)", "5–6 whistles", "Add 1 tea bag or amla for dark Amritsari colour"],
-          ["Kala Chana (Black Chickpeas)", "8–10 hours (overnight)", "5–7 whistles", "Sprouts in 36–48 hrs after draining"],
-          ["Green Moong (Sprouts)", "8 hours soak", "24–36 hrs sprout time", "Rinse lightly once a day; fridge life 3–4 days"],
-          ["Moth Beans (Matki)", "8 hours soak", "24–30 hrs sprout time", "Ideal for Misal Pav & Usal"],
-          ["Methi Seeds (Sprouts)", "6–8 hours soak", "24 hrs (eat small)", "Tastes bitter if over-sprouted"]
-        ]
-      },
-      shelf: {
-        headers: ["Indian Kitchen Item", "Room Temp", "Fridge (2–4 °C)", "Freezer / Storage Tip"],
-        rows: [
-          ["Cooked Dal", "4–5 hours max", "3–4 days", "2–3 months frozen (freeze without tadka)"],
-          ["Cooked Rice / Pulao", "4 hours max", "3–4 days", "1–2 months frozen; reheat steaming hot"],
-          ["Chapati / Roti Dough", "Do not leave out", "2–3 days", "Coat lightly with oil/ghee & seal airtight"],
-          ["Fresh Paneer", "2 hours max", "5–7 days", "Submerge in fresh water in box; change every 2 days"],
-          ["Dahi / Curd", "2 hours max", "5–7 days", "Keep sealed to avoid absorbing fridge smells"],
-          ["Ginger-Garlic Paste", "2 hours", "1–2 weeks", "3–6 months frozen; add pinch of salt + oil"],
-          ["Fresh Grated Coconut", "4 hours", "3–5 days", "2–3 months in freezer zip-lock bag"],
-          ["Dosa / Idli Batter", "8–12 hrs (ferment)", "4–5 days", "Add salt only before making if storing longer"],
-          ["Atta (Wheat Flour)", "2–3 months", "4–6 months", "Keep airtight; add 2 bay leaves (tej patta)"],
-          ["Pure Ghee", "3–6 months", "6–12 months", "Always use a completely dry spoon"]
+          ["Buttermilk (Chaas)", "1 cup Milk + 1 tbsp Lemon Juice", "Rest 5–10 min before using"],
+          ["Curd / Dahi (1 cup)", "¾ cup Buttermilk or Plain Yogurt", "Fridge life: 5–7 days sealed"],
+          ["Fresh Cream (Malai)", "½ cup Home Malai + 2 tbsp Milk", "Or soaked cashew paste (vegan)"],
+          ["Jaggery (Gud, 1 cup)", "1 cup Dark Brown Sugar", "1:1 swap in sweets & curries"],
+          ["Ghee (1 tbsp)", "1 tbsp Unsalted Butter or Oil", "Room temp: 3–6 months (dry spoon)"],
+          ["Paneer (200 g)", "200 g Extra-Firm Tofu", "Fresh paneer fridge life: 5–7 days in water"],
+          ["Tamarind (Imli, 1 tbsp)", "1 tsp Amchur or 1 tbsp Lemon", "Instant tang for dal & sabzi"],
+          ["Baking Powder (1 tsp)", "¼ tsp Baking Soda + ½ tsp Lemon", "Or ½ cup dahi in batter"],
+          ["1 Egg (Cakes / Muffins)", "¼ cup Dahi (Curd) or Mashed Banana", "Pair with ½ tsp baking powder"],
+          ["1 Egg (Cutlets / Tikkis)", "2 tbsp Besan + 2 tbsp Water", "Whisk into smooth binding slurry"],
+          ["Cooked Dal (Storage)", "Fridge: 3–4 days", "Freezer: 2–3 months (freeze without tadka)"],
+          ["Cooked Rice (Storage)", "Fridge: 3–4 days", "Reheat steaming hot before serving"],
+          ["Roti / Chapati Dough", "Fridge: 2–3 days", "Coat lightly with oil & seal airtight"],
+          ["Ginger-Garlic Paste", "Fridge: 1–2 weeks", "Add pinch of salt + oil to keep fresh"]
         ]
       }
     };
@@ -412,7 +349,7 @@
     document.body.classList.toggle("dark", isDark);
     themeToggleBtn.classList.toggle("active", isDark);
     themeToggleBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
-    themeToggleBtn.innerHTML = isDark ? '☀️ <span class="pill-text">Light</span>' : '🌙 <span class="pill-text">Dark</span>';
+    themeToggleBtn.textContent = isDark ? "☀️" : "🌙";
     localStorage.setItem("rasoi_dark", isDark ? "1" : "0");
   }
 
@@ -1058,7 +995,7 @@
   }
 
   // --- Event Listeners ---
-  wakeLockBtn.addEventListener("click", toggleWakeLock);
+  if (wakeLockBtn) wakeLockBtn.addEventListener("click", toggleWakeLock);
   themeToggleBtn.addEventListener("click", () => applyTheme(!document.body.classList.contains("dark")));
 
   katoriChips.forEach((chip) => {
@@ -1095,8 +1032,9 @@
         t.classList.toggle("active", t === tab);
         t.setAttribute("aria-selected", t === tab ? "true" : "false");
       });
-      ["roti", "rice", "dosa", "chai", "party"].forEach((k) => {
-        document.getElementById(`calc-${k}`).classList.toggle("hidden", k !== target);
+      ["roti", "rice", "dosa", "chai"].forEach((k) => {
+        const panel = document.getElementById(`calc-${k}`);
+        if (panel) panel.classList.toggle("hidden", k !== target);
       });
     });
   });
@@ -1105,7 +1043,6 @@
   [riceType, riceMethod, riceCups].forEach((el) => el.addEventListener("input", updateRiceCalc));
   [dosaType, dosaServings].forEach((el) => el.addEventListener("input", updateDosaCalc));
   [chaiCups, chaiStyle].forEach((el) => el.addEventListener("input", updateChaiCalc));
-  [partyGuests, partyBuffer].forEach((el) => el.addEventListener("input", updatePartyCalc));
 
   // Scaler
   multBtns.forEach((btn) => {
@@ -1756,19 +1693,14 @@
         "scaler-heading": "Smart Recipe Scaler"
       },
       chartTabs: {
-        weights: "Weights",
+        weights: "Weights & Bazaar",
         liquids: "Liquids & Katori",
-        ingredients: "Pantry (g)",
-        temps: "Oven & Gas",
-        cooker: "Cooker & Chashni",
-        spices: "Spices & Yeast",
-        pans: "Pans (in ↔ cm)",
-        soaking: "Soaking & Sprouts",
-        shelf: "Fridge & Shelf Life",
-        substitutions: "Substitutions"
+        ingredients: "Pantry & Spices (g)",
+        cooker: "Cooker, Soaking & Oven",
+        swaps: "Swaps & Fridge Life"
       },
-      catPills: { weight: "⚖️ Weight", volume: "🥛 Liquids", ingredient: "🌾 Pantry (Cup ↔ g)", temp: "🔥 Oven °C/°F", pan: "🍰 Baking Pan" },
-      calcTabs: { roti: "🫓 Roti / Atta", rice: "🍚 Rice & Dal", dosa: "🥞 Dosa / Idli", chai: "☕ Chai Batch", party: "🎉 Party Guests" },
+      catPills: { weight: "⚖️ Weight", volume: "🥛 Liquids", ingredient: "🌾 Pantry (Cup ↔ g)", temp: "🔥 Oven °C/°F" },
+      calcTabs: { roti: "🫓 Roti / Atta", rice: "🍚 Rice & Dal", dosa: "🥞 Dosa / Idli", chai: "☕ Chai Batch" },
       chartSearch: "Search (atta, oz, dahi, ghee)..."
     },
     hi: {
@@ -1783,17 +1715,12 @@
       chartTabs: {
         weights: "वज़न (kg/g)",
         liquids: "तरल व कटोरी",
-        ingredients: "राशन (ग्राम)",
-        temps: "ओवन व गैस",
-        cooker: "कुकर व चाशनी",
-        spices: "मसाले व यीस्ट",
-        pans: "केक टिन (cm)",
-        soaking: "भिगोना व अंकुरित",
-        shelf: "फ्रिज व शेल्फ लाइफ",
-        substitutions: "विकल्प (Swaps)"
+        ingredients: "राशन व मसाले (g)",
+        cooker: "कुकर, भिगोना व ओवन",
+        swaps: "विकल्प व फ्रिज लाइफ"
       },
-      catPills: { weight: "⚖️ वज़न", volume: "🥛 तरल", ingredient: "🌾 राशन (कप ↔ ग्राम)", temp: "🔥 ओवन °C/°F", pan: "🍰 केक टिन" },
-      calcTabs: { roti: "🫓 रोटी / आटा", rice: "🍚 चावल व दाल", dosa: "🥞 डोसा / इडली", chai: "☕ चाय", party: "🎉 पार्टी मेहमान" },
+      catPills: { weight: "⚖️ वज़न", volume: "🥛 तरल", ingredient: "🌾 राशन (कप ↔ ग्राम)", temp: "🔥 ओवन °C/°F" },
+      calcTabs: { roti: "🫓 रोटी / आटा", rice: "🍚 चावल व दाल", dosa: "🥞 डोसा / इडली", chai: "☕ चाय" },
       chartSearch: "खोजें (आटा, दाल, घी, पनीर, oz)..."
     }
   };
@@ -1907,7 +1834,6 @@
   updateRiceCalc();
   updateDosaCalc();
   updateChaiCalc();
-  updatePartyCalc();
   renderRecipes();
   runScaler();
   renderChart();

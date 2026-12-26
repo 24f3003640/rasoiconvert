@@ -4,8 +4,8 @@
   --surface-alt: #fef3c7;
   --surface-subtle: #f3efe8;
   --border: rgba(28, 25, 23, 0.09);
-  --text: #1c1917;
-  --text-muted: #78716c;
+  --text: #111111;
+  --text-muted: #44403c;
   --primary: #c2410c;
   --primary-hover: #9a3412;
   --accent: #d97706;
@@ -916,7 +916,7 @@ button:active {
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  font-size: 0.98rem;
 }
 
 thead {
@@ -927,7 +927,7 @@ thead {
 th,
 td {
   text-align: left;
-  padding: 12px 14px;
+  padding: 13px 14px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -1187,8 +1187,19 @@ tbody tr:last-child td {
 .site-footer {
   text-align: center;
   padding: 12px 0 32px;
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
+}
+
+.footer-link-btn {
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
 }
 
 @media (max-width: 760px) {

@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Devanagari:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
   <header class="site-header">
@@ -42,16 +42,10 @@
           🌐 <span id="ui-lang-label">हिं</span>
         </button>
         <button type="button" id="open-timer-btn" class="header-pill" title="Kitchen Timer">
-          ⏱️ <span class="pill-text">Timer</span>
-        </button>
-        <button type="button" id="open-qr-btn" class="header-pill" title="Show QR Code">
-          📱 <span class="pill-text">QR</span>
-        </button>
-        <button type="button" id="wake-lock-btn" class="header-pill" aria-pressed="false" title="Keep phone screen awake while cooking">
-          🔆 <span class="pill-text">Cook</span>
+          ⏱️ <span>Timer</span>
         </button>
         <button type="button" id="theme-toggle-btn" class="header-pill" aria-pressed="false" title="Toggle dark mode">
-          🌙 <span class="pill-text">Dark</span>
+          🌙
         </button>
       </div>
     </div>
@@ -89,7 +83,6 @@
         <button type="button" class="pill" data-category="volume" role="tab" aria-selected="false">🥛 Liquids</button>
         <button type="button" class="pill" data-category="ingredient" role="tab" aria-selected="false">🌾 Pantry (Cup ↔ g)</button>
         <button type="button" class="pill" data-category="temp" role="tab" aria-selected="false">🔥 Oven °C/°F</button>
-        <button type="button" class="pill" data-category="pan" role="tab" aria-selected="false">🍰 Baking Pan</button>
       </div>
 
       <div id="ingredient-row" class="ingredient-row hidden">
@@ -160,7 +153,6 @@
         <button type="button" class="calc-tab" data-calc="rice" role="tab" aria-selected="false">🍚 Rice &amp; Dal</button>
         <button type="button" class="calc-tab" data-calc="dosa" role="tab" aria-selected="false">🥞 Dosa / Idli</button>
         <button type="button" class="calc-tab" data-calc="chai" role="tab" aria-selected="false">☕ Chai Batch</button>
-        <button type="button" class="calc-tab" data-calc="party" role="tab" aria-selected="false">🎉 Party Guests</button>
       </div>
 
       <div id="calc-roti" class="calc-panel">
@@ -419,23 +411,18 @@
         <span class="presets-label">Quick Answers:</span>
         <div class="preset-chips">
           <button type="button" class="preset-chip qa-jump" data-tab="weights" data-q="pao">1 Pao = ? g</button>
-          <button type="button" class="preset-chip qa-jump" data-tab="cooker" data-q="">Dal Whistles?</button>
+          <button type="button" class="preset-chip qa-jump" data-tab="cooker" data-q="dal">Dal Whistles?</button>
           <button type="button" class="preset-chip qa-jump" data-tab="ingredients" data-q="atta">1 Cup Atta = ? g</button>
-          <button type="button" class="preset-chip qa-jump" data-tab="substitutions" data-q="dahi">Out of Dahi?</button>
+          <button type="button" class="preset-chip qa-jump" data-tab="swaps" data-q="dahi">Out of Dahi?</button>
         </div>
       </div>
 
       <div class="scroll-pills chart-tabs" role="tablist" aria-label="Chart categories">
-        <button type="button" class="chart-tab active" data-chart="weights" role="tab" aria-selected="true">Weights</button>
+        <button type="button" class="chart-tab active" data-chart="weights" role="tab" aria-selected="true">Weights &amp; Bazaar</button>
         <button type="button" class="chart-tab" data-chart="liquids" role="tab" aria-selected="false">Liquids &amp; Katori</button>
-        <button type="button" class="chart-tab" data-chart="ingredients" role="tab" aria-selected="false">Pantry (g)</button>
-        <button type="button" class="chart-tab" data-chart="temps" role="tab" aria-selected="false">Oven &amp; Gas</button>
-        <button type="button" class="chart-tab" data-chart="cooker" role="tab" aria-selected="false">Cooker &amp; Chashni</button>
-        <button type="button" class="chart-tab" data-chart="spices" role="tab" aria-selected="false">Spices &amp; Yeast</button>
-        <button type="button" class="chart-tab" data-chart="pans" role="tab" aria-selected="false">Pans (in ↔ cm)</button>
-        <button type="button" class="chart-tab" data-chart="soaking" role="tab" aria-selected="false">Soaking &amp; Sprouts</button>
-        <button type="button" class="chart-tab" data-chart="shelf" role="tab" aria-selected="false">Fridge &amp; Shelf Life</button>
-        <button type="button" class="chart-tab" data-chart="substitutions" role="tab" aria-selected="false">Substitutions</button>
+        <button type="button" class="chart-tab" data-chart="ingredients" role="tab" aria-selected="false">Pantry &amp; Spices (g)</button>
+        <button type="button" class="chart-tab" data-chart="cooker" role="tab" aria-selected="false">Cooker, Soaking &amp; Oven</button>
+        <button type="button" class="chart-tab" data-chart="swaps" role="tab" aria-selected="false">Swaps &amp; Fridge Life</button>
       </div>
 
       <div id="chart-container" class="table-wrap"></div>
@@ -523,11 +510,14 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>RasoiConvert • 1 Standard Cup = 240 ml • 1 Pao = 250 g • Works offline</p>
+      <p>
+        RasoiConvert • 1 Cup = 240 ml • 1 Pao = 250 g •
+        <button type="button" id="open-qr-btn" class="footer-link-btn">📱 Share / Print QR</button>
+      </p>
     </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
-  <script src="app.js?v=15" defer></script>
+  <script src="app.js?v=16" defer></script>
 </body>
 </html>
