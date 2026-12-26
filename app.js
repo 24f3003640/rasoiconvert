@@ -902,6 +902,288 @@
     });
   });
 
+  // --- YouTube Recipe Hub (Hindi-weighted, by Cuisine) ---
+  const RECIPE_CUISINES = [
+    {
+      id: "indian",
+      title: "🇮🇳 Indian Cuisine (भारतीय व्यंजन)",
+      recipes: [
+        {
+          name: "ढाबा स्टाइल दाल तड़का (Dal Tadka)",
+          creator: "Ranveer Brar / Kabita's Kitchen",
+          lang: "hi",
+          query: "Dhaba Style Dal Tadka Recipe in Hindi Ranveer Brar",
+          ingredients: "1/2 cup toor dal\n2 tbsp moong dal\n1 onion, chopped\n1 tomato, chopped\n2 tbsp ghee\n1/2 tsp jeera\n1/2 tsp haldi\n1 tsp kashmiri red chilli\n1/2 tsp salt"
+        },
+        {
+          name: "पनीर बटर मसाला (Paneer Butter Masala)",
+          creator: "Ranveer Brar / Bharatzkitchen",
+          lang: "hi",
+          query: "Paneer Butter Masala Recipe in Hindi Bharatzkitchen",
+          ingredients: "250 g paneer cubes\n4 tomatoes\n2 tbsp butter\n12 cashews\n1 tbsp ginger garlic paste\n1 tbsp kashmiri chilli powder\n1 tbsp kasuri methi\n3 tbsp fresh cream\n1/2 tsp salt"
+        },
+        {
+          name: "आलू पराठा (Aloo Paratha)",
+          creator: "Kabita's Kitchen",
+          lang: "hi",
+          query: "Aloo Paratha Recipe in Hindi Kabitas Kitchen",
+          ingredients: "2 cups atta\n4 boiled potatoes\n2 green chillies, chopped\n1/2 tsp ajwain\n1/2 tsp garam masala\n2 tbsp coriander leaves\n3 tbsp ghee\n1 tsp salt"
+        },
+        {
+          name: "कांदा पोहा (Kanda Poha)",
+          creator: "Nisha Madhulika / Kabita's Kitchen",
+          lang: "hi",
+          query: "Kanda Poha Recipe in Hindi Kabitas Kitchen",
+          ingredients: "2 cups thick poha\n1 onion, finely chopped\n1/4 cup peanuts\n1 tsp mustard seeds\n10 curry leaves\n1/2 tsp haldi\n1 tbsp lemon juice\n1/2 tsp sugar\n1/2 tsp salt"
+        },
+        {
+          name: "राजमा चावल (Rajma Masala)",
+          creator: "Your Food Lab / Ranveer Brar",
+          lang: "hi",
+          query: "Punjabi Rajma Masala Recipe in Hindi Ranveer Brar",
+          ingredients: "1 cup rajma (soaked overnight)\n2 onions\n3 tomatoes\n1 tbsp ginger garlic paste\n2 tbsp ghee\n1 tsp cumin seeds\n1 tsp coriander powder\n1/2 tsp garam masala\n1 tsp salt"
+        },
+        {
+          name: "मसाला चाय (Kadak Masala Chai)",
+          creator: "Ranveer Brar",
+          lang: "hi",
+          query: "Masala Chai Recipe in Hindi Ranveer Brar",
+          ingredients: "1 cup water\n1 cup full cream milk\n2 tsp tea leaves\n2 tsp sugar\n1 inch ginger, crushed\n2 green cardamom"
+        },
+        {
+          name: "South Indian Crispy Dosa",
+          creator: "Hebbar's Kitchen",
+          lang: "en",
+          query: "Crispy Masala Dosa Recipe Hebbars Kitchen",
+          ingredients: "3 cups idli rice\n1 cup urad dal\n1/2 cup poha\n1 tsp methi seeds\n1 tsp salt\n3 tbsp oil"
+        },
+        {
+          name: "Hyderabadi Veg Biryani",
+          creator: "Your Food Lab",
+          lang: "en",
+          query: "Veg Dum Biryani Recipe Your Food Lab",
+          ingredients: "2 cups basmati rice\n2 cups mixed vegetables\n1/2 cup curd\n2 fried onions\n2 tbsp ghee\n1 tbsp biryani masala\n1 tsp salt"
+        }
+      ]
+    },
+    {
+      id: "chinese",
+      title: "🥡 Chinese & Indo-Chinese (चाइनीज़)",
+      recipes: [
+        {
+          name: "वेज हक्का नूडल्स (Veg Hakka Noodles)",
+          creator: "Ranveer Brar / Bharatzkitchen",
+          lang: "hi",
+          query: "Veg Hakka Noodles Recipe in Hindi Ranveer Brar",
+          ingredients: "150 g hakka noodles\n1/2 cup shredded cabbage\n1/2 cup capsicum\n1 onion, sliced\n1 tbsp garlic, chopped\n1 tbsp soy sauce\n1 tsp vinegar\n1/2 tsp black pepper\n2 tbsp oil"
+        },
+        {
+          name: "वेज मंचूरियन (Veg Manchurian Gravy)",
+          creator: "Kabita's Kitchen",
+          lang: "hi",
+          query: "Veg Manchurian Recipe in Hindi Kabitas Kitchen",
+          ingredients: "2 cups grated cabbage\n1/2 cup grated carrot\n3 tbsp maida\n2 tbsp cornflour\n1 tbsp ginger garlic paste\n2 tbsp soy sauce\n1 tbsp red chilli sauce\n1 tbsp tomato ketchup"
+        },
+        {
+          name: "चिल्ली पनीर (Chilli Paneer Dry)",
+          creator: "Your Food Lab / Ranveer Brar",
+          lang: "hi",
+          query: "Chilli Paneer Recipe in Hindi Your Food Lab",
+          ingredients: "200 g paneer cubes\n2 tbsp cornflour\n1 tbsp maida\n1 capsicum, diced\n1 onion, diced\n1 tbsp soy sauce\n1 tbsp chilli sauce\n1 tsp vinegar\n1/2 tsp black pepper"
+        },
+        {
+          name: "वेज फ्राइड राइस (Veg Fried Rice)",
+          creator: "Bharatzkitchen HINDI",
+          lang: "hi",
+          query: "Veg Fried Rice Recipe in Hindi Bharatzkitchen",
+          ingredients: "2 cups cooked basmati rice\n1/2 cup chopped beans & carrot\n1/4 cup spring onion\n1 tbsp garlic, chopped\n1 tbsp soy sauce\n1/2 tsp vinegar\n1/2 tsp black pepper\n2 tbsp oil"
+        },
+        {
+          name: "Schezwan Chilli Potatoes",
+          creator: "Hebbar's Kitchen",
+          lang: "en",
+          query: "Crispy Chilli Potato Recipe English",
+          ingredients: "3 potatoes, cut in strips\n3 tbsp cornflour\n2 tbsp schezwan sauce\n1 tbsp soy sauce\n1 tbsp sesame seeds\n1/2 tsp salt"
+        }
+      ]
+    },
+    {
+      id: "european",
+      title: "🍝 European & Italian (यूरोपियन)",
+      recipes: [
+        {
+          name: "वाइट सॉस पास्ता (White Sauce Pasta)",
+          creator: "Kabita's Kitchen / Ranveer Brar",
+          lang: "hi",
+          query: "White Sauce Pasta Recipe in Hindi Kabitas Kitchen",
+          ingredients: "2 cups penne pasta\n2 tbsp butter\n2 tbsp maida\n2 cups milk\n1/2 cup grated cheese\n1 tsp oregano\n1/2 tsp chilli flakes\n1/2 tsp black pepper\n1/2 tsp salt"
+        },
+        {
+          name: "तवा चीज़ मार्गरीटा पिज़्ज़ा (Margherita Pizza)",
+          creator: "Bharatzkitchen HINDI",
+          lang: "hi",
+          query: "Tawa Margherita Pizza Recipe in Hindi Bharatzkitchen",
+          ingredients: "1.5 cups maida\n1/2 cup dahi\n1/2 tsp baking powder\n3 tbsp pizza sauce\n1 cup mozzarella cheese\n1 tsp oregano\n1 tsp olive oil"
+        },
+        {
+          name: "चीज़ गार्लिक ब्रेड (Cheese Garlic Bread)",
+          creator: "Your Food Lab",
+          lang: "hi",
+          query: "Cheese Garlic Bread Recipe in Hindi Your Food Lab",
+          ingredients: "4 bread slices\n3 tbsp soft butter\n1 tbsp garlic, minced\n1/2 cup mozzarella cheese\n1 tsp oregano\n1/2 tsp chilli flakes\n1 tbsp coriander leaves"
+        },
+        {
+          name: "Classic Creamy Mushroom Risotto",
+          creator: "English Recipe",
+          lang: "en",
+          query: "Easy Mushroom Risotto Recipe English",
+          ingredients: "1 cup arborio rice\n200 g mushrooms\n3 cups vegetable stock\n2 tbsp butter\n1/4 cup parmesan cheese\n1/2 tsp black pepper"
+        }
+      ]
+    },
+    {
+      id: "western",
+      title: "🍔 Western & American (वेस्टर्न)",
+      recipes: [
+        {
+          name: "क्रिस्पी वेज बर्गर (Aloo Tikki Burger)",
+          creator: "Kabita's Kitchen",
+          lang: "hi",
+          query: "Crispy Veg Aloo Tikki Burger Recipe in Hindi Kabitas Kitchen",
+          ingredients: "2 burger buns\n3 boiled potatoes\n1/4 cup poha (for binding)\n2 tbsp mayonnaise\n2 cheese slices\n1 tomato, sliced\n1/2 tsp black pepper\n1/2 tsp salt"
+        },
+        {
+          name: "मैक एंड चीज़ (Creamy Mac & Cheese)",
+          creator: "Your Food Lab / Kabita's Kitchen",
+          lang: "hi",
+          query: "Mac and Cheese Recipe in Hindi",
+          ingredients: "1.5 cups macaroni pasta\n2 tbsp butter\n2 tbsp maida\n1.5 cups milk\n1 cup cheddar & mozzarella cheese\n1/2 tsp mustard powder\n1/2 tsp salt"
+        },
+        {
+          name: "फ्लफी पैनकेक (Eggless Pancakes)",
+          creator: "Nisha Madhulika / Kabita's Kitchen",
+          lang: "hi",
+          query: "Eggless Pancake Recipe in Hindi",
+          ingredients: "1 cup maida\n2 tbsp powdered sugar\n1 tsp baking powder\n3/4 cup milk\n2 tbsp melted butter\n1/2 tsp vanilla essence"
+        },
+        {
+          name: "Loaded Crispy French Fries",
+          creator: "English Recipe",
+          lang: "en",
+          query: "Crispy French Fries Recipe at Home English",
+          ingredients: "3 large potatoes\n1 tbsp cornflour\n1/2 tsp peri peri masala\n1/2 tsp salt\n2 cups oil for frying"
+        }
+      ]
+    },
+    {
+      id: "japanese",
+      title: "🍣 Japanese Cuisine (जापानी)",
+      recipes: [
+        {
+          name: "वेज रामेन बाउल (Veg Ramen Soup)",
+          creator: "Hindi Recipe",
+          lang: "hi",
+          query: "Veg Ramen Recipe in Hindi",
+          ingredients: "150 g ramen noodles\n3 cups vegetable broth\n1 tbsp soy sauce\n1 tbsp garlic & ginger\n1/2 cup mushrooms\n1/2 cup sweet corn\n1 tsp sesame oil"
+        },
+        {
+          name: "वेज सुशी रोल (Easy Veg Sushi)",
+          creator: "Hindi Recipe",
+          lang: "hi",
+          query: "Veg Sushi Recipe in Hindi at Home",
+          ingredients: "1 cup sushi rice (short grain)\n2 tbsp rice vinegar\n1 tbsp sugar\n1/2 tsp salt\n4 nori sheets\n1 cucumber & carrot, julienned"
+        },
+        {
+          name: "तेरियाकी पनीर / टोफू बाउल (Teriyaki Bowl)",
+          creator: "Hindi Recipe",
+          lang: "hi",
+          query: "Veg Teriyaki Bowl Recipe in Hindi",
+          ingredients: "200 g tofu or paneer\n2 tbsp soy sauce\n1 tbsp honey or brown sugar\n1 tsp ginger, grated\n1 tsp cornflour\n1 cup cooked rice"
+        },
+        {
+          name: "Japanese Fluffy Soufflé Pancakes",
+          creator: "English Recipe",
+          lang: "en",
+          query: "Japanese Fluffy Pancake Recipe English",
+          ingredients: "1 cup maida\n2 tbsp sugar\n1 tsp baking powder\n3/4 cup milk\n1 tbsp butter\n1/2 tsp vanilla"
+        }
+      ]
+    }
+  ];
+
+  const recipesContainer = document.getElementById("recipes-container");
+  const cuisineTabs = document.querySelectorAll(".cuisine-tab");
+  const langBtns = document.querySelectorAll(".lang-btn");
+  let activeCuisine = "all";
+  let activeLang = "all";
+
+  function renderRecipes() {
+    const groups = RECIPE_CUISINES.filter((g) => activeCuisine === "all" || g.id === activeCuisine);
+    const html = groups
+      .map((group) => {
+        const filtered = group.recipes.filter((r) => activeLang === "all" || r.lang === activeLang);
+        if (!filtered.length) return "";
+        const cards = filtered
+          .map((r) => {
+            const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(r.query)}`;
+            const langLabel = r.lang === "hi" ? "हिंदी" : "English";
+            return `
+              <article class="recipe-card">
+                <div class="recipe-card-top">
+                  <div>
+                    <div class="recipe-title">${escapeHtml(r.name)}</div>
+                    <div class="recipe-sub">${escapeHtml(r.creator)}</div>
+                  </div>
+                  <span class="lang-pill ${r.lang}">${langLabel}</span>
+                </div>
+                <div class="recipe-actions">
+                  <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="yt-btn">▶ Watch on YouTube</a>
+                  <button type="button" class="scale-recipe-btn" data-ing="${escapeHtml(r.ingredients)}">⚖️ Scale</button>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+        return `
+          <div class="cuisine-group">
+            <h3 class="cuisine-group-title">${group.title} <span class="badge">${filtered.length}</span></h3>
+            <div class="recipe-grid">${cards}</div>
+          </div>
+        `;
+      })
+      .filter(Boolean)
+      .join("");
+
+    recipesContainer.innerHTML = html || '<p style="color:var(--text-muted)">No recipes match this filter.</p>';
+
+    recipesContainer.querySelectorAll(".scale-recipe-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        scalerInput.value = btn.dataset.ing;
+        runScaler();
+        document.getElementById("scaler").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+  }
+
+  cuisineTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      activeCuisine = tab.dataset.cuisine;
+      cuisineTabs.forEach((t) => {
+        t.classList.toggle("active", t === tab);
+        t.setAttribute("aria-selected", t === tab ? "true" : "false");
+      });
+      renderRecipes();
+    });
+  });
+
+  langBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeLang = btn.dataset.lang;
+      langBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      renderRecipes();
+    });
+  });
+
   // --- Init ---
   applyTheme(localStorage.getItem("rasoi_dark") === "1");
   populateSelect(ingredientSelect, INGREDIENTS, "id", "name");
@@ -917,6 +1199,7 @@
   updateRotiCalc();
   updateRiceCalc();
   updateDosaCalc();
+  renderRecipes();
   runScaler();
   renderChart();
 

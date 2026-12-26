@@ -190,7 +190,9 @@ h2 {
 .category-pills,
 .chart-tabs,
 .calc-tabs,
-.scaler-multipliers {
+.scaler-multipliers,
+.cuisine-tabs,
+.lang-filter {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
@@ -199,7 +201,9 @@ h2 {
 .pill,
 .chart-tab,
 .calc-tab,
-.mult-btn {
+.mult-btn,
+.cuisine-tab,
+.lang-btn {
   border: 1px solid var(--border);
   background: var(--bg);
   color: var(--text);
@@ -215,7 +219,9 @@ h2 {
 .pill:hover,
 .chart-tab:hover,
 .calc-tab:hover,
-.mult-btn:hover {
+.mult-btn:hover,
+.cuisine-tab:hover,
+.lang-btn:hover {
   border-color: var(--primary);
   background: var(--accent-soft);
 }
@@ -223,7 +229,9 @@ h2 {
 .pill.active,
 .chart-tab.active,
 .calc-tab.active,
-.mult-btn.active {
+.mult-btn.active,
+.cuisine-tab.active,
+.lang-btn.active {
   background: var(--primary);
   color: #fff;
   border-color: var(--primary);
@@ -582,6 +590,128 @@ button.swap-btn:hover {
   align-self: center;
 }
 
+/* Recipes Section */
+.cuisine-tabs {
+  margin-bottom: 18px;
+}
+
+.recipes-container {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.cuisine-group-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  gap: 12px;
+}
+
+.recipe-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.recipe-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.recipe-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.recipe-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.lang-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.lang-pill.hi {
+  background: #fef3c7;
+  color: #9a3412;
+}
+
+.lang-pill.en {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.recipe-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.yt-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #dc2626;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 8px 12px;
+  min-height: 38px;
+  border-radius: 9px;
+  transition: background 0.15s ease;
+}
+
+.yt-btn:hover {
+  background: #b91c1c;
+}
+
+.scale-recipe-btn {
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 8px 10px;
+  min-height: 38px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.scale-recipe-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--primary);
+}
+
 /* Charts */
 .chart-actions {
   display: flex;
@@ -854,6 +984,7 @@ tbody tr:last-child td {
   .site-header,
   .converter-card,
   #calculators,
+  #recipes,
   #scaler,
   .chart-actions,
   .chart-tabs,
