@@ -905,9 +905,113 @@
   // --- YouTube Recipe Hub (Hindi-weighted, by Cuisine) ---
   const RECIPE_CUISINES = [
     {
+      id: "playlists",
+      title: "📺 Curated YouTube Playlists (हिंदी और English)",
+      recipes: [
+        {
+          name: "स्ट्रीट फ़ूड और रेस्टोरेंट करी प्लेलिस्ट",
+          creator: "Ranveer Brar (Hindi + Eng Sub)",
+          lang: "hi",
+          isPlaylist: true,
+          query: "Ranveer Brar street food curries playlist Hindi"
+        },
+        {
+          name: "नाश्ता और टी-टाइम स्नैक्स प्लेलिस्ट",
+          creator: "Kabita's Kitchen",
+          lang: "hi",
+          isPlaylist: true,
+          query: "Kabitas Kitchen breakfast snacks playlist"
+        },
+        {
+          name: "भारतीय मिठाइयाँ और त्योहार प्लेलिस्ट",
+          creator: "Nisha Madhulika",
+          lang: "hi",
+          isPlaylist: true,
+          query: "Nisha Madhulika sweets festival recipes playlist"
+        },
+        {
+          name: "इंडो-चाइनीज़ और इटालियन प्लेलिस्ट",
+          creator: "Bharatzkitchen HINDI",
+          lang: "hi",
+          isPlaylist: true,
+          query: "Bharatzkitchen Hindi Chinese Italian recipes playlist"
+        },
+        {
+          name: "रेस्टोरेंट स्टार्टर्स और ग्रेवी प्लेलिस्ट",
+          creator: "Your Food Lab (Sanjyot Keer)",
+          lang: "hi",
+          isPlaylist: true,
+          query: "Your Food Lab starters gravy playlist Hindi"
+        },
+        {
+          name: "बेकरी, केक और फास्ट फ़ूड प्लेलिस्ट",
+          creator: "CookingShooking Hindi",
+          lang: "hi",
+          isPlaylist: true,
+          query: "CookingShooking Hindi cake snacks playlist"
+        },
+        {
+          name: "Indian Home Cooking & Bachelor Basics",
+          creator: "VahChef / Get Curried (r/IndianFood pick)",
+          lang: "en",
+          isPlaylist: true,
+          query: "VahChef Get Curried Indian cooking basics playlist"
+        },
+        {
+          name: "1-Min Quick Indian & Indo-Chinese",
+          creator: "Hebbar's Kitchen",
+          lang: "en",
+          isPlaylist: true,
+          query: "Hebbars Kitchen quick recipes playlist"
+        }
+      ]
+    },
+    {
       id: "indian",
       title: "🇮🇳 Indian Cuisine (भारतीय व्यंजन)",
       recipes: [
+        {
+          name: "छोले भटूरे (Punjabi Chole Bhature)",
+          creator: "Ranveer Brar / Bharatzkitchen",
+          lang: "hi",
+          query: "Punjabi Chole Bhature Recipe in Hindi Ranveer Brar",
+          ingredients: "1 cup kabuli chana\n2 cups maida\n2 tbsp suji\n1/2 cup dahi\n2 tea bags (for colour)\n1 tbsp chole masala\n1 tsp amchur\n1 tsp salt"
+        },
+        {
+          name: "मुंबई पाव भाजी (Mumbai Pav Bhaji)",
+          creator: "Your Food Lab / Kabita's Kitchen",
+          lang: "hi",
+          query: "Mumbai Pav Bhaji Recipe in Hindi Your Food Lab",
+          ingredients: "4 potatoes\n1 cup cauliflower\n1/2 cup green peas\n1 beetroot (for colour)\n3 tbsp butter\n2 tbsp pav bhaji masala\n1 tbsp kashmiri chilli\n1 tsp salt"
+        },
+        {
+          name: "हलवाई जैसा खस्ता समोसा (Crispy Samosa)",
+          creator: "Nisha Madhulika / Bharatzkitchen",
+          lang: "hi",
+          query: "Halwai Style Samosa Recipe in Hindi Nisha Madhulika",
+          ingredients: "2 cups maida\n4 tbsp ghee (moyan)\n1/2 tsp ajwain\n4 boiled potatoes\n1/2 cup green peas\n1 tsp coriander seeds\n1/2 tsp garam masala\n1 tsp salt"
+        },
+        {
+          name: "गुलाब जामुन (Khoya Gulab Jamun)",
+          creator: "Nisha Madhulika / Ranveer Brar",
+          lang: "hi",
+          query: "Gulab Jamun Recipe in Hindi Nisha Madhulika",
+          ingredients: "200 g khoya (mawa)\n50 g paneer\n3 tbsp maida\n1/4 tsp baking powder\n1.5 cups sugar\n1.5 cups water\n4 green cardamom"
+        },
+        {
+          name: "पालक पनीर (Dhaba Palak Paneer)",
+          creator: "Ranveer Brar",
+          lang: "hi",
+          query: "Palak Paneer Recipe in Hindi Ranveer Brar",
+          ingredients: "300 g palak (spinach)\n200 g paneer\n2 tbsp ghee\n1 tbsp garlic, chopped\n1 onion\n2 green chillies\n1/2 tsp garam masala\n1/2 tsp salt"
+        },
+        {
+          name: "मूंग दाल हलवा (Instant Moong Dal Halwa)",
+          creator: "CookingShooking / Nisha Madhulika",
+          lang: "hi",
+          query: "Moong Dal Halwa Recipe in Hindi",
+          ingredients: "1 cup yellow moong dal\n1 cup ghee\n1 cup sugar\n2 cups milk\n1 tbsp suji\n1 tbsp besan\n1/2 tsp cardamom powder"
+        },
         {
           name: "ढाबा स्टाइल दाल तड़का (Dal Tadka)",
           creator: "Ranveer Brar / Kabita's Kitchen",
@@ -1004,6 +1108,27 @@
           lang: "en",
           query: "Crispy Chilli Potato Recipe English",
           ingredients: "3 potatoes, cut in strips\n3 tbsp cornflour\n2 tbsp schezwan sauce\n1 tbsp soy sauce\n1 tbsp sesame seeds\n1/2 tsp salt"
+        },
+        {
+          name: "वेज मोमोज़ और लाल चटनी (Veg Momos)",
+          creator: "Kabita's Kitchen / Bharatzkitchen",
+          lang: "hi",
+          query: "Veg Momos and Chutney Recipe in Hindi Kabitas Kitchen",
+          ingredients: "1.5 cups maida\n2 cups finely chopped cabbage\n1/2 cup grated carrot\n1 tbsp garlic, minced\n1 tsp soy sauce\n1/2 tsp black pepper\n1/2 tsp salt"
+        },
+        {
+          name: "हॉट एंड सावर वेज सूप (Hot & Sour Soup)",
+          creator: "Ranveer Brar",
+          lang: "hi",
+          query: "Veg Hot and Sour Soup Recipe in Hindi Ranveer Brar",
+          ingredients: "4 cups vegetable stock or water\n1/2 cup finely chopped veggies\n2 tbsp cornflour slurry\n1 tbsp soy sauce\n1 tbsp chilli vinegar\n1/2 tsp black pepper\n1/2 tsp salt"
+        },
+        {
+          name: "वेज स्प्रिंग रोल्स (Crispy Spring Rolls)",
+          creator: "CookingShooking Hindi",
+          lang: "hi",
+          query: "Veg Spring Rolls Recipe in Hindi CookingShooking",
+          ingredients: "1 cup maida (for sheets)\n1 cup shredded cabbage\n1/2 cup carrot & capsicum\n1 tbsp soy sauce\n1/2 tsp black pepper\n1/2 tsp salt"
         }
       ]
     },
@@ -1019,6 +1144,13 @@
           ingredients: "2 cups penne pasta\n2 tbsp butter\n2 tbsp maida\n2 cups milk\n1/2 cup grated cheese\n1 tsp oregano\n1/2 tsp chilli flakes\n1/2 tsp black pepper\n1/2 tsp salt"
         },
         {
+          name: "रेड सॉस अरबियाता पास्ता (Red Sauce Pasta)",
+          creator: "Your Food Lab / Ranveer Brar",
+          lang: "hi",
+          query: "Red Sauce Arrabbiata Pasta Recipe in Hindi Ranveer Brar",
+          ingredients: "2 cups penne pasta\n4 ripe tomatoes\n1 tbsp garlic, chopped\n2 tbsp olive oil\n1 tsp chilli flakes\n1 tsp oregano\n1/2 tsp sugar\n1/2 tsp salt"
+        },
+        {
           name: "तवा चीज़ मार्गरीटा पिज़्ज़ा (Margherita Pizza)",
           creator: "Bharatzkitchen HINDI",
           lang: "hi",
@@ -1031,6 +1163,13 @@
           lang: "hi",
           query: "Cheese Garlic Bread Recipe in Hindi Your Food Lab",
           ingredients: "4 bread slices\n3 tbsp soft butter\n1 tbsp garlic, minced\n1/2 cup mozzarella cheese\n1 tsp oregano\n1/2 tsp chilli flakes\n1 tbsp coriander leaves"
+        },
+        {
+          name: "बिना ओवन वेज लज़ान्या (No-Oven Veg Lasagna)",
+          creator: "CookingShooking Hindi",
+          lang: "hi",
+          query: "Veg Lasagna without oven Recipe in Hindi",
+          ingredients: "6 lasagna sheets\n1.5 cups mixed veggies\n1 cup red pasta sauce\n1 cup white sauce\n1 cup mozzarella cheese\n1 tsp oregano"
         },
         {
           name: "Classic Creamy Mushroom Risotto",
@@ -1060,11 +1199,25 @@
           ingredients: "1.5 cups macaroni pasta\n2 tbsp butter\n2 tbsp maida\n1.5 cups milk\n1 cup cheddar & mozzarella cheese\n1/2 tsp mustard powder\n1/2 tsp salt"
         },
         {
+          name: "बॉम्बे ग्रिल्ड चीज़ सैंडविच (Grilled Sandwich)",
+          creator: "Ranveer Brar / Bharatzkitchen",
+          lang: "hi",
+          query: "Bombay Veg Grilled Cheese Sandwich Recipe in Hindi",
+          ingredients: "4 bread slices\n2 tbsp butter\n2 tbsp green chutney\n1 boiled potato, sliced\n1 cucumber & tomato, sliced\n1/2 cup grated cheese\n1/2 tsp chaat masala"
+        },
+        {
           name: "फ्लफी पैनकेक (Eggless Pancakes)",
           creator: "Nisha Madhulika / Kabita's Kitchen",
           lang: "hi",
           query: "Eggless Pancake Recipe in Hindi",
           ingredients: "1 cup maida\n2 tbsp powdered sugar\n1 tsp baking powder\n3/4 cup milk\n2 tbsp melted butter\n1/2 tsp vanilla essence"
+        },
+        {
+          name: "चॉकलेट मग केक / ब्राउनी (Eggless Brownie)",
+          creator: "CookingShooking Hindi",
+          lang: "hi",
+          query: "Eggless Chocolate Brownie Recipe in Hindi",
+          ingredients: "1 cup maida\n1/4 cup cocoa powder\n3/4 cup powdered sugar\n1/2 cup melted butter\n1/2 cup milk\n1/2 tsp baking powder"
         },
         {
           name: "Loaded Crispy French Fries",
@@ -1101,6 +1254,20 @@
           ingredients: "200 g tofu or paneer\n2 tbsp soy sauce\n1 tbsp honey or brown sugar\n1 tsp ginger, grated\n1 tsp cornflour\n1 cup cooked rice"
         },
         {
+          name: "वेज टेम्पुरा (Crispy Veg Tempura)",
+          creator: "Hindi Recipe",
+          lang: "hi",
+          query: "Veg Tempura Recipe in Hindi",
+          ingredients: "1 cup maida\n2 tbsp cornflour\n1 cup ice-cold water\n1/4 tsp baking soda\n2 cups mixed veggies\n1/2 tsp salt"
+        },
+        {
+          name: "डोरायाकी पैनकेक (Eggless Dorayaki)",
+          creator: "Hindi Recipe",
+          lang: "hi",
+          query: "Eggless Dorayaki Recipe in Hindi",
+          ingredients: "1 cup maida\n1/2 cup powdered sugar\n1/2 cup milk\n1 tbsp honey\n1/2 tsp baking soda\n1/4 cup chocolate spread"
+        },
+        {
           name: "Japanese Fluffy Soufflé Pancakes",
           creator: "English Recipe",
           lang: "en",
@@ -1112,21 +1279,33 @@
   ];
 
   const recipesContainer = document.getElementById("recipes-container");
+  const recipeSearch = document.getElementById("recipe-search");
   const cuisineTabs = document.querySelectorAll(".cuisine-tab");
   const langBtns = document.querySelectorAll(".lang-btn");
   let activeCuisine = "all";
   let activeLang = "all";
 
   function renderRecipes() {
+    const q = (recipeSearch ? recipeSearch.value : "").trim().toLowerCase();
     const groups = RECIPE_CUISINES.filter((g) => activeCuisine === "all" || g.id === activeCuisine);
     const html = groups
       .map((group) => {
-        const filtered = group.recipes.filter((r) => activeLang === "all" || r.lang === activeLang);
+        const filtered = group.recipes.filter((r) => {
+          const langOk = activeLang === "all" || r.lang === activeLang;
+          const queryOk = !q || r.name.toLowerCase().includes(q) || r.creator.toLowerCase().includes(q) || r.query.toLowerCase().includes(q);
+          return langOk && queryOk;
+        });
         if (!filtered.length) return "";
         const cards = filtered
           .map((r) => {
-            const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(r.query)}`;
+            const ytUrl = r.isPlaylist
+              ? `https://www.youtube.com/results?search_query=${encodeURIComponent(r.query)}&sp=EgIQAw%253D%253D`
+              : `https://www.youtube.com/results?search_query=${encodeURIComponent(r.query)}`;
             const langLabel = r.lang === "hi" ? "हिंदी" : "English";
+            const btnLabel = r.isPlaylist ? "📺 Open Playlist" : "▶ Watch on YouTube";
+            const scaleBtn = r.ingredients
+              ? `<button type="button" class="scale-recipe-btn" data-ing="${escapeHtml(r.ingredients)}">⚖️ Scale</button>`
+              : "";
             return `
               <article class="recipe-card">
                 <div class="recipe-card-top">
@@ -1137,8 +1316,8 @@
                   <span class="lang-pill ${r.lang}">${langLabel}</span>
                 </div>
                 <div class="recipe-actions">
-                  <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="yt-btn">▶ Watch on YouTube</a>
-                  <button type="button" class="scale-recipe-btn" data-ing="${escapeHtml(r.ingredients)}">⚖️ Scale</button>
+                  <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="yt-btn">${btnLabel}</a>
+                  ${scaleBtn}
                 </div>
               </article>
             `;
@@ -1154,7 +1333,7 @@
       .filter(Boolean)
       .join("");
 
-    recipesContainer.innerHTML = html || '<p style="color:var(--text-muted)">No recipes match this filter.</p>';
+    recipesContainer.innerHTML = html || '<p style="color:var(--text-muted)">No recipes or playlists match this filter.</p>';
 
     recipesContainer.querySelectorAll(".scale-recipe-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1164,6 +1343,8 @@
       });
     });
   }
+
+  if (recipeSearch) recipeSearch.addEventListener("input", renderRecipes);
 
   cuisineTabs.forEach((tab) => {
     tab.addEventListener("click", () => {

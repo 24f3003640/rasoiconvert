@@ -208,8 +208,8 @@
     <section id="recipes" class="card" aria-labelledby="recipes-heading">
       <div class="card-header-row">
         <div>
-          <h2 id="recipes-heading">YouTube Recipe Hub (रेसिपी और वीडियो)</h2>
-          <p class="subtext">Tap any dish to watch directly on YouTube, or load its ingredients into the Scaler</p>
+          <h2 id="recipes-heading">YouTube Recipe Hub (रेसिपी और प्लेलिस्ट)</h2>
+          <p class="subtext">Tap any dish or playlist to open directly on YouTube, or load ingredients into the Scaler</p>
         </div>
         <div class="lang-filter" role="group" aria-label="Filter recipes by language">
           <button type="button" class="lang-btn active" data-lang="all">All</button>
@@ -218,8 +218,13 @@
         </div>
       </div>
 
+      <div class="recipe-toolbar">
+        <input type="search" id="recipe-search" class="chart-search" placeholder="Search recipes or playlists (e.g. samosa, pasta, playlist)..." aria-label="Search recipes" />
+      </div>
+
       <div class="cuisine-tabs" role="tablist" aria-label="Cuisine subsections">
         <button type="button" class="cuisine-tab active" data-cuisine="all" role="tab" aria-selected="true">All Cuisines</button>
+        <button type="button" class="cuisine-tab" data-cuisine="playlists" role="tab" aria-selected="false">📺 Playlists</button>
         <button type="button" class="cuisine-tab" data-cuisine="indian" role="tab" aria-selected="false">🇮🇳 Indian</button>
         <button type="button" class="cuisine-tab" data-cuisine="chinese" role="tab" aria-selected="false">🥡 Chinese</button>
         <button type="button" class="cuisine-tab" data-cuisine="european" role="tab" aria-selected="false">🍝 European</button>

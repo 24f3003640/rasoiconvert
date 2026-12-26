@@ -591,6 +591,10 @@ button.swap-btn:hover {
 }
 
 /* Recipes Section */
+.recipe-toolbar {
+  margin-bottom: 12px;
+}
+
 .cuisine-tabs {
   margin-bottom: 18px;
 }
