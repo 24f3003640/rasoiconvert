@@ -1,8 +1,8 @@
 :root {
-  --bg: #faf8f5;
+  --bg: #f7f4ef;
   --surface: #ffffff;
   --surface-alt: #fef3c7;
-  --surface-subtle: #f5f2ec;
+  --surface-subtle: #f3efe8;
   --border: rgba(28, 25, 23, 0.09);
   --text: #1c1917;
   --text-muted: #78716c;
@@ -99,9 +99,10 @@ body.dark .site-header {
 }
 
 .brand h1 {
-  font-size: 1.12rem;
-  font-weight: 800;
-  letter-spacing: -0.025em;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.22rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--text);
 }
 
@@ -216,8 +217,9 @@ main {
 }
 
 h2 {
-  font-size: 1.35rem;
-  font-weight: 800;
+  font-family: "Fraunces", "Noto Sans Devanagari", Georgia, serif;
+  font-size: 1.48rem;
+  font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--text);
 }
@@ -677,20 +679,34 @@ button.swap-btn:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  background: #dc2626;
-  color: #fff;
+  gap: 7px;
+  background: var(--text);
+  color: var(--bg);
   text-decoration: none;
   font-size: 0.84rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 8px 12px;
   min-height: 40px;
   border-radius: 10px;
-  transition: background 0.15s ease;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.yt-btn::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+  flex-shrink: 0;
 }
 
 .yt-btn:hover {
-  background: #b91c1c;
+  opacity: 0.9;
+}
+
+.yt-btn:active,
+button:active {
+  transform: scale(0.97);
 }
 
 .scale-recipe-btn {
@@ -785,7 +801,19 @@ button.swap-btn:hover {
   justify-content: space-between;
   gap: 8px;
   border-bottom: 1px dashed var(--border);
-  padding: 4px 0;
+  padding: 6px 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity 0.18s ease, background 0.15s ease;
+}
+
+.scaled-line:hover {
+  background: rgba(194, 65, 12, 0.05);
+}
+
+.scaled-line.checked {
+  opacity: 0.45;
+  text-decoration: line-through;
 }
 
 .scaled-line:last-child {
@@ -1014,6 +1042,92 @@ tbody tr:last-child td {
   font-size: 0.82rem;
   color: var(--primary);
   min-height: 1.2em;
+}
+
+/* Kitchen Timer */
+.timer-presets {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.timer-preset-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.timer-preset-btn small {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.timer-preset-btn:hover {
+  border-color: var(--primary);
+  background: var(--accent-soft);
+}
+
+.floating-timer {
+  position: fixed;
+  right: 18px;
+  bottom: 22px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  font-weight: 700;
+}
+
+.floating-timer.done {
+  background: var(--primary);
+  color: #fff;
+  animation: pulseTimer 1s infinite;
+}
+
+@keyframes pulseTimer {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+.ft-display {
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+}
+
+.ft-btn,
+.ft-close {
+  border: none;
+  background: rgba(255, 255, 255, 0.16);
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .floating-timer {
+    bottom: 76px;
+    right: 14px;
+  }
 }
 
 /* Mobile Bottom Nav */

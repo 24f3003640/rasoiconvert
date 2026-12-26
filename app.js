@@ -704,6 +704,13 @@
 
     scalerOutput.innerHTML = rendered || '<span style="color:var(--text-muted)">Type or paste ingredients on the left...</span>';
 
+    scalerOutput.querySelectorAll(".scaled-line").forEach((row) => {
+      row.addEventListener("click", () => {
+        row.classList.toggle("checked");
+        if (navigator.vibrate) navigator.vibrate(8);
+      });
+    });
+
     if (hasSpiceWarning) {
       spiceWarning.classList.remove("hidden");
       spiceWarning.innerHTML = "<strong>Chef Tip:</strong> Salt, chillies, and strong masalas don't scale linearly at 2× or higher — start with <strong>75%</strong> of the scaled spice and taste-test!";
@@ -938,7 +945,102 @@
     if (e.target === qrModal) qrModal.classList.add("hidden");
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") qrModal.classList.add("hidden");
+    if (e.key === "Escape") {
+      qrModal.classList.add("hidden");
+      timerModal.classList.add("hidden");
+    }
+  });
+
+  // --- Floating Kitchen Timer ---
+  const timerModal = document.getElementById("timer-modal");
+  const openTimerBtn = document.getElementById("open-timer-btn");
+  const closeTimerBtn = document.getElementById("close-timer-btn");
+  const timerPresetBtns = document.querySelectorAll(".timer-preset-btn");
+  const timerCustomMins = document.getElementById("timer-custom-mins");
+  const startCustomTimerBtn = document.getElementById("start-custom-timer-btn");
+  const floatingTimer = document.getElementById("floating-timer");
+  const ftDisplay = document.getElementById("ft-display");
+  const ftToggleBtn = document.getElementById("ft-toggle-btn");
+  const ftCloseBtn = document.getElementById("ft-close-btn");
+
+  let timerSeconds = 0;
+  let timerInterval = null;
+  let timerPaused = false;
+
+  function playTimerChime() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      [523.25, 659.25, 783.99].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        const start = ctx.currentTime + idx * 0.16;
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.exponentialRampToValueAtTime(0.18, start + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.5);
+      });
+    } catch {}
+    if (navigator.vibrate) navigator.vibrate([120, 80, 120]);
+  }
+
+  function formatTimer(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function startKitchenTimer(mins) {
+    clearInterval(timerInterval);
+    timerSeconds = Math.max(1, Math.round(mins * 60));
+    timerPaused = false;
+    floatingTimer.classList.remove("hidden", "done");
+    ftToggleBtn.textContent = "Pause";
+    ftDisplay.textContent = formatTimer(timerSeconds);
+    timerModal.classList.add("hidden");
+
+    timerInterval = setInterval(() => {
+      if (timerPaused) return;
+      timerSeconds -= 1;
+      if (timerSeconds <= 0) {
+        clearInterval(timerInterval);
+        ftDisplay.textContent = "Done!";
+        ftToggleBtn.textContent = "Restart";
+        floatingTimer.classList.add("done");
+        playTimerChime();
+      } else {
+        ftDisplay.textContent = formatTimer(timerSeconds);
+      }
+    }, 1000);
+  }
+
+  openTimerBtn.addEventListener("click", () => timerModal.classList.remove("hidden"));
+  closeTimerBtn.addEventListener("click", () => timerModal.classList.add("hidden"));
+  timerModal.addEventListener("click", (e) => {
+    if (e.target === timerModal) timerModal.classList.add("hidden");
+  });
+  timerPresetBtns.forEach((btn) => {
+    btn.addEventListener("click", () => startKitchenTimer(Number(btn.dataset.mins)));
+  });
+  startCustomTimerBtn.addEventListener("click", () => {
+    startKitchenTimer(parseFloat(timerCustomMins.value) || 5);
+  });
+  ftToggleBtn.addEventListener("click", () => {
+    if (timerSeconds <= 0) {
+      timerModal.classList.remove("hidden");
+      return;
+    }
+    timerPaused = !timerPaused;
+    ftToggleBtn.textContent = timerPaused ? "Resume" : "Pause";
+  });
+  ftCloseBtn.addEventListener("click", () => {
+    clearInterval(timerInterval);
+    floatingTimer.classList.add("hidden");
+    floatingTimer.classList.remove("done");
   });
 
   // --- YouTube Recipe Hub (Hindi-weighted, by Cuisine) ---

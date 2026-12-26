@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Devanagari:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -34,6 +34,9 @@
       </nav>
 
       <div class="header-controls">
+        <button type="button" id="open-timer-btn" class="header-pill" title="Kitchen Timer">
+          ⏱️ <span class="pill-text">Timer</span>
+        </button>
         <button type="button" id="open-qr-btn" class="header-pill" title="Show QR Code">
           📱 <span class="pill-text">QR</span>
         </button>
@@ -342,6 +345,42 @@
       </div>
       <p id="qr-status" class="qr-status" aria-live="polite"></p>
     </div>
+  </div>
+
+  <!-- KITCHEN TIMER MODAL -->
+  <div id="timer-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="timer-heading">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="timer-heading">Kitchen Timer</h2>
+          <p class="subtext">Runs quietly while you convert or check recipes</p>
+        </div>
+        <button type="button" id="close-timer-btn" class="modal-close" aria-label="Close timer popup">✕</button>
+      </div>
+
+      <div class="timer-presets">
+        <button type="button" class="timer-preset-btn" data-mins="2">2 min<small>Chai / Tadka</small></button>
+        <button type="button" class="timer-preset-btn" data-mins="5">5 min<small>Simmer</small></button>
+        <button type="button" class="timer-preset-btn" data-mins="10">10 min<small>Rest Dough</small></button>
+        <button type="button" class="timer-preset-btn" data-mins="15">15 min<small>Soak / Steam</small></button>
+      </div>
+
+      <div class="qr-url-box" style="margin-top:14px;">
+        <label for="timer-custom-mins">Custom Minutes</label>
+        <div class="qr-url-controls">
+          <input type="number" id="timer-custom-mins" value="7" min="1" max="180" inputmode="numeric" />
+          <button type="button" id="start-custom-timer-btn" class="btn-primary">Start Timer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING LIVE TIMER PILL -->
+  <div id="floating-timer" class="floating-timer hidden" aria-live="polite">
+    <span class="ft-icon">⏱️</span>
+    <span id="ft-display" class="ft-display">00:00</span>
+    <button type="button" id="ft-toggle-btn" class="ft-btn" aria-label="Pause or resume timer">Pause</button>
+    <button type="button" id="ft-close-btn" class="ft-close" aria-label="Dismiss timer">✕</button>
   </div>
 
   <!-- Mobile Bottom Navigation -->
