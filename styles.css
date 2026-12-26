@@ -761,6 +761,48 @@ button:active {
   color: var(--text);
 }
 
+.quick-add-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.quick-add-bar select {
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  min-height: 36px;
+}
+
+.scaler-head-btns {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.btn-sm.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.wa-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
 .scaler-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1162,7 +1204,49 @@ tbody tr:last-child td {
   .converter-grid,
   .calc-inputs,
   .calc-inputs.three-col,
-  .scaler-grid {
+  .quick-add-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.quick-add-bar select {
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  min-height: 36px;
+}
+
+.scaler-head-btns {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.btn-sm.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.wa-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.scaler-grid {
     grid-template-columns: 1fr;
   }
 

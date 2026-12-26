@@ -449,11 +449,14 @@
       kitchenNote.innerHTML = `<strong>${ing.name}:</strong> 1 Cup = ${ing.gramsPerCup} g • Result equals <strong>${formatNumber(grams)} g</strong>.`;
     } else if (currentCategory === "temp") {
       const c = toCelsius(fromVal, fromUnit);
+      const f = fromCelsius(c, "f");
+      const afC = Math.max(80, Math.round(c - 20));
+      const afF = Math.max(175, Math.round(f - 25));
       let tip = "Moderate oven — ideal for cakes & cookies.";
       if (c < 155) tip = "Low / slow heat — great for drying spices or slow baking.";
-      else if (c >= 195 && c < 220) tip = "Hot OTG / Air Fryer — great for paneer tikka & roasting.";
+      else if (c >= 195 && c < 220) tip = "Hot OTG — great for paneer tikka & roasting.";
       else if (c >= 220) tip = "Very hot — ideal for tandoori, naan & pizza.";
-      kitchenNote.innerHTML = `<strong>Oven / Air Fryer Tip:</strong> ${formatNumber(c)} °C — ${tip}`;
+      kitchenNote.innerHTML = `<strong>OTG Tip:</strong> ${formatNumber(c)} °C — ${tip}<br><strong>Air Fryer Equivalent:</strong> ~<strong>${afC} °C (${afF} °F)</strong> &amp; reduce baking time by ~20%.`;
     }
   }
 
@@ -676,10 +679,70 @@
     return { val, rest: m[2] };
   }
 
+  const qaQty = document.getElementById("qa-qty");
+  const qaUnit = document.getElementById("qa-unit");
+  const qaItem = document.getElementById("qa-item");
+  const qaAddBtn = document.getElementById("qa-add-btn");
+  const pasteRecipeBtn = document.getElementById("paste-recipe-btn");
+  const clearRecipeBtn = document.getElementById("clear-recipe-btn");
+  const metricToggleBtn = document.getElementById("metric-toggle-btn");
+  const waShareBtn = document.getElementById("wa-share-btn");
+  let convertToMetric = false;
+
+  function findIngredientDensity(text) {
+    const t = text.toLowerCase();
+    const map = [
+      ["atta", 120], ["whole wheat", 120], ["maida", 125], ["all-purpose", 125], ["flour", 125],
+      ["besan", 95], ["gram flour", 95], ["suji", 170], ["rava", 170], ["semolina", 170],
+      ["rice", 185], ["poha", 85], ["powdered sugar", 120], ["bura", 120], ["sugar", 200],
+      ["jaggery", 160], ["gud", 160], ["ghee", 215], ["oil", 215], ["butter", 225],
+      ["milk", 240], ["water", 240], ["dahi", 240], ["curd", 240], ["yogurt", 240],
+      ["dal", 195], ["oats", 90], ["cocoa", 85], ["coconut", 100], ["peanut", 145]
+    ];
+    for (const [key, g] of map) {
+      if (t.includes(key)) return g;
+    }
+    return null;
+  }
+
+  function formatMetricLine(scaledVal, rest) {
+    const m = rest.match(/^(cups?|katoris?|tbsps?|tablespoons?|tsps?|teaspoons?|oz|ounces?|lbs?|pounds?|sticks?)\b\s*(.*)$/i);
+    if (!m) return `${toFractionStr(scaledVal)} ${rest}`;
+    const unit = m[1].toLowerCase();
+    const itemText = m[2];
+    const density = findIngredientDensity(itemText);
+
+    if (unit.startsWith("oz") || unit.startsWith("ounce")) {
+      return `${Math.round(scaledVal * 28.35)} g ${itemText}`;
+    }
+    if (unit.startsWith("lb") || unit.startsWith("pound")) {
+      return `${Math.round(scaledVal * 453.59)} g ${itemText}`;
+    }
+    if (unit.startsWith("stick")) {
+      return `${Math.round(scaledVal * 113.4)} g ${itemText}`;
+    }
+
+    let ml = 0;
+    if (unit.startsWith("cup")) ml = scaledVal * 240;
+    else if (unit.startsWith("katori")) ml = scaledVal * katoriMl;
+    else if (unit.startsWith("tbsp") || unit.startsWith("tablespoon")) ml = scaledVal * 15;
+    else if (unit.startsWith("tsp") || unit.startsWith("teaspoon")) ml = scaledVal * 5;
+
+    if (ml > 0) {
+      if (density) {
+        const g = Math.round((ml / 240) * density);
+        return `${g} g ${itemText}`;
+      }
+      return `${Math.round(ml)} ml ${itemText}`;
+    }
+    return `${toFractionStr(scaledVal)} ${rest}`;
+  }
+
   function runScaler() {
     const lines = scalerInput.value.split("\n");
     const spiceRegex = /\b(salt|namak|chilli|chili|mirch|pepper|masala|baking soda|baking powder|eno|cayenne|hing|asafoetida)\b/i;
     let hasSpiceWarning = false;
+    const plainLines = [];
 
     scalerMultLabel.textContent = `${formatNumber(currentMult)}×`;
     scaleFactorBadge.textContent = `${formatNumber(currentMult)}×`;
@@ -692,9 +755,14 @@
         const isSpice = spiceRegex.test(line);
         if (isSpice && currentMult >= 2) hasSpiceWarning = true;
 
-        const text = parsed
-          ? `${toFractionStr(parsed.val * currentMult)} ${parsed.rest}`
-          : line;
+        let text = line;
+        if (parsed) {
+          const scaledVal = parsed.val * currentMult;
+          text = convertToMetric
+            ? formatMetricLine(scaledVal, parsed.rest)
+            : `${toFractionStr(scaledVal)} ${parsed.rest}`;
+        }
+        plainLines.push(text);
 
         return `<div class="scaled-line"><span>${escapeHtml(text)}</span>${
           isSpice && currentMult >= 2 ? '<span class="spice-tag">⚠️ Adjust to taste</span>' : ""
@@ -703,7 +771,12 @@
       .filter(Boolean)
       .join("");
 
-    scalerOutput.innerHTML = rendered || '<span style="color:var(--text-muted)">Type or paste ingredients on the left...</span>';
+    scalerOutput.innerHTML = rendered || '<span style="color:var(--text-muted)">Tap "+ Add" above or paste ingredients...</span>';
+
+    if (waShareBtn) {
+      const msg = `RasoiConvert (${formatNumber(currentMult)}×):\n` + plainLines.join("\n");
+      waShareBtn.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    }
 
     scalerOutput.querySelectorAll(".scaled-line").forEach((row) => {
       row.addEventListener("click", () => {
@@ -718,6 +791,46 @@
     } else {
       spiceWarning.classList.add("hidden");
     }
+  }
+
+  if (qaAddBtn) {
+    qaAddBtn.addEventListener("click", () => {
+      const line = `${qaQty.value} ${qaUnit.value} ${qaItem.value}`;
+      const cur = scalerInput.value.trim();
+      scalerInput.value = cur ? `${cur}\n${line}` : line;
+      runScaler();
+      if (navigator.vibrate) navigator.vibrate(8);
+    });
+  }
+
+  if (pasteRecipeBtn) {
+    pasteRecipeBtn.addEventListener("click", async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text && text.trim()) {
+          scalerInput.value = text.trim();
+          runScaler();
+        }
+      } catch {
+        scalerInput.focus();
+      }
+    });
+  }
+
+  if (clearRecipeBtn) {
+    clearRecipeBtn.addEventListener("click", () => {
+      scalerInput.value = "";
+      runScaler();
+    });
+  }
+
+  if (metricToggleBtn) {
+    metricToggleBtn.addEventListener("click", () => {
+      convertToMetric = !convertToMetric;
+      metricToggleBtn.classList.toggle("active", convertToMetric);
+      metricToggleBtn.setAttribute("aria-pressed", convertToMetric ? "true" : "false");
+      runScaler();
+    });
   }
 
   // --- Charts ---
