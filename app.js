@@ -258,6 +258,14 @@
   const qrStatus = document.getElementById("qr-status");
   const qrCaption = document.getElementById("qr-caption");
   const mobileNavLinks = document.querySelectorAll(".mb-link");
+  const topNavLinks = document.querySelectorAll(".nav-link");
+  const appViews = document.querySelectorAll(".app-view");
+  const katoriToggleBtn = document.getElementById("katori-toggle-btn");
+  const katoriBar = document.getElementById("katori-bar");
+  const katoriBadgeMl = document.getElementById("katori-badge-ml");
+  const qrModal = document.getElementById("qr-modal");
+  const openQrBtn = document.getElementById("open-qr-btn");
+  const closeQrBtn = document.getElementById("close-qr-btn");
 
   // --- State ---
   let currentCategory = "weight";
@@ -333,12 +341,24 @@
     localStorage.setItem("rasoi_dark", isDark ? "1" : "0");
   }
 
+  function switchView(viewId) {
+    appViews.forEach((v) => {
+      const match = v.id === viewId;
+      v.classList.toggle("hidden", !match);
+      v.classList.toggle("active", match);
+    });
+    topNavLinks.forEach((l) => l.classList.toggle("active", l.dataset.view === viewId));
+    mobileNavLinks.forEach((l) => l.classList.toggle("active", l.dataset.view === viewId));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   // --- Custom Katori ---
   function setKatoriMl(ml) {
     const val = Math.max(50, Math.min(500, Number(ml) || 150));
     katoriMl = val;
     localStorage.setItem("rasoi_katori_ml", String(val));
     katoriCustomInput.value = val;
+    if (katoriBadgeMl) katoriBadgeMl.textContent = `${val} ml`;
     katoriChips.forEach((c) => c.classList.toggle("active", Number(c.dataset.ml) === val));
 
     if (currentCategory === "volume" || currentCategory === "ingredient") {
@@ -894,12 +914,31 @@
     }
   });
 
-  // Mobile nav active highlight on click
-  mobileNavLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      mobileNavLinks.forEach((l) => l.classList.remove("active"));
-      link.classList.add("active");
-    });
+  // Navigation (App-style single view)
+  topNavLinks.forEach((btn) => {
+    btn.addEventListener("click", () => switchView(btn.dataset.view));
+  });
+  mobileNavLinks.forEach((btn) => {
+    btn.addEventListener("click", () => switchView(btn.dataset.view));
+  });
+
+  // Collapsible Katori Bar
+  katoriToggleBtn.addEventListener("click", () => {
+    const isHidden = katoriBar.classList.toggle("hidden");
+    katoriToggleBtn.setAttribute("aria-expanded", isHidden ? "false" : "true");
+  });
+
+  // QR Modal
+  openQrBtn.addEventListener("click", () => {
+    qrModal.classList.remove("hidden");
+    renderQrCode(qrUrlInput.value);
+  });
+  closeQrBtn.addEventListener("click", () => qrModal.classList.add("hidden"));
+  qrModal.addEventListener("click", (e) => {
+    if (e.target === qrModal) qrModal.classList.add("hidden");
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") qrModal.classList.add("hidden");
   });
 
   // --- YouTube Recipe Hub (Hindi-weighted, by Cuisine) ---
@@ -1282,7 +1321,7 @@
   const recipeSearch = document.getElementById("recipe-search");
   const cuisineTabs = document.querySelectorAll(".cuisine-tab");
   const langBtns = document.querySelectorAll(".lang-btn");
-  let activeCuisine = "all";
+  let activeCuisine = "indian";
   let activeLang = "all";
 
   function renderRecipes() {
@@ -1339,7 +1378,7 @@
       btn.addEventListener("click", () => {
         scalerInput.value = btn.dataset.ing;
         runScaler();
-        document.getElementById("scaler").scrollIntoView({ behavior: "smooth" });
+        switchView("scaler");
       });
     });
   }

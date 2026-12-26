@@ -3,65 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#d97706" />
+  <meta name="theme-color" content="#c2410c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>RasoiConvert — Indian Kitchen &amp; Food Converter</title>
   <meta name="description" content="Mobile-first food weight, liquid, cup-to-gram, recipe scaler, Indian kitchen calculators, and reference charts." />
   <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand">
-        <span class="brand-icon" aria-hidden="true">🍲</span>
+        <div class="brand-badge" aria-hidden="true">🍲</div>
         <div>
           <h1>RasoiConvert</h1>
-          <p class="tagline">Indian Kitchen Converter &amp; Calculators</p>
+          <p class="tagline">Indian Kitchen Companion</p>
         </div>
       </div>
 
+      <nav class="top-nav" aria-label="Primary">
+        <button type="button" class="nav-link active" data-view="converter">Convert</button>
+        <button type="button" class="nav-link" data-view="calculators">Staples</button>
+        <button type="button" class="nav-link" data-view="recipes">Recipes</button>
+        <button type="button" class="nav-link" data-view="scaler">Scaler</button>
+        <button type="button" class="nav-link" data-view="charts">Charts</button>
+      </nav>
+
       <div class="header-controls">
+        <button type="button" id="open-qr-btn" class="header-pill" title="Show QR Code">
+          📱 <span class="pill-text">QR</span>
+        </button>
         <button type="button" id="wake-lock-btn" class="header-pill" aria-pressed="false" title="Keep phone screen awake while cooking">
-          🔆 <span class="pill-text">Cook Mode</span>
+          🔆 <span class="pill-text">Cook</span>
         </button>
         <button type="button" id="theme-toggle-btn" class="header-pill" aria-pressed="false" title="Toggle dark mode">
           🌙 <span class="pill-text">Dark</span>
         </button>
       </div>
-
-      <nav class="top-nav" aria-label="Primary">
-        <a href="#converter" class="nav-link active">Converter</a>
-        <a href="#calculators" class="nav-link">Calculators</a>
-        <a href="#recipes" class="nav-link">Recipes</a>
-        <a href="#scaler" class="nav-link">Recipe Scaler</a>
-        <a href="#charts" class="nav-link">Charts &amp; Swaps</a>
-        <a href="#qr-section" class="nav-link">QR Code</a>
-      </nav>
     </div>
   </header>
 
   <main class="container">
-    <!-- 1. CONVERTER SECTION -->
-    <section id="converter" class="card converter-card" aria-labelledby="converter-heading">
+    <!-- 1. CONVERTER VIEW -->
+    <section id="converter" class="card app-view active" aria-labelledby="converter-heading">
       <div class="card-header-row">
         <div>
-          <h2 id="converter-heading">Quick Food Converter</h2>
-          <p class="subtext">Convert oz, lbs, kg, liters, cups, katori, butter &amp; baking pans</p>
+          <h2 id="converter-heading">Food &amp; Kitchen Converter</h2>
+          <p class="subtext">Weight, liquids, Indian pantry cups to grams, oven temps &amp; baking pans</p>
         </div>
-        <div class="category-pills" role="tablist" aria-label="Conversion categories">
-          <button type="button" class="pill active" data-category="weight" role="tab" aria-selected="true">Weight</button>
-          <button type="button" class="pill" data-category="volume" role="tab" aria-selected="false">Liquids</button>
-          <button type="button" class="pill" data-category="ingredient" role="tab" aria-selected="false">Pantry (Cup ↔ g)</button>
-          <button type="button" class="pill" data-category="temp" role="tab" aria-selected="false">Oven °C/°F</button>
-          <button type="button" class="pill" data-category="pan" role="tab" aria-selected="false">Baking Pan</button>
-        </div>
+        <button type="button" id="katori-toggle-btn" class="katori-trigger" aria-expanded="false">
+          🥣 Katori: <strong id="katori-badge-ml">150 ml</strong> ▾
+        </button>
       </div>
 
-      <!-- Custom Katori Calibrator -->
-      <div class="katori-bar">
-        <span class="katori-label">🥣 Your Kitchen Katori:</span>
+      <!-- Collapsible Custom Katori Calibrator -->
+      <div id="katori-bar" class="katori-bar hidden">
+        <span class="katori-label">Your Kitchen Katori Size:</span>
         <div class="katori-chips" role="group" aria-label="Katori size">
           <button type="button" class="katori-chip" data-ml="120">Small (120 ml)</button>
           <button type="button" class="katori-chip active" data-ml="150">Medium (150 ml)</button>
@@ -73,13 +74,19 @@
         </div>
       </div>
 
-      <!-- Ingredient selector (shown for ingredient mode) -->
+      <div class="scroll-pills category-pills" role="tablist" aria-label="Conversion categories">
+        <button type="button" class="pill active" data-category="weight" role="tab" aria-selected="true">⚖️ Weight</button>
+        <button type="button" class="pill" data-category="volume" role="tab" aria-selected="false">🥛 Liquids</button>
+        <button type="button" class="pill" data-category="ingredient" role="tab" aria-selected="false">🌾 Pantry (Cup ↔ g)</button>
+        <button type="button" class="pill" data-category="temp" role="tab" aria-selected="false">🔥 Oven °C/°F</button>
+        <button type="button" class="pill" data-category="pan" role="tab" aria-selected="false">🍰 Baking Pan</button>
+      </div>
+
       <div id="ingredient-row" class="ingredient-row hidden">
-        <label for="ingredient-select">Select Indian Pantry Ingredient</label>
+        <label for="ingredient-select">Indian Pantry Ingredient</label>
         <select id="ingredient-select" aria-label="Select pantry ingredient"></select>
       </div>
 
-      <!-- Standard two-way converter -->
       <div id="standard-converter">
         <div class="converter-grid">
           <div class="input-group">
@@ -102,7 +109,6 @@
         </div>
       </div>
 
-      <!-- Baking Pan converter (shown for pan mode) -->
       <div id="pan-converter" class="pan-converter hidden">
         <div class="converter-grid">
           <div class="input-group">
@@ -120,7 +126,7 @@
       <div id="kitchen-note" class="kitchen-note" aria-live="polite"></div>
 
       <div class="presets-bar">
-        <span class="presets-label">Popular:</span>
+        <span class="presets-label">Quick:</span>
         <div id="preset-chips" class="preset-chips"></div>
       </div>
 
@@ -130,21 +136,21 @@
       </div>
     </section>
 
-    <!-- 2. INDIAN KITCHEN CALCULATORS -->
-    <section id="calculators" class="card" aria-labelledby="calc-heading">
+    <!-- 2. INDIAN KITCHEN CALCULATORS VIEW -->
+    <section id="calculators" class="card app-view hidden" aria-labelledby="calc-heading">
       <div class="card-header-row">
         <div>
-          <h2 id="calc-heading">Indian Kitchen Calculators</h2>
-          <p class="subtext">Everyday ratios for Rotis, Rice &amp; Dal, and Dosa/Idli batter</p>
-        </div>
-        <div class="calc-tabs" role="tablist" aria-label="Kitchen calculators">
-          <button type="button" class="calc-tab active" data-calc="roti" role="tab" aria-selected="true">🫓 Roti / Atta</button>
-          <button type="button" class="calc-tab" data-calc="rice" role="tab" aria-selected="false">🍚 Rice &amp; Dal</button>
-          <button type="button" class="calc-tab" data-calc="dosa" role="tab" aria-selected="false">🥞 Dosa / Idli</button>
+          <h2 id="calc-heading">Indian Staples Calculators</h2>
+          <p class="subtext">Exact water, flour &amp; fermentation ratios for everyday cooking</p>
         </div>
       </div>
 
-      <!-- Roti Calculator -->
+      <div class="scroll-pills calc-tabs" role="tablist" aria-label="Kitchen calculators">
+        <button type="button" class="calc-tab active" data-calc="roti" role="tab" aria-selected="true">🫓 Roti / Atta</button>
+        <button type="button" class="calc-tab" data-calc="rice" role="tab" aria-selected="false">🍚 Rice &amp; Dal</button>
+        <button type="button" class="calc-tab" data-calc="dosa" role="tab" aria-selected="false">🥞 Dosa / Idli</button>
+      </div>
+
       <div id="calc-roti" class="calc-panel">
         <div class="calc-inputs">
           <div class="input-group">
@@ -163,7 +169,6 @@
         <div id="roti-result" class="calc-result-grid"></div>
       </div>
 
-      <!-- Rice & Dal Calculator -->
       <div id="calc-rice" class="calc-panel hidden">
         <div class="calc-inputs three-col">
           <div class="input-group">
@@ -185,7 +190,6 @@
         <div id="rice-result" class="calc-result-grid"></div>
       </div>
 
-      <!-- Dosa / Idli Calculator -->
       <div id="calc-dosa" class="calc-panel hidden">
         <div class="calc-inputs">
           <div class="input-group">
@@ -204,39 +208,39 @@
       </div>
     </section>
 
-    <!-- 3. RECIPES BY CUISINE (YOUTUBE LINKS) -->
-    <section id="recipes" class="card" aria-labelledby="recipes-heading">
+    <!-- 3. YOUTUBE RECIPE HUB VIEW -->
+    <section id="recipes" class="card app-view hidden" aria-labelledby="recipes-heading">
       <div class="card-header-row">
         <div>
-          <h2 id="recipes-heading">YouTube Recipe Hub (रेसिपी और प्लेलिस्ट)</h2>
-          <p class="subtext">Tap any dish or playlist to open directly on YouTube, or load ingredients into the Scaler</p>
+          <h2 id="recipes-heading">YouTube Recipe Hub</h2>
+          <p class="subtext">Curated Hindi &amp; English recipes by cuisine — tap to watch on YouTube or scale</p>
         </div>
         <div class="lang-filter" role="group" aria-label="Filter recipes by language">
           <button type="button" class="lang-btn active" data-lang="all">All</button>
-          <button type="button" class="lang-btn" data-lang="hi">हिंदी (Hindi)</button>
+          <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
           <button type="button" class="lang-btn" data-lang="en">English</button>
         </div>
       </div>
 
       <div class="recipe-toolbar">
-        <input type="search" id="recipe-search" class="chart-search" placeholder="Search recipes or playlists (e.g. samosa, pasta, playlist)..." aria-label="Search recipes" />
+        <input type="search" id="recipe-search" class="chart-search" placeholder="Search recipes or playlists (samosa, pasta, playlist)..." aria-label="Search recipes" />
       </div>
 
-      <div class="cuisine-tabs" role="tablist" aria-label="Cuisine subsections">
-        <button type="button" class="cuisine-tab active" data-cuisine="all" role="tab" aria-selected="true">All Cuisines</button>
+      <div class="scroll-pills cuisine-tabs" role="tablist" aria-label="Cuisine subsections">
+        <button type="button" class="cuisine-tab active" data-cuisine="indian" role="tab" aria-selected="true">🇮🇳 Indian</button>
         <button type="button" class="cuisine-tab" data-cuisine="playlists" role="tab" aria-selected="false">📺 Playlists</button>
-        <button type="button" class="cuisine-tab" data-cuisine="indian" role="tab" aria-selected="false">🇮🇳 Indian</button>
         <button type="button" class="cuisine-tab" data-cuisine="chinese" role="tab" aria-selected="false">🥡 Chinese</button>
         <button type="button" class="cuisine-tab" data-cuisine="european" role="tab" aria-selected="false">🍝 European</button>
         <button type="button" class="cuisine-tab" data-cuisine="western" role="tab" aria-selected="false">🍔 Western</button>
         <button type="button" class="cuisine-tab" data-cuisine="japanese" role="tab" aria-selected="false">🍣 Japanese</button>
+        <button type="button" class="cuisine-tab" data-cuisine="all" role="tab" aria-selected="false">All</button>
       </div>
 
       <div id="recipes-container" class="recipes-container"></div>
     </section>
 
-    <!-- 4. SMART RECIPE SCALER -->
-    <section id="scaler" class="card" aria-labelledby="scaler-heading">
+    <!-- 4. SMART RECIPE SCALER VIEW -->
+    <section id="scaler" class="card app-view hidden" aria-labelledby="scaler-heading">
       <div class="card-header-row">
         <div>
           <h2 id="scaler-heading">Smart Recipe Scaler</h2>
@@ -251,7 +255,7 @@
       </div>
 
       <div class="scaler-servings-row">
-        <label>Or scale by servings:</label>
+        <label>Scale by servings:</label>
         <div class="servings-inputs">
           <input type="number" id="scale-from" value="2" min="1" step="1" inputmode="numeric" aria-label="Original servings" />
           <span>→</span>
@@ -281,12 +285,12 @@
       <p id="spice-warning" class="kitchen-note hidden"></p>
     </section>
 
-    <!-- 4. REFERENCE CHARTS & SUBSTITUTIONS -->
-    <section id="charts" class="card charts-card" aria-labelledby="charts-heading">
+    <!-- 5. REFERENCE CHARTS & SUBSTITUTIONS VIEW -->
+    <section id="charts" class="card app-view hidden" aria-labelledby="charts-heading">
       <div class="card-header-row">
         <div>
-          <h2 id="charts-heading">Kitchen Charts &amp; Substitutions</h2>
-          <p class="subtext">Searchable Indian household cheat sheets &amp; emergency ingredient swaps</p>
+          <h2 id="charts-heading">Kitchen Charts &amp; Swaps</h2>
+          <p class="subtext">Searchable Indian household cheat sheets &amp; emergency substitutions</p>
         </div>
         <div class="chart-actions">
           <input type="search" id="chart-search" class="chart-search" placeholder="Search (atta, oz, dahi, ghee)..." aria-label="Search conversion charts" />
@@ -294,8 +298,8 @@
         </div>
       </div>
 
-      <div class="chart-tabs" role="tablist" aria-label="Chart categories">
-        <button type="button" class="chart-tab active" data-chart="weights" role="tab" aria-selected="true">Weights &amp; Bazaar</button>
+      <div class="scroll-pills chart-tabs" role="tablist" aria-label="Chart categories">
+        <button type="button" class="chart-tab active" data-chart="weights" role="tab" aria-selected="true">Weights</button>
         <button type="button" class="chart-tab" data-chart="liquids" role="tab" aria-selected="false">Liquids &amp; Katori</button>
         <button type="button" class="chart-tab" data-chart="ingredients" role="tab" aria-selected="false">Pantry (g)</button>
         <button type="button" class="chart-tab" data-chart="temps" role="tab" aria-selected="false">Oven &amp; Gas</button>
@@ -304,53 +308,54 @@
 
       <div id="chart-container" class="table-wrap"></div>
     </section>
+  </main>
 
-    <!-- 5. QR CODE SECTION -->
-    <section id="qr-section" class="card qr-card" aria-labelledby="qr-heading">
-      <div class="qr-layout">
-        <div class="qr-info">
+  <!-- QR CODE MODAL -->
+  <div id="qr-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qr-heading">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
           <h2 id="qr-heading">Scan to Open on Any Phone</h2>
-          <p class="subtext">
-            Stick this QR code on your fridge or pantry! Works offline once opened and can be added to your phone's Home Screen.
-          </p>
-
-          <div class="qr-url-box">
-            <label for="qr-url-input">Website URL encoded in QR Code</label>
-            <div class="qr-url-controls">
-              <input type="url" id="qr-url-input" placeholder="https://your-site.com" aria-label="URL for QR code" />
-              <button type="button" id="qr-update-btn" class="btn-primary">Update QR</button>
-            </div>
-          </div>
-
-          <div class="qr-buttons">
-            <button type="button" id="download-qr-btn" class="btn-secondary">⬇ Download QR (PNG)</button>
-            <button type="button" id="copy-url-btn" class="btn-secondary">📋 Copy Link</button>
-          </div>
-          <p id="qr-status" class="qr-status" aria-live="polite"></p>
+          <p class="subtext">Stick this QR code on your fridge or share with family</p>
         </div>
+        <button type="button" id="close-qr-btn" class="modal-close" aria-label="Close QR popup">✕</button>
+      </div>
 
-        <div class="qr-preview-box">
-          <div id="qr-render" class="qr-render" aria-label="QR Code">
-            <img src="qrcode.svg" alt="QR Code to open RasoiConvert" id="qr-fallback-img" />
-          </div>
-          <span id="qr-caption" class="qr-caption">Scan with Phone Camera</span>
+      <div class="qr-preview-box">
+        <div id="qr-render" class="qr-render" aria-label="QR Code">
+          <img src="qrcode.svg" alt="QR Code to open RasoiConvert" id="qr-fallback-img" />
+        </div>
+        <span id="qr-caption" class="qr-caption">Scan with Phone Camera</span>
+      </div>
+
+      <div class="qr-url-box">
+        <label for="qr-url-input">Website URL</label>
+        <div class="qr-url-controls">
+          <input type="url" id="qr-url-input" placeholder="https://your-site.com" aria-label="URL for QR code" />
+          <button type="button" id="qr-update-btn" class="btn-primary">Update</button>
         </div>
       </div>
-    </section>
-  </main>
+
+      <div class="qr-buttons">
+        <button type="button" id="download-qr-btn" class="btn-secondary">⬇ Download PNG</button>
+        <button type="button" id="copy-url-btn" class="btn-secondary">📋 Copy Link</button>
+      </div>
+      <p id="qr-status" class="qr-status" aria-live="polite"></p>
+    </div>
+  </div>
 
   <!-- Mobile Bottom Navigation -->
   <nav class="mobile-bottom-nav" aria-label="Mobile quick navigation">
-    <a href="#converter" class="mb-link active">⚖️<span>Convert</span></a>
-    <a href="#calculators" class="mb-link">🫓<span>Staples</span></a>
-    <a href="#recipes" class="mb-link">🍳<span>Recipes</span></a>
-    <a href="#scaler" class="mb-link">📐<span>Scaler</span></a>
-    <a href="#charts" class="mb-link">📋<span>Charts</span></a>
+    <button type="button" class="mb-link active" data-view="converter">⚖️<span>Convert</span></button>
+    <button type="button" class="mb-link" data-view="calculators">🫓<span>Staples</span></button>
+    <button type="button" class="mb-link" data-view="recipes">🍳<span>Recipes</span></button>
+    <button type="button" class="mb-link" data-view="scaler">📐<span>Scaler</span></button>
+    <button type="button" class="mb-link" data-view="charts">📋<span>Charts</span></button>
   </nav>
 
   <footer class="site-footer">
     <div class="container">
-      <p>RasoiConvert • Built for Indian kitchens (1 Standard Cup = 240 ml, 1 Pao = 250 g)</p>
+      <p>RasoiConvert • 1 Standard Cup = 240 ml • 1 Pao = 250 g • Works offline</p>
     </div>
   </footer>
 

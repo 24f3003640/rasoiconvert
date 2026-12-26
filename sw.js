@@ -1,4 +1,4 @@
-const CACHE_NAME = "rasoiconvert-v2";
+const CACHE_NAME = "rasoiconvert-v3";
 const ASSETS = [
   "./",
   "./index.html",
