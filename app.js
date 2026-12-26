@@ -706,9 +706,9 @@
   }
 
   function formatMetricLine(scaledVal, rest) {
-    const m = rest.match(/^(cups?|katoris?|tbsps?|tablespoons?|tsps?|teaspoons?|oz|ounces?|lbs?|pounds?|sticks?)\b\s*(.*)$/i);
+    const m = rest.match(/^(fl\.?\s*oz|fluid\s+ounces?|cups?|katoris?|tbsps?|tablespoons?|tsps?|teaspoons?|oz|ounces?|lbs?|pounds?|sticks?|pao)\b\s*(.*)$/i);
     if (!m) return `${toFractionStr(scaledVal)} ${rest}`;
-    const unit = m[1].toLowerCase();
+    const unit = m[1].toLowerCase().replace(/\s+/g, " ");
     const itemText = m[2];
     const density = findIngredientDensity(itemText);
 
@@ -721,9 +721,13 @@
     if (unit.startsWith("stick")) {
       return `${Math.round(scaledVal * 113.4)} g ${itemText}`;
     }
+    if (unit === "pao") {
+      return `${Math.round(scaledVal * 250)} g ${itemText}`;
+    }
 
     let ml = 0;
-    if (unit.startsWith("cup")) ml = scaledVal * 240;
+    if (unit.startsWith("fl") || unit.startsWith("fluid")) ml = scaledVal * 29.5735;
+    else if (unit.startsWith("cup")) ml = scaledVal * 240;
     else if (unit.startsWith("katori")) ml = scaledVal * katoriMl;
     else if (unit.startsWith("tbsp") || unit.startsWith("tablespoon")) ml = scaledVal * 15;
     else if (unit.startsWith("tsp") || unit.startsWith("teaspoon")) ml = scaledVal * 5;
