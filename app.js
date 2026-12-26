@@ -1444,10 +1444,7 @@
               ? `https://www.youtube.com/results?search_query=${encodeURIComponent(r.query)}&sp=EgIQAw%253D%253D`
               : `https://www.youtube.com/results?search_query=${encodeURIComponent(r.query)}`;
             const langLabel = r.lang === "hi" ? "हिंदी" : "English";
-            const btnLabel = r.isPlaylist ? "📺 Open Playlist" : "▶ Watch on YouTube";
-            const scaleBtn = r.ingredients
-              ? `<button type="button" class="scale-recipe-btn" data-ing="${escapeHtml(r.ingredients)}">⚖️ Scale</button>`
-              : "";
+            const btnLabel = r.isPlaylist ? "Open Playlist on YouTube" : "Watch on YouTube";
             return `
               <article class="recipe-card">
                 <div class="recipe-card-top">
@@ -1459,7 +1456,6 @@
                 </div>
                 <div class="recipe-actions">
                   <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="yt-btn">${btnLabel}</a>
-                  ${scaleBtn}
                 </div>
               </article>
             `;
@@ -1476,14 +1472,6 @@
       .join("");
 
     recipesContainer.innerHTML = html || '<p style="color:var(--text-muted)">No recipes or playlists match this filter.</p>';
-
-    recipesContainer.querySelectorAll(".scale-recipe-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        scalerInput.value = btn.dataset.ing;
-        runScaler();
-        switchView("scaler");
-      });
-    });
   }
 
   if (recipeSearch) recipeSearch.addEventListener("input", renderRecipes);
