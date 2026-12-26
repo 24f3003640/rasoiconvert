@@ -200,11 +200,11 @@
       cooker: {
         headers: ["Item / Stage", "Stovetop Cooker / Ratio", "Instant Pot / Temp", "Indian Kitchen Note"],
         rows: [
-          ["Basmati Rice (Soaked)", "1–2 Whistles (medium)", "4 min High Pressure (NPR 10m)", "1.5 cups water per 1 cup rice"],
-          ["Toor / Arhar Dal", "3–4 Whistles (medium)", "8–10 min High Pressure (NPR)", "3 cups water per 1 cup dal"],
-          ["Yellow Moong Dal", "2 Whistles (medium)", "5 min High Pressure (NPR)", "2.5 cups water per 1 cup dal"],
-          ["Rajma / Kabuli Chole", "5–6 Whistles (soaked 8h)", "18–22 min High Pressure (NPR)", "3.5 cups water per 1 cup"],
-          ["Whole Potatoes (Boiled)", "3 Whistles (medium)", "10 min High Pressure (QR)", "Submerge halfway in water"],
+          ["Basmati Rice (Soaked)", "1–2 Whistles (medium)", "4 min High (Natural release 10m)", "1.5 cups water per 1 cup rice"],
+          ["Toor / Arhar Dal", "3–4 Whistles (medium)", "8–10 min High (Natural release)", "3 cups water per 1 cup dal"],
+          ["Yellow Moong Dal", "2 Whistles (medium)", "5 min High (Natural release)", "2.5 cups water per 1 cup dal"],
+          ["Rajma / Kabuli Chole", "5–6 Whistles (soaked 8h)", "18–22 min High (Natural release)", "3.5 cups water per 1 cup"],
+          ["Whole Potatoes (Boiled)", "3 Whistles (medium)", "10 min High (Quick release)", "Submerge halfway in water"],
           ["Chashni — Thin (Gulab Jamun)", "1 : 1 Sugar : Water", "Boil 5–6 min (102 °C)", "Sticky, no full string needed"],
           ["Chashni — 1-Taar (Jalebi / Ladoo)", "2 : 1 Sugar : Water", "105–107 °C (1-String)", "Forms 1 unbroken thread between fingers"],
           ["Chashni — 2-Taar (Barfi)", "2 : 1 Sugar : Water", "112–115 °C (2-String)", "Thick sticky syrup, sets on cooling"],
@@ -1868,6 +1868,20 @@
       notesToggleBtn.setAttribute("aria-expanded", isHidden ? "false" : "true");
     });
   }
+
+  // --- 1-Tap Quick Answer Chips ---
+  document.querySelectorAll(".qa-jump").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      currentChart = chip.dataset.tab;
+      chartTabs.forEach((t) => {
+        const active = t.dataset.chart === currentChart;
+        t.classList.toggle("active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      chartSearch.value = chip.dataset.q || "";
+      renderChart();
+    });
+  });
 
   if (uiLangBtn) {
     uiLangBtn.addEventListener("click", () => {
