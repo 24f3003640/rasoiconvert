@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RasoiConvert — Indian Kitchen &amp; Food Converter</title>
+  <meta name="description" content="Instant food weight, liquid, cup-to-gram, and oven temperature converter with reference charts for Indian households." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🍲</span>
+        <div>
+          <h1>RasoiConvert</h1>
+          <p class="tagline">Food &amp; Kitchen Converter for Indian Households</p>
+        </div>
+      </div>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="#converter" class="nav-link active">Converter</a>
+        <a href="#charts" class="nav-link">Kitchen Charts</a>
+        <a href="#qr-section" class="nav-link">QR Code</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- CONVERTER SECTION -->
+    <section id="converter" class="card converter-card" aria-labelledby="converter-heading">
+      <div class="card-header-row">
+        <div>
+          <h2 id="converter-heading">Quick Food Converter</h2>
+          <p class="subtext">Convert oz, lbs, kg, liters, cups, katori &amp; Indian pantry ingredients</p>
+        </div>
+        <div class="category-pills" role="tablist" aria-label="Conversion categories">
+          <button type="button" class="pill active" data-category="weight" role="tab" aria-selected="true">Weight (oz / lb / kg / pao)</button>
+          <button type="button" class="pill" data-category="volume" role="tab" aria-selected="false">Liquids (fl oz / L / ml / cup)</button>
+          <button type="button" class="pill" data-category="ingredient" role="tab" aria-selected="false">Pantry (Cup ↔ Grams)</button>
+          <button type="button" class="pill" data-category="temp" role="tab" aria-selected="false">Oven / Air Fryer (°C / °F)</button>
+        </div>
+      </div>
+
+      <!-- Ingredient selector (shown only for ingredient mode) -->
+      <div id="ingredient-row" class="ingredient-row hidden">
+        <label for="ingredient-select">Select Indian Pantry Ingredient</label>
+        <select id="ingredient-select" aria-label="Select pantry ingredient"></select>
+      </div>
+
+      <div class="converter-grid">
+        <div class="input-group">
+          <label for="from-value">From</label>
+          <div class="control-row">
+            <input type="number" id="from-value" value="1" min="0" step="any" inputmode="decimal" aria-label="Value to convert" />
+            <select id="from-unit" aria-label="From unit"></select>
+          </div>
+        </div>
+
+        <button type="button" id="swap-btn" class="swap-btn" title="Swap units" aria-label="Swap units">
+          ⇄
+        </button>
+
+        <div class="input-group">
+          <label for="to-value">To</label>
+          <div class="control-row">
+            <input type="number" id="to-value" step="any" inputmode="decimal" aria-label="Converted value" />
+            <select id="to-unit" aria-label="To unit"></select>
+          </div>
+        </div>
+      </div>
+
+      <div id="kitchen-note" class="kitchen-note" aria-live="polite"></div>
+
+      <div class="presets-bar">
+        <span class="presets-label">Popular:</span>
+        <div id="preset-chips" class="preset-chips"></div>
+      </div>
+    </section>
+
+    <!-- REFERENCE CHARTS SECTION -->
+    <section id="charts" class="card charts-card" aria-labelledby="charts-heading">
+      <div class="card-header-row">
+        <div>
+          <h2 id="charts-heading">Indian Household Reference Charts</h2>
+          <p class="subtext">Handy kitchen cheat sheets for recipes, sabzi shopping, and baking</p>
+        </div>
+        <div class="chart-actions">
+          <input type="search" id="chart-search" class="chart-search" placeholder="Search (e.g. atta, oz, pao, ghee)..." aria-label="Search conversion charts" />
+          <button type="button" id="print-chart-btn" class="btn-secondary">🖨️ Print Chart</button>
+        </div>
+      </div>
+
+      <div class="chart-tabs" role="tablist" aria-label="Chart categories">
+        <button type="button" class="chart-tab active" data-chart="weights" role="tab" aria-selected="true">Weights &amp; Bazaar</button>
+        <button type="button" class="chart-tab" data-chart="liquids" role="tab" aria-selected="false">Liquids, Cups &amp; Katori</button>
+        <button type="button" class="chart-tab" data-chart="ingredients" role="tab" aria-selected="false">Pantry Ingredients (g)</button>
+        <button type="button" class="chart-tab" data-chart="temps" role="tab" aria-selected="false">Oven &amp; Gas Mark</button>
+      </div>
+
+      <div id="chart-container" class="table-wrap"></div>
+    </section>
+
+    <!-- QR CODE SECTION -->
+    <section id="qr-section" class="card qr-card" aria-labelledby="qr-heading">
+      <div class="qr-layout">
+        <div class="qr-info">
+          <h2 id="qr-heading">Scan to Open on Your Phone</h2>
+          <p class="subtext">
+            Stick this QR code on your kitchen fridge or pantry cabinet! Scanning it with any phone camera opens RasoiConvert directly.
+          </p>
+
+          <div class="qr-url-box">
+            <label for="qr-url-input">Website URL encoded in QR Code</label>
+            <div class="qr-url-controls">
+              <input type="url" id="qr-url-input" placeholder="https://your-site.com" aria-label="URL for QR code" />
+              <button type="button" id="qr-update-btn" class="btn-primary">Update QR</button>
+            </div>
+            <p class="qr-hint">
+              Tip: When hosted online (GitHub Pages, Netlify, etc.) or on your home Wi‑Fi IP, this updates automatically to your live link.
+            </p>
+          </div>
+
+          <div class="qr-buttons">
+            <button type="button" id="download-qr-btn" class="btn-secondary">⬇ Download QR (PNG)</button>
+            <button type="button" id="copy-url-btn" class="btn-secondary">📋 Copy Link</button>
+          </div>
+          <p id="qr-status" class="qr-status" aria-live="polite"></p>
+        </div>
+
+        <div class="qr-preview-box">
+          <div id="qr-render" class="qr-render" aria-label="QR Code">
+            <img src="qrcode.svg" alt="QR Code to open RasoiConvert" id="qr-fallback-img" />
+          </div>
+          <span id="qr-caption" class="qr-caption">Scan with Phone Camera</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>RasoiConvert • Built for Indian kitchens (1 Standard Cup = 240 ml, 1 Katori ≈ 150 ml, 1 Pao = 250 g)</p>
+    </div>
+  </footer>
+
+  <!-- Optional lightweight QR generator for dynamic URLs when online; falls back to qrcode.svg offline -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
