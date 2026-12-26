@@ -1742,7 +1742,89 @@
     });
   });
 
+  // --- EN / हिंदी UI Language Toggle ---
+  const uiLangBtn = document.getElementById("ui-lang-btn");
+  const uiLangLabel = document.getElementById("ui-lang-label");
+  const UI_STRINGS = {
+    en: {
+      nav: { charts: "Charts", converter: "Convert", calculators: "Staples", recipes: "Recipes", scaler: "Scaler" },
+      headings: {
+        "charts-heading": "Kitchen Charts & Swaps",
+        "converter-heading": "Food & Kitchen Converter",
+        "calc-heading": "Indian Staples Calculators",
+        "recipes-heading": "YouTube Recipe Hub",
+        "scaler-heading": "Smart Recipe Scaler"
+      },
+      chartTabs: {
+        weights: "Weights",
+        liquids: "Liquids & Katori",
+        ingredients: "Pantry (g)",
+        temps: "Oven & Gas",
+        cooker: "Cooker & Chashni",
+        spices: "Spices & Yeast",
+        pans: "Pans (in ↔ cm)",
+        soaking: "Soaking & Sprouts",
+        shelf: "Fridge & Shelf Life",
+        substitutions: "Substitutions"
+      }
+    },
+    hi: {
+      nav: { charts: "चार्ट", converter: "बदलें", calculators: "रोटी-दाल", recipes: "रेसिपी", scaler: "स्केलर" },
+      headings: {
+        "charts-heading": "रसोई चार्ट और विकल्प",
+        "converter-heading": "रसोई माप कन्वर्टर",
+        "calc-heading": "रोटी, चावल, दाल और चाय",
+        "recipes-heading": "यूट्यूब रेसिपी हब",
+        "scaler-heading": "रेसिपी स्केलर"
+      },
+      chartTabs: {
+        weights: "वज़न (kg/g)",
+        liquids: "तरल व कटोरी",
+        ingredients: "राशन (ग्राम)",
+        temps: "ओवन व गैस",
+        cooker: "कुकर व चाशनी",
+        spices: "मसाले व यीस्ट",
+        pans: "केक टिन (cm)",
+        soaking: "भिगोना व अंकुरित",
+        shelf: "फ्रिज व शेल्फ लाइफ",
+        substitutions: "विकल्प (Swaps)"
+      }
+    }
+  };
+
+  function applyUiLang(lang) {
+    const t = UI_STRINGS[lang] || UI_STRINGS.en;
+    localStorage.setItem("rasoi_lang", lang);
+    if (uiLangLabel) uiLangLabel.textContent = lang === "hi" ? "EN" : "हिं";
+    if (uiLangBtn) {
+      uiLangBtn.classList.toggle("active", lang === "hi");
+      uiLangBtn.setAttribute("aria-pressed", lang === "hi" ? "true" : "false");
+    }
+    topNavLinks.forEach((el) => {
+      if (t.nav[el.dataset.view]) el.textContent = t.nav[el.dataset.view];
+    });
+    mobileNavLinks.forEach((el) => {
+      const span = el.querySelector("span");
+      if (span && t.nav[el.dataset.view]) span.textContent = t.nav[el.dataset.view];
+    });
+    Object.entries(t.headings).forEach(([id, txt]) => {
+      const h = document.getElementById(id);
+      if (h) h.textContent = txt;
+    });
+    chartTabs.forEach((tab) => {
+      if (t.chartTabs[tab.dataset.chart]) tab.textContent = t.chartTabs[tab.dataset.chart];
+    });
+  }
+
+  if (uiLangBtn) {
+    uiLangBtn.addEventListener("click", () => {
+      const next = localStorage.getItem("rasoi_lang") === "hi" ? "en" : "hi";
+      applyUiLang(next);
+    });
+  }
+
   // --- Init ---
+  applyUiLang(localStorage.getItem("rasoi_lang") || "en");
   applyTheme(localStorage.getItem("rasoi_dark") === "1");
   populateSelect(ingredientSelect, INGREDIENTS, "id", "name");
   populateSelect(panFromSelect, BAKING_PANS);
